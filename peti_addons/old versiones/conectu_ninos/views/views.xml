@@ -1,0 +1,804 @@
+<odoo>
+    <data>
+        <!--DEFINE VISTA DE FORMULARIO-->
+        <record id="view_conectu_ninos_children_form" model="ir.ui.view">
+            <field name="name">view.conectu.ninos.children.form</field>
+            <field name="model">conectu_ninos.children</field>
+            <field name="arch" type="xml">
+                <form string="Registro de Niños">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" position="inside">
+                            <button name="get_documentacion" type="object" class="oe_stat_button" icon="fa-book"
+                                    attrs="{'invisible':[('formato_nivel','=','Madre Gestante')]}">
+                                <div class="o_stat_info">
+                                    <field name="cuenta_documentos" class="o_stat_value"/>
+                                    <span class="o_stat_text">Documentacion</span>
+                                </div>
+                            </button>
+                            <button name="get_historial" type="object" class="oe_stat_button" icon="fa-list">
+                                <div class="o_stat_info">
+                                    <field name="historial" class="o_stat_value" readonly="1"/>
+                                    <span class="o_stat_text">Historial</span>
+                                </div>
+                            </button>
+                            <button name="get_alertas" type="object" class="oe_stat_button" icon="fa-bell"
+                                    attrs="{'invisible':[('formato_nivel','=','Madre Gestante')]}">
+                                <div class="o_stat_info">
+                                    <field name="cuenta_alertas" class="o_stat_value"/>
+                                    <span class="o_stat_text">Alertas</span>
+                                </div>
+                            </button>
+                            <button name="get_avances" type="object" class="oe_stat_button" icon="fa-child"
+                                    attrs="{'invisible':[('formato_nivel','=','Madre Gestante')]}">
+                                <div class="o_stat_info">
+                                    <field name="cuenta_avances" class="o_stat_value"/>
+                                    <span class="o_stat_text">Avances</span>
+                                </div>
+                            </button>
+                            <button name="get_seguimientos_sonador0" type="object" class="oe_stat_button"
+                                    icon="fa-calendar" attrs="{'invisible':[('formato_nivel','!=','Soñadores 0-3')]}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_value">Seguimiento</span>
+                                    <span class="o_stat_text">Soñadores 0-3</span>
+                                </div>
+                            </button>
+                            <button name="get_seguimientos_sonador4" type="object" class="oe_stat_button"
+                                    icon="fa-calendar" attrs="{'invisible':[('formato_nivel','!=','Soñadores 4-6')]}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_value">Seguimiento</span>
+                                    <span class="o_stat_text">Soñadores 4-6</span>
+                                </div>
+                            </button>
+                            <button name="get_seguimientos_sonador7" type="object" class="oe_stat_button"
+                                    icon="fa-calendar" attrs="{'invisible':[('formato_nivel','!=','Soñadores 7-12')]}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_value">Seguimiento</span>
+                                    <span class="o_stat_text">Soñadores 7-12</span>
+                                </div>
+                            </button>
+                            <button name="get_seguimientos_exploradores" type="object" class="oe_stat_button"
+                                    icon="fa-calendar" attrs="{'invisible':[('formato_nivel','!=','Exploradores')]}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_value">Seguimiento</span>
+                                    <span class="o_stat_text">Exploradores</span>
+                                </div>
+                            </button>
+                            <button name="get_seguimientos_caminadores" type="object" class="oe_stat_button"
+                                    icon="fa-calendar" attrs="{'invisible':[('formato_nivel','!=','Caminadores')]}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_value">Seguimiento</span>
+                                    <span class="o_stat_text">Caminadores</span>
+                                </div>
+                            </button>
+                            <button name="get_seguimientos_aventureros" type="object" class="oe_stat_button"
+                                    icon="fa-calendar" attrs="{'invisible':[('formato_nivel','!=','Aventureros')]}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_value">Seguimiento</span>
+                                    <span class="o_stat_text">Aventureros</span>
+                                </div>
+                            </button>
+                            <button name="get_seguimientos_investigadores" type="object" class="oe_stat_button"
+                                    icon="fa-calendar" attrs="{'invisible':[('formato_nivel','!=','Investigadores')]}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_value">Seguimiento</span>
+                                    <span class="o_stat_text">Investigadores</span>
+                                </div>
+                            </button>
+                            <button name="get_seguimientos_madres" type="object" class="oe_stat_button"
+                                    icon="fa-calendar" attrs="{'invisible':[('formato_nivel','!=','Madre Gestante')]}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_value">Seguimiento</span>
+                                    <span class="o_stat_text">Madre Gestante</span>
+                                </div>
+                            </button>
+                            <button name="retirar" type="object" class="oe_stat_button"
+                                    icon="fa-sign-out" attrs="{'invisible':[('estado','=','Retirado')]}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_text">Retirar</span>
+                                </div>
+                            </button>
+                            <button name="reingresar" type="object" class="oe_stat_button"
+                                    icon="fa-sign-in" attrs="{'invisible':[('estado','=','Matriculado')]}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_text">Reingresar</span>
+                                </div>
+                            </button>
+                        </div>
+                        <group>
+
+                            <group col="4" colspan="4">
+                                <field name="foto" widget="image" style="max-width:220px; "/>
+                                <field name="madre_gestante" widget="boolean_toggle"
+                                       attrs="{'invisible': [('creado', '=', True)]}"/>
+                                <field name="creado" invisible="1"/>
+
+                            </group>
+                            <group string="Informacion Básica" col="4" colspan="4">
+                                <field name="nombre" style="font: bold 90%"/>
+                                <field name="apellido"/>
+                                <field name="tipo_documento"/>
+                                <field name="num_documento"/>
+                                <field name='control_prenatal'
+                                       attrs="{'invisible':[('madre_gestante','=',False)],'required': [('madre_gestante','!=',False)]}"/>
+                                <field name='convivencia_madre'
+                                       attrs="{'invisible':[('madre_gestante','=',False)],'required': [('madre_gestante','!=',False)]}"/>
+                                <field name='apoyo_familiar'
+                                       attrs="{'invisible':[('madre_gestante','=',False)],'required': [('madre_gestante','!=',False)]}"/>
+                                <field name='compania_embarazo'
+                                       attrs="{'invisible':[('madre_gestante','=',False)],'required': [('madre_gestante','!=',False)]}"/>
+                                <field name='religion'
+                                       attrs="{'invisible':[('madre_gestante','=',False)],'required': [('madre_gestante','!=',False)]}"/>
+
+                                <field name="nacionalidad" placeholder="Digite Nacionalidad"/>
+                                <field name="nacimiento_fecha" placeholder="Seleccione dd/mm/aaaa"/>
+                                <field name="ciudad_nacimiento" placeholder="Digite ciudad o municipio"/>
+                                <field name="edad_string"/>
+                                <field name="sexo" widget="radio"/>
+                                <field name="rh" placeholder="Seleccione tipo de sangre"/>
+                                <field name="estado" readonly="1"/>
+
+                                <field name="programa_gestante" placeholder="Seleccione Si/No"/>
+                                <field name="escolaridad" string="Grado Escolaridad"
+                                       placeholder="Seleccione Grado Escolar"
+                                       attrs="{'invisible':[('madre_gestante','=',False)],'required': [('madre_gestante','!=',False)]}"/>
+                                <field name="observaciones"/>
+                            </group>
+
+                            <group string="Informacion Registro" col="4" colspan="4">
+                                <field name="ingreso_fecha" attrs="{'readonly': [('creado','=',True)]}" required="1"/>
+                                <field name="school_id" placeholder="Seleccione Centro" required="1"
+                                       attrs="{'readonly': [('creado','=',True)]}"
+                                       options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>
+                                <field name="grupo_id" placeholder="Seleccione Grupo" required="1"
+                                       attrs="{'readonly': [('creado','=',True)]}"
+                                       options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>
+                                <field name="formato_nivel" attrs="{'readonly': [('creado','=',True)]}"/>
+                                <field name="maestro1" placeholder="Maestro 1"
+                                       attrs="{'readonly': [('creado','=',True)]}"/>
+                                <field name="maestro2" placeholder="Maestro 2"
+                                       attrs="{'readonly': [('creado','=',True)]}"/>
+                                <field name="modalidad" attrs="{'readonly': [('creado','=',True)]}"/>
+                                <button name="cambiar_grupo" attrs="{'invisible': [('estado','=','Retirado')]}"
+                                        type="object" class="btn btn-secondary" string="Cambiar grupo"/>
+                            </group>
+                        </group>
+                        <!--HABILITA PESTAÑAS EN VISTA DE FORMULARIO-->
+                        <notebook>
+                            <page string="Población Inclusión">
+                                <group>
+                                    <group col="4" colspan="4">
+                                        <field name="afectado_violencia"/>
+                                        <field name="discapacidad"/>
+                                        <field name="riesgo_social"/>
+                                        <field name="notas_diagnostico"/>
+                                        <field name="afrodescendiente"/>
+                                        <field name="poblacion_rural"/>
+                                        <field name="indigena"/>
+                                        <field name="campesino"/>
+                                        <field name="mestizos"/>
+                                        <field name="lengua_extranjera"/>
+                                        <field name="otro"/>
+
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Familia">
+                                <group col="2" colspan="2">
+                                    <group string="Informacion Familiar 1">
+                                        <field name="nombre_fam1" placeholder="Nombre Completo"/>
+                                        <field name="parentesco_fam1" placeholder="Parentesco"/>
+                                        <field name="tdocumento_fam1" placeholder="Seleccione"/>
+                                        <field name="numdocumento_fam1"/>
+                                        <field name="fnacimiento_fam1" placeholder="Seleccione"/>
+                                        <field name="edad_fam1"/>
+                                        <field name="nacionalidad_fam1" placeholder="Nacionalidad"/>
+                                        <field name="direccion_fam1" placeholder="Direccion"/>
+                                        <field name="telefono_fam1" placeholder="Telefono"/>
+                                        <field name="nivelestudio_fam1" placeholder="Seleccione"/>
+                                        <field name="estadocivil_fam1" placeholder="Seleccione"/>
+                                    </group>
+                                    <group string="Informacion Familiar 2">
+                                        <field name="nombre_fam2" placeholder="Nombre Completo"/>
+                                        <field name="parentesco_fam2" placeholder="Parentesco"/>
+                                        <field name="tdocumento_fam2" placeholder="Seleccione"/>
+                                        <field name="numdocumento_fam2"/>
+                                        <field name="fnacimiento_fam2" placeholder="Seleccione"/>
+                                        <field name="edad_fam2"/>
+                                        <field name="nacionalidad_fam2" placeholder="Nacionalidad"/>
+                                        <field name="direccion_fam2" placeholder="Direccion"/>
+                                        <field name="telefono_fam2" placeholder="Telefono"/>
+                                        <field name="nivelestudio_fam2" placeholder="Seleccione"/>
+                                        <field name="estadocivil_fam2" placeholder="Seleccione"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Preguntas para la familia" name="General">
+                                <group>
+                                    <group col="4" colspan="4">
+                                        <field name="jardin_previo" placeholder="Seleccione S/N"/>
+                                        <field name="vive_padres" placeholder="Seleccione"/>
+                                        <field name="school_old" placeholder="De Cual centro viene"
+                                               attrs="{'invisible': [('jardin_previo', '!=', 'Si')], 'required': [('jardin_previo', '=', 'Si')]}"/>
+                                        <field name="cuanto_duro" placeholder="Cuanto tiempo duro (Meses)"
+                                               attrs="{'invisible': [('jardin_previo', '!=', 'Si')], 'required': [('jardin_previo', '=', 'Si')]}"/>
+                                        <field name="convivencia" placeholder="Digite"/>
+                                        <field name="tipo_familia" placeholder="Seleccione"/>
+                                        <field name="cuidador" placeholder="Seleccione"
+                                               attrs="{'invisible':['|', ('formato_nivel','=','Madre Gestante'), ('madre_gestante','=', True)]}"/>
+                                        <field name="perfil_familiar" placeholder="Seleccione"/>
+                                        <field name="estrato" placeholder="Seleccione"/>
+                                        <field name="categ_sisben" placeholder="Seleccione"/>
+                                    </group>
+                                    <newline/>
+                                </group>
+                                <newline/>
+                            </page>
+                            <page string="Sistema de Salud">
+                                <group>
+                                    <field name="afiliacion_salud"/>
+                                    <field name="tipo_afiliacion"/>
+                                    <field name="entidad_salud"/>
+                                    <field name="vacunas_covid"/>
+                                </group>
+                            </page>
+                            <page string="Novedades">
+                                <field name="novedad_ids" colspan="4">
+                                    <tree string="Reference" editable="top">
+                                        <field name="novedad" placeholder="Tipo Novedad"/>
+                                        <field name="fecha_novedad" placeholder="Fecha novedad"/>
+                                        <field name="clasificacion" placeholder="Motivo"/>
+                                        <field name="text_otros"
+                                               attrs="{'invisible':[('novedad', '!=', 'Otro')]}"/>
+                                    </tree>
+                                    <form string="Reference">
+                                        <group col="4" colspan="4">
+                                            <field name="novedad" placeholder="Tipo Novedad"/>
+                                            <field name="fecha_novedad" placeholder="Fecha novedad"/>
+                                            <field name="clasificacion" placeholder="Motivo de la novedad presentada"/>
+                                            <field name="text_otros" attrs="{'invisible':[('novedad', '!=', 'Otro')]}"/>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                            <page string="Contacto">
+                                <group>
+                                    <group col="4" colspan="4">
+                                        <field name="diferente_a_familia" widget="boolean_toggle"/>
+                                        <field name="tipo_contacto"
+                                               attrs="{'invisible': [('diferente_a_familia','!=',True)], 'required': [('diferente_a_familia','=',True)]}"/>
+                                        <field name="nombre_contacto"
+                                               attrs="{'invisible': [('diferente_a_familia','!=',True)], 'required': [('diferente_a_familia','=',True)]}"/>
+                                        <field name="cedula_contacto"
+                                               attrs="{'invisible': [('diferente_a_familia','!=',True)], 'required': [('diferente_a_familia','=',True)]}"/>
+                                        <field name="parentesco"
+                                               attrs="{'invisible': [('diferente_a_familia','!=',True)], 'required': [('diferente_a_familia','=',True)]}"/>
+                                        <field name="direccion_contacto"
+                                               attrs="{'invisible': [('diferente_a_familia','!=',True)]}"/>
+                                        <field name="telefono_res_contacto"
+                                               attrs="{'invisible': [('diferente_a_familia','!=',True)]}"/>
+                                        <field name="telefono_cel_contacto"
+                                               attrs="{'invisible': [('diferente_a_familia','!=',True)], 'required': [('diferente_a_familia','=',True)]}"/>
+                                        <field name="direccion_trab_contacto"
+                                               attrs="{'invisible': [('diferente_a_familia','!=',True)]}"/>
+                                        <field name="telefono_trab_contacto"
+                                               attrs="{'invisible': [('diferente_a_familia','!=',True)]}"/>
+                                        <field name="correo_contacto"
+                                               attrs="{'invisible': [('diferente_a_familia','!=',True)]}"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Comités">
+                                <group>
+                                    <group col="4" colspan="4">
+                                        <label for="madre_comite" string="Quisiera formar parte de un comité?"></label>
+                                    </group>
+                                    <group col="4" colspan="4">
+                                        <field name="madre_comite"/>
+                                        <field name="padre_comite"/>
+                                        <field name="observacion_comite"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Documentos">
+                                <field name="checklist_documentos_ids" editable="top">
+                                    <tree string="Documentos">
+                                        <field name="entregado" widget="boolean_toggle"/>
+                                        <field name="tipo"/>
+                                        <field name="documento_soporte"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <!--HABILITA CHATTER PARA LOG DE ACTIVIDADES DE NIÑOS-->
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread" options="{'post_refresh':'recipients'}"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- VISTAS NIÑOS HABILITA LISTA, GRAFICOS Y PIVOT-->
+        <record id="conectu_ninos_children_tree" model="ir.ui.view">
+            <field name="name">conectu.ninos.children.tree</field>
+            <field name="model">conectu_ninos.children</field>
+            <field name="arch" type="xml">
+                <tree string="Niños">
+                    <field name="nombre"/>
+                    <field name="apellido"/>
+                    <field name="num_documento"/>
+                    <field name="edad_string"/>
+                    <field name="nacionalidad"/>
+                    <field name="school_id"/>
+                    <field name="formato_nivel"/>
+                    <field name="grupo_id"/>
+                    <field name="estado"/>
+                </tree>
+            </field>
+        </record>
+        <record id="view_conectu_ninos_children_graph" model="ir.ui.view">
+            <field name="name">conectu_ninos.children.graph</field>
+            <field name="model">conectu_ninos.children</field>
+            <field name="arch" type="xml">
+                <graph string="Grafica Niños">
+                    <field name="nombre"/>
+                    <field name="ingreso_fecha" type="row"/>
+                    <field name="edad_string" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        <record id="view_conectu_ninos_children_pivot" model="ir.ui.view">
+            <field name="name">conectu_ninos.children.pivot</field>
+            <field name="model">conectu_ninos.children</field>
+            <field name="arch" type="xml">
+                <pivot string="Resumen Niños">
+                    <field name="nombre" type="row"/>
+                    <field name="nacionalidad" type="row"/>
+                    <field name="ingreso_fecha" type="row"/>
+                    <field name="num_documento" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!--INICIA Y DEFINE LA VISTA VISTAS LISTA, GRAFICOS Y PIVOT-->
+        <record id="action_conectu_ninos_view" model="ir.actions.act_window">
+            <field name="name">Registro de Niños</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">conectu_ninos.children</field>
+            <field name="view_mode">tree,form,pivot,graph</field>
+            <field name="help" type="html">
+                <div name="button_box" position="inside">
+
+                </div>
+                <p class="oe_view_nocontent_create">
+                    Persione el boton CREAR para registrar un niño nuevo
+                </p>
+                <p>
+                    Click 'Nuevo' para registrar nuevos niños
+                </p>
+            </field>
+        </record>
+
+        <!--view form para documentos del checklist-->
+        <record model="ir.ui.view" id="view_checklist_documentos_form">
+            <field name="name">view.checklist.documentos.form</field>
+            <field name="model">conectu_ninos.checklist.documentos</field>
+            <field name="arch" type="xml">
+                <form string="Documento">
+                    <sheet>
+                        <group>
+                            <field name="entregado" invisible="1"/>
+                            <field name="tipo"/>
+                            <field name="documento_soporte"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--view tree para documentos del checklist-->
+        <record model="ir.ui.view" id="view_checklist_documentos_tree">
+            <field name="name">view.checklist.documentos.tree</field>
+            <field name="model">conectu_ninos.checklist.documentos</field>
+            <field name="arch" type="xml">
+                <tree string="Documento" editable="top">
+                    <field name="tipo"/>
+                    <field name="documento_soporte"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--Acción de los documentos-->
+        <record id="action_conectu_ninos_checklist_documentos" model="ir.actions.act_window">
+            <field name="name">Registro de Documentos</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">conectu_ninos.checklist.documentos</field>
+            <field name="view_mode">tree</field>
+            <field name="help" type="html">
+                <div name="button_box" position="inside">
+
+                </div>
+                <p class="oe_view_nocontent_create">
+                    Persione el boton CREAR para registrar un nuevo documento
+                </p>
+                <p>
+                    Click 'Nuevo' para registrar nuevos documentos
+                </p>
+            </field>
+        </record>
+
+        <!-- view de avances de todos los niños-->
+        <record id="view_conectu_ninos_avances_all_tree" model="ir.ui.view">
+            <field name="name">view.conectu_ninos.avances.all.tree</field>
+            <field name="model">conectu_ninos.avances</field>
+            <field name="arch" type="xml">
+                <tree string="Avances " create="0">
+                    <field name="nino_avan_id" />
+                    <field name="mes"/>
+                    <field name="centro"/>
+                    <field name="nivel"/>
+                    <field name="maestro1" string="Maestro 1"/>
+                    <field name="maestro2" string="Maestro 2"/>
+                </tree>
+            </field>
+        </record>
+
+<!--        Acción de los avances de los niños-->
+        <record id="action_conectu_ninos_avances" model="ir.actions.act_window">
+            <field name="name">Avances</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">conectu_ninos.avances</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_conectu_ninos_avances_all_tree"/>
+        </record>
+
+        <!--DEFINE MENU SUPERIOR DE LA VISTA-->
+
+        <menuitem id="menu_conectu_ninos_root" name="Niños" web_icon="conectu_ninos,static/description/ninos.png"
+                  sequence="1"/>
+        <menuitem id="menu_conectu_ninos_categ" name="Perfiles" parent="menu_conectu_ninos_root" sequence="0"/>
+        <menuitem id="menu_conectu_ninos" name="Niños" parent="menu_conectu_ninos_categ" sequence="0"
+                  action="action_conectu_ninos_view"/>
+        <menuitem id="menu_conectu_ninos_checklist_documentos" name="Documentos" parent="menu_conectu_ninos_root"
+                  sequence="10"
+                  action="action_conectu_ninos_checklist_documentos"/>
+        <menuitem id="menu_conectu_ninos_avances" name="Avances" parent="menu_conectu_ninos_root"
+                  sequence="20"
+                  action="action_conectu_ninos_avances"/>
+
+        <!-- VISTA BOTON DOCUMENTACION -->
+
+        <record id="conectu_ninos_documentacion_tree" model="ir.ui.view">
+            <field name="name">conectu_ninos.documentacion.tree</field>
+            <field name="model">conectu_ninos.documentacion</field>
+            <field name="arch" type="xml">
+                <tree string="Reference">
+                    <field name="name" placeholder="Titulo"/>
+                    <field name="fecha_documento" placeholder="Fecha"/>
+                    <field name="documento_adjunto" filename="document_name1"/>
+                    <field name="document_name1" invisible="1"/>
+                </tree>
+
+            </field>
+        </record>
+        <!-- VISTA BOTON ALERTAS -->
+        <record id="conectu_ninos_alertas_form" model="ir.ui.view">
+            <field name="name">conectu_ninos.alertas.form</field>
+            <field name="model">conectu_ninos.alertas</field>
+            <!--<field name="inherit_id" ref="conectu_ninos.view_conectu_ninos_children_form" />-->
+            <field name="arch" type="xml">
+                <form string="Registro de Alertas" edit="0">
+                    <header>
+                        <field name="estado_alerta" widget="statusbar" statusbar_visible="Abierto,Cerrado"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" position="inside">
+                            <button name="cerrar_alerta" type="object" class="oe_stat_button" icon="fa-times-circle"
+                                    attrs="{'invisible':[('estado_alerta','=','Cerrado')]}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_text">Cerrar alerta</span>
+                                </div>
+                            </button>
+                        </div>
+                        <group string="Alertas" col="6" colspan="1">
+                            <field name="fecha_alerta"/>
+                            <!--  <field name="dim_alerta_ids" widget="many2many_tags" options="{'no_create_edit': True}"/>-->
+                            <field name="profesional"/>
+                        </group>
+                        <p>A continuación señale el posible signo de alerta con una breve descripción de la situación.
+                        </p>
+                        <group col="5" colspan="1">
+                            <field name="alerta_cognitiva"/>
+                            <field name="alerta_corporal"/>
+                            <field name="alerta_comunicativa"/>
+                            <field name="alerta_socioafectiva"/>
+                            <field name="alerta_creativa"/>
+                        </group>
+
+                        <h3>Descripción</h3>
+                        <field name="descripcion" placeholder="Caracteres permitidos 300..."/>
+                        <p>Tenga en cuenta que las experiencias deben estar pensadas desde el reconocimiento de la
+                            diversidad de características de los niños de su grupo, en donde TODOS participen en la
+                            construcción de aprendizajes.
+                        </p>
+                        <h3>Estrategia Apoyo Pedagógico</h3>
+                        <field name="estrategia" placeholder="Caracteres permitidos 300..."/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="conectu_ninos_alertas_tree" model="ir.ui.view">
+            <field name="name">conectu_ninos.alertas.tree</field>
+            <field name="model">conectu_ninos.alertas</field>
+            <!--   <field name="inherit_id" ref="conectu_ninos.view_conectu_ninos_children_form" />-->
+            <field name="arch" type="xml">
+                <tree string="Alertas en el desarrollo">
+                    <field name="fecha_alerta"/>
+                    <!--  <field name="dim_alerta_ids" widget="many2many_tags" options="{'no_create_edit': True}"/>-->
+                    <field name="profesional"/>
+                    <field name="alerta_cognitiva"/>
+                    <field name="alerta_corporal"/>
+                    <field name="alerta_comunicativa"/>
+                    <field name="alerta_socioafectiva"/>
+                    <field name="alerta_creativa"/>
+                    <field name="estado_alerta"/>
+                    <field name="create_uid" string="Creado por"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_cerrar_alerta_form_wizard" model="ir.ui.view">
+            <field name="name">view.cerrar.alerta.form</field>
+            <field name="model">cerrar.alerta</field>
+            <field name="arch" type="xml">
+                <form string="Cerrar alerta" create="0">
+                    <field name="fecha_cierre" invisible="1"/>
+                    <group col="6" colspan="6">
+                        <field name="n_seguimientos"/>
+                        <field name="n_inasistencia"/>
+                        <field name="n_sesiones"/>
+                    </group>
+                    <group>
+                        <field name="resumen" />
+                        <field name="evaluacion" rowspan="3"/>
+                        <field name="motivo" rowspan="3"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <!-- VISTA BOTON AVANCES DESARROLLO -->
+        <record id="view_conectu_ninos_avances_form" model="ir.ui.view">
+            <field name="name">view.conectu_ninos.avances.form</field>
+            <field name="model">conectu_ninos.avances</field>
+            <field name="arch" type="xml">
+                <form string="Avances ">
+                    <group col="4" colspan="4">
+                        <field name="nino_avan_id" readonly="1"/>
+                        <field name="mes"/>
+                        <field name="centro"/>
+                        <field name="nivel"/>
+                        <field name="maestro1" string="Maestro 1"/>
+                        <field name="maestro2" string="Maestro 2"/>
+                    </group>
+                    <group>
+                        <field name="dim_cognitiva"/>
+                        <field name="dim_comunicativa"/>
+                        <field name="dim_socio_afectiva"/>
+                        <field name="dim_corporal"/>
+                        <field name="dim_movimiento"/>
+                        <field name="dim_creativa"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="conectu_ninos_avances_tree" model="ir.ui.view">
+            <field name="name">conectu_ninos.avances.tree</field>
+            <field name="model">conectu_ninos.avances</field>
+            <field name="arch" type="xml">
+                <tree string="Avances ">
+                    <field name="nino_avan_id"/>
+                    <field name="mes"/>
+                    <field name="centro"/>
+                    <field name="nivel"/>
+                    <field name="maestro1" string="Maestro 1"/>
+                    <field name="maestro2" string="Maestro 2"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--Filtro de estado del niño-->
+        <record id="view_children_search" model="ir.ui.view">
+            <field name="name">search.children.estado</field>
+            <field name="model">conectu_ninos.children</field>
+            <field name="arch" type="xml">
+                <search string="Estado">
+                    <field name="estado"/>
+                    <separator/>
+                    <filter string="Retirado" name="Retirado" domain="[('estado', '=', 'Retirado')]"/>
+                    <filter string="Matriculado" name="Matriculado" domain="[('estado', '=', 'Matriculado')]"/>
+                </search>
+            </field>
+        </record>
+
+        <!--Vista de retiro-->
+        <record id="view_retiro_form" model="ir.ui.view">
+            <field name="name">view.retiro.form</field>
+            <field name="model">conectu_ninos.historial</field>
+            <field name="arch" type="xml">
+                <form string="Retiro del Niño" create="false" edit="false">
+                    <sheet>
+                        <group colspan="4">
+                            <field name="id_niño" string="Niño" widget="Many2one" readonly="1"/>
+                            <field name="fecha" string="Fecha de retiro" required="1"/>
+                            <field name="estado" invisible="1"/>
+                            <field name="motivo_retiro" string="Motivo del retiro" required="1"/>
+                            <field name="school_id" string="Centro" readonly="1"/>
+                            <field name="grupo_id" string="Grupo" readonly="1"/>
+                            <field name="seguimiento" string="Seguimiento"/>
+                            <field name="edad_retiro" string="Edad retiro" readonly="1"/>
+                            <field name="maestro1" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--Vista de reingreso-->
+        <record id="view_reingreso_form" model="ir.ui.view">
+            <field name="name">view.reingreso.form</field>
+            <field name="model">conectu_ninos.historial</field>
+            <field name="arch" type="xml">
+                <form string="Reingreso de Niños" create="false" edit="false">
+                    <sheet>
+                        <group>
+                            <field name="id_niño" readonly="1"/>
+                            <field name="fecha" invisible="1"/>
+                            <field name="school_id" string="Centro actual" readonly="1"/>
+                            <field name="grupo_id" string="Grupo actual" readonly="1"/>
+                            <field name="formato_nivel" string="Nivel de informe actual" readonly="1"/>
+                            <field name="maestro1" string="Maestro actual" readonly="1"/>
+                            <field name="estado" string="Nuevo Estado" readonly="1"/>
+                            <field name="school_id_new" string="Nuevo Centro" required="1"/>
+                            <field name="grupo_id_new" string="Nuevo Grupo" required="1"/>
+                            <field name="formato_nivel_new" string="Nuevo Nivel de informe" required="1"/>
+                            <field name="modalidad"/>
+                            <field name="maestro1_new" string="Nuevo Maestro" required="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--Vista de reingreso o cambio de grupo-->
+        <record id="view_historial_tree" model="ir.ui.view">
+            <field name="name">view.historial.tree</field>
+            <field name="model">conectu_ninos.historial</field>
+            <field name="arch" type="xml">
+                <tree string="Historial">
+                    <field name="id_niño" invisible="1"/>
+                    <field name="fecha"/>
+                    <field name="estado"/>
+                    <field name="motivo_retiro" string="Motivo del retiro"/>
+                    <field name="school_id"/>
+                    <field name="school_id_new"/>
+                    <field name="grupo_id"/>
+                    <field name="grupo_id_new"/>
+                    <field name="maestro1"/>
+                    <field name="maestro1_new"/>
+                    <field name="edad_retiro"/>
+                    <field name="formato_nivel"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--Filtro de estado del historial-->
+        <record id="view_historial_search" model="ir.ui.view">
+            <field name="name">search.historial.estado</field>
+            <field name="model">conectu_ninos.historial</field>
+            <field name="arch" type="xml">
+                <search string="Estado">
+                    <field name="estado"/>
+                    <separator/>
+                    <filter string="Retiro" name="Retiro"
+                            domain="['|',('estado', '=', 'Retiro'), ('estado', '=', False)]"/>
+                    <filter string="Reingreso" name="Reingreso" domain="[('estado', '=', 'Reingreso')]"/>
+                    <filter string="Cambio" name="Cambio" domain="[('estado', '=', 'Cambio')]"/>
+                </search>
+            </field>
+        </record>
+
+        <!--view para cambiar de grupo a varios registros-->
+        <record model="ir.ui.view" id="view_change_group_form">
+            <field name="name">change.group.form</field>
+            <field name="model">cambio.grupo</field>
+            <field name="arch" type="xml">
+                <form string="Cambiar grupo" edit="false" create="false">
+                    <sheet>
+                        <group>
+                            <field name="school_id"></field>
+                            <field name="grupo_id"/>
+                            <field name="maestro1"/>
+                            <field name="modalidad"/>
+                            <field name="formato_nivel"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--view para retirar de grupo a varios registros-->
+        <record model="ir.ui.view" id="view_retirar_varios_form">
+            <field name="name">view.retirar.varios.form</field>
+            <field name="model">retirar.varios</field>
+            <field name="arch" type="xml">
+                <form string="Retirar a varios" edit="false" create="false">
+                    <sheet>
+                        <group>
+                            <field name="fecha"/>
+                            <field name="motivo_retiro"/>
+                            <field name="seguimiento"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--view para reingresar a varios niños-->
+        <record model="ir.ui.view" id="view_reingresar_varios_form">
+            <field name="name">reingresar.varios.form</field>
+            <field name="model">reingresar.varios</field>
+            <field name="arch" type="xml">
+                <form string="Reingresar varios" edit="false" create="false">
+                    <sheet>
+                        <group>
+                            <field name="school_id"></field>
+                            <field name="grupo_id"/>
+                            <field name="maestro1"/>
+                            <field name="modalidad"/>
+                            <field name="formato_nivel"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--Acciones para children-->
+        <!--Accion para cambiar de grupo a varios registros-->
+        <record id="action_cambio_grupo" model="ir.actions.act_window">
+            <field name="name">Cambio de grupo</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">cambio.grupo</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_change_group_form"/>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="conectu_ninos.model_conectu_ninos_children"/>
+        </record>
+
+        <!--Accion para retirar a varios niños-->
+        <record id="action_retirar_varios" model="ir.actions.act_window">
+            <field name="name">Retirar a varios</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">retirar.varios</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_retirar_varios_form"/>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="conectu_ninos.model_conectu_ninos_children"/>
+        </record>
+
+        <!--Accion para reingresar a varios niños-->
+        <record id="action_reingresar_varios" model="ir.actions.act_window">
+            <field name="name">Reingresar a varios</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">reingresar.varios</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_reingresar_varios_form"/>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="conectu_ninos.model_conectu_ninos_children"/>
+        </record>
+    </data>
+</odoo>

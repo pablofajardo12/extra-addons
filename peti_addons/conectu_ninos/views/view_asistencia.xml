@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="view_asistencia_tree" model="ir.ui.view">
+            <field name="name">view.asistencia.tree</field>
+            <field name="model">asistencia</field>
+            <field name="arch" type="xml">
+                <tree string="Asistencia" expand="1">
+                    <field name="name"/>
+                    <field name="user_id"/>
+                    <field name="date"/>
+                    <field name="school_id"/>
+                    <field name="grupo_id"/>
+                    <field name="periodo_id"/>
+                    <field name="total_presentes"/>
+                    <field name="total_ausentes"/>
+                    <field name="total_estudiantes"/>
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="view_asistencia_diaria_tree" model="ir.ui.view">
+            <field name="name">view.asistencia.diaria.tree</field>
+            <field name="model">asistencia.diaria</field>
+            <field name="arch" type="xml">
+                <tree string="Asistencia" expand="1">
+                    <field name="date"/>
+                    <field name="asistencia_id"/>
+                    <field name="date"/>           
+                    <field name="nino_id"/>
+                    <field name="presente"/>
+                    <field name="clasificacion"/>                    
+                    <field name="text_otros"/>                    
+                </tree>
+            </field>
+        </record>
+
+         <record id="view_clasificacion_tree" model="ir.ui.view">
+            <field name="name">view.clasificacion.tree</field>
+            <field name="model">clasificaciones</field>
+            <field name="arch" type="xml">
+                <tree string="Asistencia" expand="1">
+                    <field name="name"/>
+                    <field name="tipo"/>                                       
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_asistencia_form">
+            <field name="name">view.asistencia.form</field>
+            <field name="model">asistencia</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group col="12" colspan="6">
+                        <field name="school_id" attrs="{'readonly': [('lista','=',True)]}"/>
+                        <field name="grupo_id" attrs="{'readonly': [('lista','=',True)]}"/>
+                    </group>
+                    <group col="12" colspan="6">
+                        <field name="periodo_id"/>
+                        <field name="modalidad"/>
+                    </group>
+                    <group col="12" colspan="6">
+                        <field name="maestro1"/>
+                        <field name="maestro2"/>
+                    </group>
+                    <group col="12" colspan="6">
+                        <field name="date" attrs="{'readonly': [('lista','=',True)]}"/>
+                        <field name="mes" invisible="1"/>
+                    </group>
+                    <br/>
+                    <div class="col text-center align-items-center">
+                        <button name="traer_ninos" type="object"
+                                attrs="{'invisible': ['|',('lista','=',True),('grupo_id','=',False)]}"
+                                class="btn btn-primary" string="Traer lista de los niños"/>
+                    </div>
+                    <field name="lista" invisible="1"/>
+                    <notebook>
+                        <page string="Asistencia diaria">
+                            <field name="lineas_ids" options="{'no_open':True}">
+                                <tree string="Asistencia diaria" editable="buttom" create="0" delete="0"
+                                      decoration-success="presente==True" decoration-danger="presente==False">
+                                    <field name="asistencia_id" invisible="1"/>
+                                    <field name="date" readonly="1"/>
+                                    <field name="nino_id" readonly="1"/>
+                                    <field name="presente"/>
+                                    <field name="clasificacion_name" invisible="1"/>
+                                    <field name="clasificacion" placeholder="Motivo"
+                                           attrs="{'invisible':[('presente','=',True)]}"/>
+                                        <field name="text_otros"
+                                               attrs="{'invisible':['|',('presente','=',True),('clasificacion_name','!=','Otras Causas')]}"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+
+        <!--Acción de la asistencia de los niños-->
+        <record id="action_conectu_ninos_asistencia" model="ir.actions.act_window">
+            <field name="name">Asistencia</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">asistencia</field>
+            <field name="domain">[('school_id.company_id','=',allowed_company_ids),('grupo_id.user_id','=',uid)]</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_asistencia_tree"/>
+        </record>
+
+        <!--Filtro de asistencia-->
+        <record id="view_asistencia_search" model="ir.ui.view">
+            <field name="name">search.asistencia.mes</field>
+            <field name="model">asistencia</field>
+            <field name="arch" type="xml">
+                <search string="Mes">
+                    <field name="name"/>
+                    <field name="mes"/>
+                    <filter name="search_default_mes" string="Mes" domain="[]"
+                            context="{'group_by':'mes'}"/>
+                    <filter name="search_default_group_school_id" string="Centro" domain="[]"
+                            context="{'group_by':'school_id'}"/>
+                    <filter name="search_default_group_grupo_id" string="Grupo asignado" domain="[]"
+                            context="{'group_by':'grupo_id'}"/>
+                </search>
+            </field>
+        </record>
+
+        <menuitem id="menu_conectu_ninos_asistencia" name="Asistencia" parent="conectu_ninos.menu_conectu_ninos_root"
+                  sequence="20"/>
+        <menuitem id="submenu_conectu_ninos_asistencia" name="Asistencia" parent="menu_conectu_ninos_asistencia"
+                  sequence="1"
+                  action="action_conectu_ninos_asistencia"/>
+         
+    </data>
+</odoo>

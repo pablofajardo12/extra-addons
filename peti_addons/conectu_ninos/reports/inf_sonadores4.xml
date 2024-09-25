@@ -1,0 +1,1552 @@
+<odoo>
+    <data>
+        <record id="action_form_sonadores4" model="ir.actions.report">
+            <field name="name">Descargar Informe Soñadores (4 a 6 meses)</field>
+            <field name="model">conectu_ninos.seg_sonadores4</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">conectu_ninos.report_sonadores4</field>
+            <field name="print_report_name">'Informe %s Soñadores (4-6 meses) - %s' % ('Periódico' if object.periodo != 'Diagnostico' else 'Diagnóstico',object.nino_seg_id.nombre_completo)
+            </field>
+            <field name="binding_model_id" ref="model_conectu_ninos_seg_sonadores4"/>
+        </record>
+
+        <template id="report_sonadores4">
+            <t t-call="conectu_ninos.reportes_nimbutech_report_external_layout">
+                <t t-call="web.html_container">
+                    <t t-foreach="docs" t-as="d">
+                        <header>
+                            <style>
+                                table, th, td { border: 1px solid black; border-collapse: collapse; padding: 5px;
+                                }
+                                th { text-align: left; border-collapse: collapse; color: black; font-family: sans-serif;
+                                font-weight: bold;
+                                font-size: 13px;
+                                }
+                                h2 { text-align: left; color: #ec5c0c; font-family: sans-serif;
+                                font-weight: bold;
+                                font-size: 13px
+                                }
+                                p { text-align: justify; font-family: sans-serif; font-size: 13px;
+                                }
+                                p1 { text-align: justify; font-family: sans-serif; font-size: 14px;
+                                }
+                                hr { border-color: #000000;
+                                }
+                            </style>
+                        </header>
+                        <div align="center">
+                            <t t-if="d.periodo == 'Diagnostico'">
+                                <img src='/conectu_ninos/static/src/img/diagnosticos/diagnostico_sonadores4.png'
+                                     width="100%"/>
+                            </t>
+                            <t t-if="d.periodo != 'Diagnostico'">
+                                <img src='/conectu_ninos/static/src/img/periodicos/periodico_sonadores4.png'
+                                     width="100%"/>
+                            </t>
+                        </div>
+                        <div class="page">
+                            <br/>
+                            <t t-if="d.periodo != 'Diagnostico'">
+                                <p style="color: #ea5b0b; font-weight: bold; text-align: left; font-size: 18px">
+                                    Encuentro periódico para dialogar sobre el proceso de aprendizaje del niño en la
+                                    experiencia educativa aeioTU
+                                </p>
+                                <p><p1>En el centro aeioTU <![CDATA[&nbsp;]]><span t-field="d.nino_seg_id.school_id.name"/>
+                                    dedicamos un espacio para reunirnos periódicamente con las
+                                    familias y entregarles un informe detallado del proceso de aprendizaje del niño.
+                                    Para
+                                    facilitar
+                                    este encuentro, utilizamos los objetivos de aprendizaje que aeioTU ha
+                                    desarrollado.
+                                    Reconociendo que tanto los maestros como la familia son partícipes del proceso
+                                    de
+                                    aprendizaje del niño, el encuentro periódico busca una colaboración conjunta en
+                                    la
+                                    observación del desarrollo del niño y sus avances en el aprendizaje. Los
+                                    maestros
+                                    preparan
+                                    sus observaciones e invitan a las familias a incluir las suyas y a discutir las
+                                    diferencias entre
+                                    éstas. Lo más importante es que este diálogo favorece el adecuado desarrollo del
+                                    niño.</p1>
+                                </p>
+                                <p><p1>
+                                    Entendemos que el desarrollo se da integralmente, pero para poder mirarlo de
+                                    manera
+                                    estructurada, lo dividimos en cinco dimensiones: cognitiva, comunicativa,
+                                    socio-afectiva,
+                                    corporal, y creativa. En cada una de estas dimensiones el niño logra avances,
+                                    comprendiendo su ritmo de aprendizaje y
+                                    las vivencias adquiridas en la experiencia educativa aeioTU.</p1>
+                                </p>
+                                <p><p1>
+                                    Para cada dimensión hemos identificado objetivos de aprendizaje e indicadores. Sin
+                                    embargo, estos indicadores no se
+                                    dan de manera organizada en todos los niños, ya que el aprendizaje no es lineal,
+                                    sino
+                                    que pueden ocurrir antes o
+                                    después de lo establecido. Los adultos no deben sacar conclusiones como verdades
+                                    absolutas, sino usar el indicador
+                                    como referencia para dialogar sobre cada dimensión. Además, se deben analizar
+                                    las
+                                    cinco
+                                    dimensiones integralmente. Es
+                                    posible que el niño avance más rápido en unas dimensiones que en otras. Debemos
+                                    respetar
+                                    el tiempo de los niños en
+                                    ese proceso.</p1>
+                                </p>
+                                <p><p1>
+                                    Este documento tiene dos secciones: (a) Mirada integral del desarrollo del niño,
+                                    y
+                                    (b)
+                                    Una Mirada por Dimensión. La
+                                    primera sección es un análisis integral del niño desde su particularidad, que
+                                    pretende
+                                    capturar una observación más
+                                    completa. La segunda sección entra en el detalle de cada dimenensión e incluye
+                                    la
+                                    observación de los maestros sobre el
+                                    proceso por medio del cual el niño avanza y logra estos objetivos.</p1>
+                                </p>
+                                <p><p1>
+                                    En las siguientes páginas usted encontrara una serie de indicadores sobre el
+                                    desarrollo,
+                                    señale el proceso en el que se encuentra el niño:</p1>
+                                </p>
+                                <p><p1>
+                                    <strong>Incia el proceso:</strong> se observan elementos claves que le ayudan al
+                                    niño a iniciar la construccion del desarrollo.</p1>
+                                </p>
+                                <p><p1>
+                                    <strong>Avanza el proceso:</strong> es evidente el indicador pero aún necesita
+                                    fortalecer el proceso.</p1>
+                                </p>
+                                <p><p1>
+                                    <strong>Logra el proceso:</strong> se observa el cumplimiento del proceso.</p1>
+                                </p>
+                                <p><p1>Agradecemos a las familias y a los maestros diligenciar el documento que se
+                                    encuentran a continuación:</p1>
+                                </p>
+                            </t>
+                            <t t-if="d.periodo == 'Diagnostico'">
+                                <p><p1>
+                                    En las siguientes páginas usted encontrara una serie de indicadores sobre
+                                    el desarrollo, señale el proceso en el que se encuentra el niño:</p1>
+                                </p>
+                                <p><p1>
+                                    <strong>No evidencia indicador (NEI):</strong> todavía no son evidentes los
+                                    indicadores</p1>
+                                </p>
+                                <p><p1>
+                                    <strong>Incia el proceso:</strong> se observan elementos claves que le ayudan al
+                                    niño a iniciar la construccion del desarrollo,</p1>
+                                </p>
+                                <p><p1>
+                                    <strong>Avanza el proceso:</strong> es evidente el indicador pero aún necesita
+                                    fortalecer el proceso.</p1>
+                                </p>
+                                <p><p1>
+                                    <strong>Logra el proceso:</strong> se observa el cumplimiento del proceso.</p1>
+                                </p>
+                            </t>
+                            <br/>
+                            <h2>1. Información del niño</h2>
+                            <br/>
+                            <table style="width:100%">
+                                <tr>
+                                    <td width="50%">
+                                        <p>
+                                            <strong>Nombre del Niño:</strong>
+                                            <span t-field="d.nino_seg_id"/>
+                                        </p>
+                                    </td>
+                                    <td width="50%">
+                                        <p>
+                                            <strong>Nivel:</strong>
+                                            <span t-field="d.nino_seg_id.formato_nivel"/>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="50%">
+                                        <p>
+                                            <strong>Edad:</strong>
+                                            <span t-field="d.nino_seg_id.edad_string"/>
+                                        </p>
+                                    </td>
+                                    <td width="50%">
+                                        <p>
+                                            <strong>Maestros:</strong>
+                                            <span t-field="d.nino_seg_id.maestro1"/> - <span t-field="d.nino_seg_id.maestro2"/>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="50%">
+                                        <p>
+                                            <strong>Centro aeioTU:</strong>
+                                            <span t-field="d.nino_seg_id.school_id"/>
+                                        </p>
+                                    </td>
+                                    <td width="50%">
+                                        <p>
+                                            <strong>Fecha de entrega de informe:</strong>
+                                            <span t-field="d.fecha_seguimiento"/>
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="50%">
+                                        <p>
+                                            <strong>Periodo:</strong>
+                                            <span t-field="d.periodo"/>
+                                        </p>
+                                    </td>
+                                    <td width="50%">
+                                        <p>
+                                            <strong>Modalidad:</strong>
+                                            <span t-field="d.nino_seg_id.modalidad"/>
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                            <br/>
+                            <br/>
+                            <t t-if="d.periodo != 'Diagnostico'">
+                                <h2>2. Mirada integral del desarrollo del niño</h2>
+                                <br/>
+                                <table style="width: 100%">
+                                    <tr valign="top">
+                                        <td height="300px">
+                                            <p>
+                                                <span style="width: 100%" t-field="d.mirada_integral"/>
+                                            </p>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <br/>
+                                <br/>
+                                <h2>3. Mirada por dimensión</h2>
+                            </t>
+                            <div style="margin: 0 0 4% 0;">
+                                <h2>
+                                    Indicadores de la Dimensión Cognitiva
+                                </h2>
+                            </div>
+                            <div style="margin: 0 0 4% 0;">
+                                <table style="border:1px solid black">
+                                    <t t-if="d.periodo == 'Diagnostico'">
+                                        <tr style="background-color: #f49444">
+                                            <th colspan="5">De 4 a 6 meses</th>
+                                        </tr>
+                                    </t>
+                                    <t t-else="">
+                                        <tr style="background-color: #f49444">
+                                            <th colspan="4">De 4 a 6 meses</th>
+                                        </tr>
+                                    </t>
+                                    <tr style="background-color: #f49444">
+                                        <th>Proceso</th>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <th width="16%">NEI</th>
+                                        </t>
+                                        <th>Inicia el Proceso</th>
+                                        <th>Avanza el Proceso</th>
+                                        <th>Logra el indicador</th>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p>
+                                                Memoria
+                                            </p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc1 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Reconoce olores, sonidos e imágenes de personas
+                                                y objetos familiares.
+                                            </p>
+                                            <span t-if="d.indicador_proc1 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Reacciona ante la presencia de personas cercanas
+                                                a él por medio de gestos y
+                                                movimientos corporales.
+                                            </p>
+                                            <span t-if="d.indicador_proc1 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Reconoce con mayor precisión personas cercanas a
+                                                él (demostrándolo a través de
+                                                sus gestos, risas, llanto o movimientos corporales).
+                                            </p>
+                                            <span t-if="d.indicador_proc1 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p>Percepción Auditiva</p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc2 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Reconoce la voz de sus padres y adultos
+                                                cercanos.
+                                            </p>
+                                            <span t-if="d.indicador_proc2 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Reacciona con leves movimientos de su cuerpo y
+                                                gestos de agrado (sonrisa) o
+                                                desagrado (fruncir el ceño) al escuchar la voz de personas desconocidas
+                                                o
+                                                conocidas.
+                                            </p>
+                                            <span t-if="d.indicador_proc2 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Reacciona con gestos y/o sonrisas en respuesta
+                                                al dialogo del adulto;
+                                                respondiendo a las tonalidades de las voces (suave, cálida o enojada).
+                                            </p>
+                                            <span t-if="d.indicador_proc2 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p>Percepción Visual</p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc3 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Realiza movimientos como parpadear al observar
+                                                un objeto que llama su atención.
+                                            </p>
+                                            <span t-if="d.indicador_proc3 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Tiene periodos cortos de observación de un
+                                                objeto.
+                                            </p>
+                                            <span t-if="d.indicador_proc3 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Fija la mirada en un objeto de su interés.</p>
+                                            <span t-if="d.indicador_proc3 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p>Percepción Auditiva y Visual</p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc4 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Reacciona con algunos gestos y movimientos de su
+                                                cuerpo al escuchar un sonido.
+                                            </p>
+                                            <span t-if="d.indicador_proc4 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Intenta identificar el lugar de donde proviene
+                                                un sonido a través del movimiento
+                                                de su cabeza.
+                                            </p>
+                                            <span t-if="d.indicador_proc4 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Mira hacia el lugar de donde proviene un
+                                                sonido.
+                                            </p>
+                                            <span t-if="d.indicador_proc4 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p>Percepción Visual</p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc5 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Fija su mirada en objetos que se le presenten en
+                                                frente de su rostro, por
+                                                ejemplo los de un móvil suspendido.
+                                            </p>
+                                            <span t-if="d.indicador_proc5 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Mueve su cabeza a la par del movimiento de un
+                                                objeto o persona.
+                                            </p>
+                                            <span t-if="d.indicador_proc5 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Sigue con la mirada a personas u objetos que se
+                                                mueven.
+                                            </p>
+                                            <span t-if="d.indicador_proc5 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p>Percepción sensorial</p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc6 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Reacciona por medio de gestos y movimientos
+                                                espontáneos con su cuerpo al
+                                                escuchar una persona desconocida.
+                                            </p>
+                                            <span t-if="d.indicador_proc6 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Utiliza gestos como la sonrisa al percibir a su
+                                                mamá o personas familiares y
+                                                ante personas desconocidas recurre al llanto o movimientos específicos
+                                                como
+                                                poner sus manos más rígidas.
+                                            </p>
+                                            <span t-if="d.indicador_proc6 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Se tranquiliza o cambia los movimientos del
+                                                cuerpo como reacción a la presencia
+                                                de una persona.
+                                            </p>
+                                            <span t-if="d.indicador_proc6 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p>Atención-Discriminación</p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc7 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Intenta alcanzar un objeto cercano a él,
+                                                explorando las posibilidades que le
+                                                ofrece este.
+                                            </p>
+                                            <span t-if="d.indicador_proc7 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Reconoce por medio de sus sentidos los efectos
+                                                de un objeto al estar en contacto
+                                                con el mismo de manera repetitiva. Por ejemplo al hacer uso de un
+                                                sonajero.
+                                            </p>
+                                            <span t-if="d.indicador_proc7 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Tira un objeto para que el adulto lo recoja
+                                                (empieza a reconocer la relación
+                                                causa y efecto; por el sonido que produce, movimiento al caer o por la
+                                                reacción
+                                                del adulto).
+                                            </p>
+                                            <span t-if="d.indicador_proc7 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <t t-if="d.periodo != 'Diagnostico'">
+                                        <tr valign="top">
+                                            <td colspan="4" height="80px">
+                                                <p><strong>Observación Maestros:</strong>
+                                                <span t-field="d.observaciones_cognitiva"/></p>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </table>
+                            </div>
+
+                            <div style="margin: 0 0 4% 0;">
+                                <h2>
+                                    Indicadores de la Dimensión Comunicativa
+                                </h2>
+                            </div>
+                            <div style="margin: 0 0 4% 0;">
+                                <table style="border:1px solid black">
+                                    <t t-if="d.periodo == 'Diagnostico'">
+                                        <tr style="background-color: #f49444">
+                                            <th colspan="5">Segundo Trimestre (De 4 a 6 meses)</th>
+                                        </tr>
+                                    </t>
+                                    <t t-else="">
+                                        <tr style="background-color: #f49444">
+                                            <th colspan="4">Segundo Trimestre (De 4 a 6 meses)</th>
+                                        </tr>
+                                    </t>
+                                    <tr style="background-color: #f49444">
+                                        <th>Proceso</th>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <th width="16%">NEI</th>
+                                        </t>
+                                        <th>Inicia el Proceso</th>
+                                        <th>Avanza el Proceso</th>
+                                        <th>Logra el indicador</th>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p>Expresión gestual</p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc8 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">
+                                                Explora gestos, sonidos y fonemas espontáneos que le generan una
+                                                sensación de familiaridad.
+                                            </p>
+                                            <span t-if="d.indicador_proc8 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Reconoce los gestos y tonos de voz de personas
+                                                familiares, respondiendo con
+                                                sus
+                                                propios gestos y sonidos para tener un contacto más cercano.
+                                            </p>
+                                            <span t-if="d.indicador_proc8 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Mira con atención el rostro de quien le habla,
+                                                respondiendo con sonrisa,
+                                                gorjeo,
+                                                balbuceo o con gestos.
+                                            </p>
+                                            <span t-if="d.indicador_proc8 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p>Expresión oral</p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc9 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Explora e intenta de manera constante emitir
+                                                diversos
+                                                sonidos al estar en
+                                                compañía de alguien.
+                                            </p>
+                                            <span t-if="d.indicador_proc9 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Al escuchar una persona cercana responde con la
+                                                emisión de sonidos
+                                                específicos,
+                                                por ejemplo gritos o balbuceos.
+                                            </p>
+                                            <span t-if="d.indicador_proc9 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Responde con balbuceos o sonidos a las
+                                                conversaciones de las personas más
+                                                cercanas.
+                                            </p>
+                                            <span t-if="d.indicador_proc9 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <t t-if="d.periodo != 'Diagnostico'">
+                                        <tr valign="top">
+                                            <td colspan="4" height="80px">
+                                                <p><strong>Observación Maestros:</strong>
+                                                    <span t-field="d.observaciones_comunicativa"/></p>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </table>
+                            </div>
+
+                            <div style="margin: 0 0 4% 0;">
+                                <h2>
+                                    Indicadores de la Dimensión Socio-afectiva
+                                </h2>
+                            </div>
+                            <div style="margin: 0 0 4% 0;">
+                                <table style="border:1px solid black">
+                                    <t t-if="d.periodo == 'Diagnostico'">
+                                        <tr style="background-color: #f49444">
+                                            <th colspan="5">Segundo Trimestre (De 4 a 6 meses)</th>
+                                        </tr>
+                                    </t>
+                                    <t t-else="">
+                                        <tr style="background-color: #f49444">
+                                            <th colspan="4">Segundo Trimestre (De 4 a 6 meses)</th>
+                                        </tr>
+                                    </t>
+                                    <tr style="background-color: #f49444">
+                                        <th>Proceso</th>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <th width="16%">NEI</th>
+                                        </t>
+                                        <th>Inicia el Proceso</th>
+                                        <th>Avanza el Proceso</th>
+                                        <th>Logra el indicador</th>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p>Afectivo-Interpretación</p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc10 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Emite gritos cuando una situación le genera
+                                                emoción.
+                                            </p>
+                                            <span t-if="d.indicador_proc10 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Se expresa por medio de leves sonrisas cuando
+                                                algo
+                                                le genera agrado.
+                                            </p>
+                                            <span t-if="d.indicador_proc10 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Responde con sonrisas y carcajadas a juegos de
+                                                personas cercanas.
+                                            </p>
+                                            <span t-if="d.indicador_proc10 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p>Socialización primaria</p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc11 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Distingue adultos cercanos, a través de acciones
+                                                como caricias y cantos.
+                                            </p>
+                                            <span t-if="d.indicador_proc11 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Involucra gestos, emisión de sonidos y
+                                                movimientos
+                                                espontáneos al percibir la
+                                                presencia cercana de alguien familiar.
+                                            </p>
+                                            <span t-if="d.indicador_proc11 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Identifica con mayor facilidad a las personas
+                                                cercanas, manifestándolo a través
+                                                del movimiento continuo de manos y piernas.
+                                            </p>
+                                            <span t-if="d.indicador_proc11 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <t t-if="d.periodo != 'Diagnostico'">
+                                        <tr valign="top">
+                                            <td colspan="4" height="80px">
+                                                <p><strong>Observación Maestros:</strong>
+                                                    <span t-field="d.observaciones_socioafectiva"/></p>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </table>
+                            </div>
+                            <div style="margin: 0 0 4% 0;">
+                                <h2>
+                                    Indicadores de la Dimensión Corporal
+                                </h2>
+                            </div>
+                            <div style="margin: 0 0 4% 0;">
+                                <table style="border:1px solid black">
+                                    <t t-if="d.periodo == 'Diagnostico'">
+                                        <tr style="background-color: #f49444">
+                                            <th colspan="5">Esquema corporal</th>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <p>Orientación temporal y espacial</p>
+                                            </td>
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc12 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                            <td align="center">
+                                                <p style="text-align:left;">Explora por medio de sus sentidos los
+                                                    distintos contactos y acciones que
+                                                    realizan los adultos que se encuentran a su alrededor.
+                                                </p>
+                                                <span t-if="d.indicador_proc12 == '33'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                            <td align="center">
+                                                <p style="text-align:left;">Percibe a través de las sensaciones que más
+                                                    le agradan o desagradan por
+                                                    medio
+                                                    del contacto con sus sentidos hacia el mundo que lo rodea.
+                                                </p>
+                                                <span t-if="d.indicador_proc12 == '66'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                            <td align="center">
+                                                <p style="text-align:left;">A través de los diferentes momentos
+                                                    cotidianos (alimentación, sueño, juego,
+                                                    cambio, etc.), empieza a familiarizarse con las diferentes
+                                                    transiciones y
+                                                    dinámicas de un día.
+                                                </p>
+                                                <span t-if="d.indicador_proc12 == '100'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <t t-if="d.periodo == 'Diagnostico'">
+                                        <tr style="background-color: #f49444">
+                                            <th colspan="5">Imagen Corporal</th>
+                                        </tr>
+                                    </t>
+                                    <t t-else="">
+                                        <tr style="background-color: #f49444">
+                                            <th colspan="4">Imagen Corporal</th>
+                                        </tr>
+                                    </t>
+                                    <tr style="background-color: #f49444">
+                                        <th>Proceso</th>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <th width="16%">NEI</th>
+                                        </t>
+                                        <th>Inicia el Proceso</th>
+                                        <th>Avanza el Proceso</th>
+                                        <th>Logra el indicador</th>
+                                    </tr>
+                                    <tr>
+                                        <td rowspan="4">
+                                            <p>Exploración táctil–Reflejos de agarre</p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc13 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">En las primeras semanas lleva las manos hacia su
+                                                boca como forma de exploración
+                                                sensorial.
+                                            </p>
+                                            <span t-if="d.indicador_proc13 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Al lograr abrir de forma pausada los puños de
+                                                sus manos, logra percibir con sus
+                                                dedos una nueva forma de exploración de su rostro.
+                                            </p>
+                                            <span t-if="d.indicador_proc13 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Lleva sus manos a la cara y las reconoce a
+                                                través de la exploración de su
+                                                rostro.
+                                            </p>
+                                            <span t-if="d.indicador_proc13 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc14 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Agita sus manos espontáneamente haciendo uso de
+                                                sus brazos desde el codo, en
+                                                ocasiones mantiene su puño cerrado.
+                                            </p>
+                                            <span t-if="d.indicador_proc14 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Explora y percibe las distintas formas en las
+                                                que pueden poner sus manos en
+                                                contacto, ya sea al tocarlas con sus dedos, las palmas de sus manos o al
+                                                juntar
+                                                los puños uno en frente del otro.
+                                            </p>
+                                            <span t-if="d.indicador_proc14 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Junta, separa y agita sus manos, repite esta
+                                                acción demostrando la adquisición
+                                                de esta destreza.
+                                            </p>
+                                            <span t-if="d.indicador_proc14 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc15 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Intenta alcanzar con sus manos objetos que están
+                                                cerca, de igual manera los que
+                                                se encuentran suspendidos sobre él. Es capaz de llevar sus manos a la
+                                                boca sin
+                                                sostener algún objeto.
+                                            </p>
+                                            <span t-if="d.indicador_proc15 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Por medio del agarre de prensión, logra sostener
+                                                y apretar con fuerza objetos de
+                                                tamaño mediano con alguna de sus manos, agitándolo repetitivamente para
+                                                luego
+                                                iniciar a llevarlo a su boca.
+                                            </p>
+                                            <span t-if="d.indicador_proc15 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Toma un objeto lo agita, se lo lleva a la boca
+                                                para conocerlo más a fondo.
+                                            </p>
+                                            <span t-if="d.indicador_proc15 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc16 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Logra alcanzar objetos que se encuentran a
+                                                alrededor, descubriendo distintas
+                                                alternativas para hacer agarre de los mismos.
+                                            </p>
+                                            <span t-if="d.indicador_proc16 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Percibe con sus manos el efecto de un objeto al
+                                                caer, intentando de manera
+                                                repetitiva agarrarlo y soltarlo varias veces.
+                                            </p>
+                                            <span t-if="d.indicador_proc16 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Agarra y suelta involuntariamente los objetos.
+                                            </p>
+                                            <span t-if="d.indicador_proc16 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p>Conciencia Corporal (1)</p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc17 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Ubica sus manos en su boca como forma de
+                                                percibir su cuerpo a través del uso de
+                                                sus sentidos.
+                                            </p>
+                                            <span t-if="d.indicador_proc17 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Agita sus manos de manera constante, también es
+                                                capaz de abrir y cerrar sus
+                                                manos explorando dicho movimiento al tocar su rostro o sus manos entre
+                                                sí.
+                                            </p>
+                                            <span t-if="d.indicador_proc17 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Empieza a descubrirse y reconocerse a sí mismo,
+                                                a través del movimiento de sus
+                                                manos.
+                                            </p>
+                                            <span t-if="d.indicador_proc17 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p>Conciencia Corporal (2)</p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc18 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Fija su mirada en el reflejo de su rostro en un
+                                                espejo, intentando
+                                                espontáneamente realizar determinados gestos, como sonreír o sacar su
+                                                lengua.
+                                            </p>
+                                            <span t-if="d.indicador_proc18 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Toca el reflejo de sí mismo mientras realiza
+                                                gestos, intentando explorar
+                                                distintas formas de contacto con su imagen.
+                                            </p>
+                                            <span t-if="d.indicador_proc18 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Se asombra y mira fijamente su imagen, al verse
+                                                reflejado en un espejo.
+                                            </p>
+                                            <span t-if="d.indicador_proc18 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td rowspan="4">
+                                            <p>Tono Muscular</p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc19 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Al sostenerlo por sus manos, pone rígido su
+                                                tronco y cabeza al momento de
+                                                llevarla hacia arriba.
+                                            </p>
+                                            <span t-if="d.indicador_proc19 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Relaja su cabeza y tronco cuando se sienta con
+                                                algún apoyo y al estar tomado de
+                                                las manos.
+                                            </p>
+                                            <span t-if="d.indicador_proc19 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Cuando es sostenido por las manos, el niño
+                                                intenta sentarse.
+                                            </p>
+                                            <span t-if="d.indicador_proc19 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc20 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">De manera inicial solamente levanta la cabeza y
+                                                el pecho por unos instantes sin
+                                                el apoyo de sus brazos.
+                                            </p>
+                                            <span t-if="d.indicador_proc20 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Al realizar una leve flexión de sus brazos,
+                                                percibe que puede utilizarlos como
+                                                base para levantar más fácilmente su pecho y cabeza.
+                                            </p>
+                                            <span t-if="d.indicador_proc20 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Acostado boca abajo, se apoya en los antebrazos,
+                                                curvando suavemente la espalda
+                                                para levantar la cabeza.
+                                            </p>
+                                            <span t-if="d.indicador_proc20 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc21 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Puede mover su cabeza de un lado a otro, estando
+                                                acostado boca arriba o boca
+                                                abajo.
+                                            </p>
+                                            <span t-if="d.indicador_proc21 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Estando boca abajo, hace uso del movimiento de
+                                                su cabeza para intentar
+                                                espontáneamente girar hacia arriba.
+                                            </p>
+                                            <span t-if="d.indicador_proc21 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Estando acostado de lado, puede girar hacia la
+                                                posición boca arriba.
+                                            </p>
+                                            <span t-if="d.indicador_proc21 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc22 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Se muestra relajado al ubicarlo en una posición
+                                                sentado, sin mantener su cuerpo
+                                                rígido.
+                                            </p>
+                                            <span t-if="d.indicador_proc22 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Se recuesta con su espalda sobre un apoyo o al
+                                                estar tomado de las manos, con el
+                                                tiempo fortalece su fuerza postural al estar en esta posición.
+                                            </p>
+                                            <span t-if="d.indicador_proc22 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Puede sentarse con ayuda (con el apoyo de
+                                                cojines), mantiene esta postura por
+                                                períodos cortos de tiempo.
+                                            </p>
+                                            <span t-if="d.indicador_proc22 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <t t-if="d.periodo == 'Diagnostico'">
+                                        <tr style="background-color: #f49444">
+                                            <th colspan="5">De manipulación (de 4 a 6 meses)</th>
+                                        </tr>
+                                    </t>
+                                    <t t-else="">
+                                        <tr style="background-color: #f49444">
+                                            <th colspan="4">De manipulación (de 4 a 6 meses)</th>
+                                        </tr>
+                                    </t>
+                                    <tr>
+                                        <td rowspan="3">
+                                            <p>Prensión</p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc23 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">De manera inicial, lleva sus brazos hacia algún
+                                                objeto que esté cerca y que sea
+                                                de su interés.
+                                            </p>
+                                            <span t-if="d.indicador_proc23 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Explora con sus manos las posibilidades que le
+                                                permitan un mejor agarre de los
+                                                objetos, haciendo uso de su fuerza para sostenerlo.
+                                            </p>
+                                            <span t-if="d.indicador_proc23 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Dirige sus manos hacia los objetos que llaman su
+                                                interés agarrándolos con
+                                                firmeza por un tiempo más prolongado.
+                                            </p>
+                                            <span t-if="d.indicador_proc23 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc24 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Dirige su mirada inicialmente hacia el objeto
+                                                que convoca su interés, intentando
+                                                hacer contacto con los mismos al estirar sus brazos.
+                                            </p>
+                                            <span t-if="d.indicador_proc24 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Estira sus brazos como forma de alcanzar y hacer
+                                                un agarre de los objetos más
+                                                cercanos a su cuerpo.
+                                            </p>
+                                            <span t-if="d.indicador_proc24 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Boca abajo, Coge los objetos que le atraen,
+                                                levantando sus piernas a la vez.
+                                            </p>
+                                            <span t-if="d.indicador_proc24 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc25 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Muestra interés por explorar las posibilidades
+                                                que le brinda un objeto haciendo
+                                                uso de todos sus sentidos.
+                                            </p>
+                                            <span t-if="d.indicador_proc25 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Fortalece cada vez más sus agarres al pasar un
+                                                objeto de una mano a otra.
+                                            </p>
+                                            <span t-if="d.indicador_proc25 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Agarra los objetos y los traslada de un lugar a
+                                                otro.
+                                            </p>
+                                            <span t-if="d.indicador_proc25 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <t t-if="d.periodo != 'Diagnostico'">
+                                        <tr valign="top">
+                                            <td colspan="4" height="80px">
+                                                <p><strong>Observación Maestros:</strong>
+                                                    <span t-field="d.observaciones_corporal"/></p>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </table>
+                            </div>
+                            <div style="margin: 0 0 4% 0;">
+                                <h2>
+                                    Indicadores de la Dimensión Creativa
+                                </h2>
+                            </div>
+                            <div style="margin: 0 0 4% 0;">
+                                <table style="border:1px solid black">
+                                    <tr style="background-color: #f49444">
+                                        <th>Proceso</th>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <th width="16%">NEI</th>
+                                        </t>
+                                        <th>Inicia el Proceso</th>
+                                        <th>Avanza el Proceso</th>
+                                        <th>Logra el indicador</th>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p>Expresión</p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc26 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">A través de la observación logra imitar los
+                                                gestos que realizan los adultos más
+                                                cercanos a su entorno.
+                                            </p>
+                                            <span t-if="d.indicador_proc26 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Al percibir determinadas necesidades que tiene,
+                                                por medio de la expresión de
+                                                gestos y sonidos convoca la atención del adulto.
+                                            </p>
+                                            <span t-if="d.indicador_proc26 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Utiliza distintos modos para expresar sus
+                                                emociones (gesto, llanto, risa,
+                                                balbuceo), estableciendo nuevas relaciones con los adultos que lo
+                                                rodean.
+                                            </p>
+                                            <span t-if="d.indicador_proc26 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p>Exploración de objetos–Creatividad</p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc27 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">Explora y distingue distintos materiales que se
+                                                encuentran en su mundo más
+                                                cercano y que convocan su atención.
+                                            </p>
+                                            <span t-if="d.indicador_proc27 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Reconoce de forma paulatina y repetitivamente
+                                                las acciones que puede realizar
+                                                con un objeto, encontrando los efectos en el mismo, por ejemplo al
+                                                agitar un
+                                                sonajero reconoce que puede generar un sonido.
+                                            </p>
+                                            <span t-if="d.indicador_proc27 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Resuelve problemas valiéndose de la
+                                                experimentación, ensayo y error.
+                                            </p>
+                                            <span t-if="d.indicador_proc27 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p>Sensibilidad</p>
+                                        </td>
+                                        <t t-if="d.periodo == 'Diagnostico'">
+                                            <td align="center">
+                                                <span t-if="d.indicador_proc28 == '0'">
+                                                    <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                                </span>
+                                            </td>
+                                        </t>
+                                        <td align="center">
+                                            <p style="text-align:left;">De manera espontánea, explora las diversas
+                                                posibilidades de uso que le brinda un
+                                                objeto.
+                                            </p>
+                                            <span t-if="d.indicador_proc28 == '33'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Por medio de sus sentidos percibe y discrimina
+                                                las distintas acciones que puede
+                                                realizar al estar en contacto con un objeto. Por ejemplo al agarrarlo,
+                                                dejarlo
+                                                caer, agitarlo, entre otras.
+                                            </p>
+                                            <span t-if="d.indicador_proc28 == '66'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                        <td align="center">
+                                            <p style="text-align:left;">Explora diversos materiales y elementos con
+                                                diferentes características.
+                                            </p>
+                                            <span t-if="d.indicador_proc28 == '100'">
+                                                <img src="conectu_ninos/static/src/img/check.png" width="20px" height="20px"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <t t-if="d.periodo != 'Diagnostico'">
+                                        <tr valign="top">
+                                            <td colspan="4" height="80px">
+                                                <p><strong>Observación Maestros:</strong>
+                                                    <span t-field="d.observaciones_creativa"/></p>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </table>
+                            </div>
+                            <br/>
+                            <t t-if="d.periodo != 'Diagnostico'">
+                                <table>
+                                    <tr valign="top">
+                                        <td height="200px" width="1000px">
+                                            <strong>Observación Familias:</strong>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top">
+                                        <td height="200px" width="1000px">
+                                            <strong>Acuerdos:</strong>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <table style="border:hidden;width:100%">
+                                    <tr style="border:hidden">
+                                        <td align="center" style="border:hidden">
+                                            <hr width="180px"/>
+                                        </td>
+                                        <td align="center" style="border:hidden">
+                                            <hr width="180px"/>
+                                        </td>
+                                        <td align="center" style="border:hidden">
+                                            <hr width="180px"/>
+                                        </td>
+                                    </tr>
+                                    <tr style="border:hidden">
+                                        <td align="center" style="border:hidden">
+                                            <span>Maestro</span>
+                                        </td>
+                                        <td align="center" style="border:hidden">
+                                            <span>Maestro</span>
+                                        </td>
+                                        <td align="center" style="border:hidden">
+                                            <span>Coordinador general</span>
+                                        </td>
+                                    </tr>
+                                    <tr valign="center">
+                                        <td align="center" colspan="3">
+                                            <br/>
+                                            <br/>
+                                            <br/>
+                                            <br/>
+                                            <hr width="180px"/>
+                                        </td>
+                                    </tr>
+                                    <tr valign="center" style="border:hidden">
+                                        <td align="center" colspan="3"><span>Representante de familia</span></td>
+                                    </tr>
+                                </table>
+                            </t>
+                        </div>
+                        <div style="page-break-before: always;"/>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

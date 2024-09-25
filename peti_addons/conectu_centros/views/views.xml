@@ -1,0 +1,393 @@
+<odoo>
+    <data>
+        <record id="action_conectu_centros_school_form" model="ir.actions.act_window">
+            <field name="name">Centros</field>
+            <field name="res_model">conectu_centros.school</field>
+            <field name="domain">[('company_id','=',allowed_company_ids)]</field>
+            <field name="view_mode">tree,form,graph,pivot</field>
+        </record>
+
+        <record id="action_conectu_centros_grupos" model="ir.actions.act_window">
+            <field name="name">Grupos</field>
+            <field name="res_model">conectu_centros.grupos</field>
+            <field name="domain">[('estado','=','activo'),('centro_gru_id.company_id','=',allowed_company_ids),('user_id','=',uid)]</field>
+            <field name="context">{'group_by': ['centro_gru_id'], 'expand': 1}</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="action_conectu_centros_encuentros_grupales" model="ir.actions.act_window">
+            <field name="name">Encuentros grupales</field>
+            <field name="res_model">encuentros.grupales</field>
+            <field name="domain">[('centro_id.company_id','=',allowed_company_ids)]</field>
+            <field name="context">{'group_by': ['centro_id'], 'expand': 1}</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Form View Of School Information -->
+        <record id="view_conectu_centros_school_form" model="ir.ui.view">
+            <field name="name">conectu_centros.school.form</field>
+            <field name="model">conectu_centros.school</field>
+            <field name="arch" type="xml">
+                <form string="Registro del centro">
+                    <header>
+                        <field name="estado" widget="statusbar" statusbar_visible="activo,inactivo" options="{'clickable': '1', 'fold_field': 'fold'}"/>
+                    </header>
+                    <sheet>
+                        <separator string="Información del Centro"/>
+                        <h2>
+                            <field name="name" string="Nombre " placeholder="Nombre del Centro"/>
+                            <field name="company_id" invisible="1"/>
+                        </h2>
+                        <group>
+                            <field name="fotografia" widget="image" style="width: 400px; height: 350px;"/>
+                        </group>
+                        <group>
+                            <group string="Ubicación del Centro" col="4" colspan="4">
+                                <label for="street" string="Dirección"/>
+                                <div class="o_address_format">
+                                    <field name="street" class="o_address_street" placeholder="Dirección..."/>
+                                    <field name="street2" class="o_address_street" placeholder="Localidad o Barrio..."/>
+                                    <field name="country_id" class="o_address_city,oe_no_button" placeholder="País"
+                                           options="{&quot;no_open&quot;: true}" required="1"/>
+                                    <field name="city" class="o_address_city" placeholder="Ciudad" required="1"/>
+                                    <field name="state_id" class="o_address_state"
+                                           domain="[('country_id','=',country_id)]" required="1"
+                                           placeholder="Departamento" options="{&quot;no_open&quot;: true}"/>
+                                    <field name="zona" string="Zona" placeholder="Zona"/>
+                                    <field name="telefono" placeholder="Teléfono de contacto"/>
+                                    <field name="currency_id" placeholder="Select Or Create Currency" invisible="True"/>
+                                    <field name="lang" placeholder="Language" invisible="True"/>
+                                </div>
+                            </group>
+                            <group col="4" colspan="4">
+                                <field name="fecha_apertura" placeholder="Seleccione fecha"/>
+                                <field name="modalidad"/>
+                                <field name="estrato"/>
+                                <field name="inicio_ano_escolar"/>
+                                <field name="tipo_centro"/>
+                            </group>
+                        </group>
+                        <group string="Capacidad del Centro" col="4" colspan="4">
+                            <field name="area" placeholder="Área Construida"/>
+                            <field name="num_aulas"/>
+                            <field name="num_areas_sensoriales"/>
+                            <field name="capacidad_fam"/>
+                            <field name="capacidad_inst"/>
+                            <field name="capacidad_total"/>
+                        </group>
+                        <notebook colspan="4">
+                            <page string="PERÍODOS">
+                                <field name="periodo_ids" colspan="4">
+                                    <tree string="Reference" editable="top">
+                                        <field name="centro_per_id" invisible="1"/>
+                                        <field name="year" placeholder="Año"/>
+                                        <field name="calendario" placeholder="Calendario"/>
+                                        <field name="name" placeholder="Nombre del grupo"/>
+                                        <field name="estado" placeholder="Seleccione Estado" required="1"/>
+                                    </tree>
+                                    <form string="Reference">
+                                        <group col="4" colspan="4">
+                                            <field name="year" placeholder="Nombre"/>
+                                            <field name="calendario" placeholder="apellido"/>
+                                            <field name="name" placeholder="Nombre del Grupo"/>
+                                            <field name="estado" placeholder="Seleccione Estado"/>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                            <page string="GRUPOS">
+                                <field name="grupo_ids" colspan="4">
+                                    <tree string="Reference" editable="top">
+                                        <field name="centro_gru_id" invisible="1"/>
+                                        <field name="name" placeholder="Nombre"/>
+                                        <field name="periodo_id" placeholder="Período" domain="[('centro_per_id','=',parent.id), ('estado','=','Vigente')]"/>
+                                        <field name="maestro" placeholder="Maestro" domain="[('company_id', '=', parent.company_id), ('estado','!=','Inactivo')]"/>
+                                        <field name="maestro2" placeholder="Maestro 2" domain="[('company_id', '=', parent.company_id), ('estado','!=','Inactivo')]"/>
+                                        <field name="estado" placeholder="Estado"/>
+                                        <field name="modalidad"
+                                               attrs="{'column_invisible':[('parent.modalidad', '!=', 'Familiar e Institucional')]}"/>
+                                        <field name="n_ninos"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="PARTICIPACIÓN DE LAS FAMILIAS">
+                                <field name="programa_ids" colspan="4">
+                                    <tree string="Reference" editable="top">
+                                        <field name="fecha_programa" placeholder="Fecha y hora programa"/>
+                                        <field name="tipo_programa_id" placeholder="Tipo Programa"/>
+                                        <field name="descripcion" placeholder="Descripción"/>
+                                        <field name="lugar" placeholder="Lugar"/>
+                                        <field name="nparticipantes" placeholder="Participantes"/>
+                                        <field name="nconvocados" placeholder="Convocados"/>
+                                        <field name="porc_participantes" widget="progressbar"/>
+                                        <field name="adjunto_programa" filename="document_name"/>
+                                        <field name="document_name" invisible="1"/>
+                                    </tree>
+                                    <form string="Reference">
+                                        <group col="4" colspan="4">
+                                            <field name="fecha_programa" placeholder="Fecha y hora programa"/>
+                                            <field name="tipo_programa_id" placeholder="Tipo Programa"/>
+                                            <field name="descripcion" placeholder="Descripción Programa"/>
+                                            <field name="lugar" placeholder="Lugar"/>
+                                            <field name="nparticipantes" placeholder="Participantes"/>
+                                            <field name="nconvocados" placeholder="Convocados"/>
+                                            <field name="porc_participantes"/>
+                                            <field name="adjunto_programa" filename="document_name"/>
+                                            <field name="document_name" invisible="1"/>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                            <page string="ACOMPAÑAMIENTOS PEDAGÓGICOS">
+                                <field name="des_equipo_ids" colspan="4">
+                                    <tree string="Reference">
+                                        <field name="name" placeholder="Categoría"/>
+                                        <field name="ano" placeholder="Año"/>
+                                        <field name="mes" placeholder="Mes"/>
+                                        <field name="nacompañamientos" placeholder="Acompañamientos"/>
+                                        <field name="naulas" placeholder="# Aulas y Áreas "/>
+                                        <field name="porc_acompañamientos_des" widget="progressbar"/>
+                                        <field name="adjunto_des_equipo" filename="document_name1"/>
+                                        <field name="document_name1" invisible="1"/>
+                                    </tree>
+                                    <form string="Reference">
+                                        <group col="4" colspan="4">
+                                            <field name="name" placeholder="Categoria"/>
+                                            <field name="ano" placeholder="Año"/>
+                                            <field name="mes" placeholder="Mes"/>
+                                            <field name="nacompañamientos" placeholder="Acompañamientos"/>
+                                            <field name="naulas" placeholder="# Aulas y Áreas"/>
+                                            <field name="porc_acompañamientos_des"/>
+                                            <field name="adjunto_des_equipo" filename="document_name1"/>
+                                            <field name="document_name1" invisible="1"/>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                            <page string="FORMACIÓN A MAESTROS">
+                                <field name="tertulia_ids" colspan="4">
+                                    <tree string="Reference" editable="top">
+                                        <field name="mes" placeholder="Mes"/>
+                                        <field name="tertulias_jornadas" placeholder="Selecciones"/>
+                                        <field name="cual" placeholder="Otro" attrs="{'invisible': [('tertulias_jornadas','!=','Otro')]}"/>
+                                        <field name="tema" placeholder=""/>
+                                        <field name="descripcion" placeholder="Ingrese descripción"/>
+                                    </tree>
+                                    <form string="Reference">
+                                        <group col="4" colspan="4">
+                                            <field name="mes" placeholder="Mes"/>
+                                            <field name="tertulias_jornadas" placeholder="Seleccione tipo"/>
+                                            <field name="tema" placeholder=""/>
+                                            <field name="descripcion" placeholder="Ingrese descripción"/>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                            <page string="ENCUENTROS GRUPALES">
+                                <field name="encuentros_ids" colspan="4">
+                                    <tree editable="top">
+                                        <field name="company_id" invisible="1"/>
+                                        <field name="centro_id" invisible="1"/>
+                                        <field name="fecha"/>
+                                        <field name="lugar"/>
+                                        <field name="modalidad"/>
+                                        <field name="grupo_id" domain="[('centro_gru_id','=',parent.id)]"/>
+                                        <field name="maestro1" />
+                                        <field name="maestro2" />
+                                        <field name="n_ninos"/>
+                                        <field name="n_asistentes"/>
+                                        <field name="indicador_asistentes"/>
+                                    </tree>
+                                </field>
+
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_grupo_form" model="ir.ui.view">
+            <field name="name">view_grupo_form</field>
+            <field name="model">conectu_centros.grupos</field>
+            <field name="arch" type="xml">
+                <form create="0">
+                    <header>
+                        <field name="estado" widget="statusbar" statusbar_visible="activo,inactivo" options="{'clickable': '1', 'fold_field': 'fold'}"/>
+                    </header>
+                    <sheet>
+                        <field name="company_id" invisible="1"/>
+                        <group col="4" colspan="6">
+                            <field name="centro_gru_id" readonly="1"/>
+                            <field name="name"/>
+                            <field name="display_name" invisible="1"/>
+                            <field name="periodo_id" domain="[('centro_per_id','=',centro_gru_id),('estado','=','Vigente')]"/>
+                            <field name="modalidad" readonly="1"/>
+                            <field name="maestro" domain="[('company_id', '=', company_id), ('estado','!=','Inactivo')]"/>
+                            <field name="maestro2" domain="[('company_id', '=', company_id), ('estado','!=','Inactivo')]"/>
+                        </group>
+                        <field name="user_id">
+                            <tree>
+                                <field name="name"/>
+                                <field name="login"/>
+                                <field name="lang"/>
+                            </tree>
+                        </field>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Tree View Of School Information -->
+        <record id="view_conectu_centros_school_tree" model="ir.ui.view">
+            <field name="name">conectu_centros.school.tree</field>
+            <field name="model">conectu_centros.school</field>
+            <field name="arch" type="xml">
+                <tree string="Informacion Centros">
+                    <field name="name" string="Nombre Centro"/>
+                    <field name="city" string="Ciudad"/>
+                    <field name="state_id" string="Departamento"/>
+                    <field name="zona" string="Zona"/>
+                    <field name="tipo_centro" string="Tipo"/>
+                    <field name="telefono" string="Telefono de Contacto"/>
+                    <field name="capacidad_total" string="Capacidad"/>
+                    <field name="estado"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_conectu_centros_school_graph" model="ir.ui.view">
+            <field name="name">conectu_centros.school.graph</field>
+            <field name="model">conectu_centros.school</field>
+            <field name="arch" type="xml">
+                <graph string="Grafica Centros">
+                    <field name="name"/>
+                    <field name="capacidad_fam" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        <record id="view_conectu_centros_school_pivot" model="ir.ui.view">
+            <field name="name">conectu_centros.school.pivot</field>
+            <field name="model">conectu_centros.school</field>
+            <field name="arch" type="xml">
+                <pivot string="Resumen Centros">
+                    <field name="name" type="row"/>
+                    <field name="capacidad_fam" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- Tree View Of Grupos Information -->
+        <record id="view_conectu_centros_grupos_tree" model="ir.ui.view">
+            <field name="name">conectu_centros.grupos.tree</field>
+            <field name="model">conectu_centros.grupos</field>
+            <field name="arch" type="xml">
+                <tree string="Informacion Grupos" create="0" expand="1">
+                    <field name="centro_gru_id" string="Centro"/>
+                    <field name="name" string="Nombre Grupo"/>
+                    <field name="periodo_id" string="periodo"/>
+                    <field name="maestro" string="Maestro 1"/>
+                    <field name="maestro2" string="Maestro 2"/>
+                    <field name="modalidad" string="Modalidad"/>
+                    <field name="estado"/>
+                    <field name="n_ninos"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Tree View Of Encuentros Grupales Information -->
+        <record id="view_conectu_centros_encuentros_grupales_tree" model="ir.ui.view">
+            <field name="name">conectu_centros.encuentros.grupales.tree</field>
+            <field name="model">encuentros.grupales</field>
+            <field name="groups_id" eval="[(4, ref('conectu_centros.conectu_centros_educador_group'))]"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="company_id" invisible="1"/>
+                    <field name="centro_id"/>
+                    <field name="fecha"/>
+                    <field name="lugar"/>
+                    <field name="modalidad"/>
+                    <field name="grupo_id" />
+                    <field name="maestro1" />
+                    <field name="maestro2" />
+                    <field name="n_ninos"/>
+                    <field name="n_asistentes"/>
+                    <field name="indicador_asistentes"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Tree View Of Encuentros Grupales Information -->
+        <record id="view_conectu_centros_encuentros_grupales_form" model="ir.ui.view">
+            <field name="name">conectu_centros.encuentros.grupales.form</field>
+            <field name="model">encuentros.grupales</field>
+            <field name="groups_id" eval="[(4, ref('conectu_centros.conectu_centros_educador_group'))]"/>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <field name="company_id" invisible="1"/>
+                        <group>
+                            <group>
+                                <field name="centro_id" domain="[('company_id', 'in', allowed_company_ids)]"/>
+                                <field name="grupo_id" />
+                                <field name="modalidad"/>
+                                <field name="maestro1" />
+                                <field name="maestro2" />
+                            </group>
+                            <group>
+                                <field name="fecha"/>
+                                <field name="lugar"/>
+                            </group>
+                            <group>
+                                <field name="n_ninos"/>
+                                <field name="n_asistentes"/>
+                                <field name="indicador_asistentes"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Inherited Form View Of Company -->
+        <record id="view_company_form_inherit" model="ir.ui.view">
+            <field name="name">res.company.form</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <field name="name" position="attributes">
+                    <attribute name="string">Nombre Centro</attribute>
+                </field>
+            </field>
+        </record>
+
+        <!--Filtro de estado del niño-->
+        <record id="view_grupo_search" model="ir.ui.view">
+            <field name="name">search.grupo</field>
+            <field name="model">conectu_centros.grupos</field>
+            <field name="arch" type="xml">
+                <search string="Estado">
+                    <field name="estado"/>
+                    <separator/>
+                    <filter string="Activo" name="Activo" domain="[('estado', '=', 'Anactivo')]"/>
+                    <filter string="Inactivo" name="Inactivo" domain="[('estado', '=', 'Inactivo')]"/>
+                    <filter name="search_default_group_school_id" string="Centro" domain="[]"
+                        context="{'group_by':'centro_gru_id', 'expand': 1}"/>
+                </search>
+            </field>
+        </record>
+
+        <menuitem id="menu_conectu_centros_root" name="Centros"
+                  web_icon="conectu_centros,static/description/centros.png" sequence="3"
+                  groups="conectu_centros_coordinador_group,conectu_centros_administrador_group,conectu_centros_educador_group"/>
+        <menuitem id="menu_conectu_centros_categ" name="Registro" parent="menu_conectu_centros_root" sequence="0"/>
+        <menuitem id="menu_conectu_centros" name="Centros" parent="menu_conectu_centros_categ" sequence="1"
+                  action="action_conectu_centros_school_form"/>
+        <menuitem id="menu_conectu_centros_grupos" name="Grupos" parent="menu_conectu_centros_root" sequence="10"
+                  action="action_conectu_centros_grupos"/>
+        <menuitem id="menu_conectu_centros_encuentros_grupales" name="Encuentros Grupales" parent="menu_conectu_centros_root" sequence="20"
+                  groups="conectu_centros.conectu_centros_educador_group"
+                  action="action_conectu_centros_encuentros_grupales"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,65 @@
+<odoo>
+    <data>
+    <record id="action_form_card" model="ir.actions.report">
+                <field name="name">Formulario Niño</field>
+                <field name="model">conectu_ninos.children</field>
+                <field name="report_type">qweb-pdf</field>
+                <field name="report_name">conectu_ninos.report_form</field>
+                <field name="print_report_name">'Formulario Nino - %s' % (object.nombre)</field>
+                <field name="binding_model_id" ref="model_conectu_ninos_children"/>
+        </record> 
+        <template id="report_form">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="d">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <h2>Formulario</h2>
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Item</th>
+                                        <th scope="col">Descripcion</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="table-success">
+                                        <th scope="row">Nombre</th>
+                                        <td>
+                                            <span t-field="d.nombre"/>
+                                        </td>
+                                    </tr>
+                                    <tr class="table-success">
+                                        <th scope="row">Apellido</th>
+                                        <td>
+                                            <span t-field="d.apellido"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Documento</th>
+                                        <td>
+                                            <span t-field="d.num_documento"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Nacionalidad</th>
+                                        <td>
+                                            <span t-field="d.nacionalidad"/>
+                                        </td>
+                                    </tr>
+                                    <tr class="table-info">
+                                        <th scope="row">Genero</th>
+                                        <td>
+                                            <span t-field="d.sexo"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+
+    </data>
+</odoo>

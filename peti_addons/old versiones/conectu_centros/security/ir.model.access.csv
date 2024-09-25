@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_conectu_centros_periodos,conectu_centros.periodos,model_conectu_centros_periodos,base.group_user,1,1,1,1
+access_conectu_centros_des_equipos,conectu_centros.des_equipos,model_conectu_centros_des_equipos,base.group_user,1,1,1,1
+access_conectu_centros_tertulias,conectu_centros.tertulias,model_conectu_centros_tertulias,base.group_user,1,1,1,1
+access_conectu_centros_tipos_programas,conectu_centros.tipos_programas,model_conectu_centros_tipos_programas,base.group_user,1,1,1,1
+access_conectu_centros_school,conectu_centros.school,model_conectu_centros_school,base.group_user,1,1,1,1
+access_conectu_centros_grupos,conectu_centros.grupos,model_conectu_centros_grupos,base.group_user,1,1,1,1
+access_conectu_centros_programas,conectu_centros.programas,model_conectu_centros_programas,base.group_user,1,1,1,1
+
+

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+
+    <record id="No_Aplica" model="conectu_ninos.vulnerabilidad_familia">
+            <field name="name">Ninguno</field>            
+    </record>
+    <record id="Madre_cabeza_de_Familia" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Madre/Padre cabeza de familia</field>            
+    </record>
+    <record id="Situación_de_Desplazamiento" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Situación o víctima de desplazamiento forzado</field>            
+    </record>
+    <record id="Conflicto_Armado" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Víctima de Conflicto armado</field>            
+    </record>
+    <record id="Reinsertado" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Reinsertado</field>            
+    </record>
+    <record id="Desempleado" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Cuidadores en situación de Desempleo</field>            
+    </record>
+    <record id="Enfermedad_conectu" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Cabeza de hogar sufre de alguna enfermedad</field>            
+    </record>
+    <record id="Analfabetismo" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Cuidadores con analfabetismo</field>            
+    </record>
+    <record id="Desnutricion" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Cuidadores con Desnutrición</field>            
+    </record>
+    <record id="Adicciones" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Cuidadores con Adicciones</field>            
+    </record>
+    <record id="Inasistencia_Alimentaria" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Inasistencia Alimentaria</field>            
+    </record>
+    <record id="Carencia_de_Vivienda" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Carencia de Vivienda</field>            
+    </record>
+    <record id="Población_Migrante" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Población Migrante</field>            
+    </record>
+    <record id="Afectados_Ola_invernal" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Afectados Ola invernal</field>            
+    </record>
+    <record id="violencia_intrafamiliar" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Posible o confirmada violencia intrafamiliar </field>            
+    </record>
+    <record id="Discapacidad" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Situación de discapacidad de uno de los cuidadores</field>            
+    </record>
+    <record id="Habilidad_calle" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Cuidadores con habitabilidad en calle</field>            
+    </record>
+    <record id="Zona_de_tolerancia" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Cuidadores con habitabilidad en zonas de tolerancia</field>            
+    </record>
+    <record id="sancion_judicial" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Cuidadores con sanción judicial</field>            
+    </record>
+    <record id="Otro" model="conectu_ninos.vulnerabilidad_familia">
+        <field name="name">Otro</field>            
+    </record>
+    </data>
+</odoo>     

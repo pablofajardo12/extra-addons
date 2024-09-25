@@ -1,0 +1,714 @@
+<odoo>
+    <data>
+        <!--Vista de todos los informes de madres gestantes-->
+        <record id="conectu_ninos_seg_madres_tree_all" model="ir.ui.view">
+            <field name="name">conectu_ninos.seg_madres.tree.all</field>
+            <field name="model">conectu_ninos.seg_madres</field>
+            <!--   <field name="inherit_id" ref="conectu_ninos.view_conectu_ninos_children_form" />-->
+            <field name="arch" type="xml">
+                <tree string="Periodico" create="0" edit="1" expand="1">
+                    <field name="madre_seg_id"/>
+                    <field name="mes"/>
+                    <field name="fecha_seguimiento"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_seg_madres_search" model="ir.ui.view">
+            <field name="name">search.seg.madres</field>
+            <field name="model">conectu_ninos.seg_madres</field>
+            <field name="arch" type="xml">
+                <search string="Soñadores">
+                    <field name="madre_seg_id" filter_domain="['|',('madre_seg_id.nombre','ilike',self),('madre_seg_id.apellido','ilike',self)]"/>
+                    <field name="madre_seg_id" string="Documento" filter_domain="[('madre_seg_id.num_documento','=',self)]"/>
+                    <field name="fecha_seguimiento" filter_domain="[('fecha_seguimiento','=',self)]"/>
+                    <field name="mes" filter_domain="[('mes','=',self)]"/>
+                    <field name="grupo" filter_domain="[('grupo','ilike',self)]"/>
+                    <field name="centro" filter_domain="[('centro','ilike',self)]"/>
+                </search>
+            </field>
+        </record>
+
+        <!--Acciones de informes-->
+        <record id="action_conectu_ninos_informe_madre" model="ir.actions.act_window">
+            <field name="name">Informe mensual madres gestantes</field>
+            <field name="domain">
+                [('madre_seg_id.school_id.company_id','in',allowed_company_ids),('madre_seg_id.grupo_id.user_id','=',uid)]
+            </field>
+            <field name="search_view_id" ref="view_seg_madres_search"/>
+            <field name="res_model">conectu_ninos.seg_madres</field>
+            <field name="context">{"group_by": ['centro']}</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="conectu_ninos_seg_madres_tree_all"/>
+        </record>
+        <!-- VISTA BOTON SEGUIMIENTO PERIODICO -->
+
+        <record id="conectu_ninos_seg_madres_form" model="ir.ui.view">
+            <field name="name">conectu_ninos.seg_madres.form</field>
+            <field name="model">conectu_ninos.seg_madres</field>
+            <!--<field name="inherit_id" ref="conectu_ninos.view_conectu_ninos_children_form" />-->
+            <field name="arch" type="xml">
+                <form string="Periodico" create="0">
+                    <h2 align="center">Informe mensual Madre Gestante</h2>
+                    <sheet>
+                        <div class="o_horizontal_separator">Información de la Madre</div>
+                        <group col="12">
+                            <group col="3" colspan="2">
+                                <field name="foto" widget="image" style="max-width:150px;" nolabel="1" rowspan="2"/>
+                            </group>
+                            <group col="2" colspan="5">
+                                <field name="madre_seg_id"/>
+                                <field name="centro"/>
+                                <field name="maestro1"/>
+                                <field name="fecha_seguimiento"/>
+                                <field name="fecha_ingreso"/>
+                            </group>
+                            <group col="2" colspan="5">
+                                <field name="edad"/>
+                                <field name="grupo"/>
+                                <field name="maestro2"/>
+                                <field name="mes"/>
+                            </group>
+                        </group>
+                        <br/>
+                        <group col="4" colspan="1">
+                            <field name="edad_gestacional"/>
+                            <field name="peso_usual"/>
+                            <field name="peso_actual"/>
+                            <field name="talla"/>
+                        </group>
+                        <group col="1" colspan="1">
+                            <div class="o_horizontal_separator">Aspectos relevantes del proceso de la madre</div>
+                        </group>
+                        <group col="2" colspan="1">
+                            <field name="aspectos" placeholder="(Cambios emocionales, físicos, médico, nutricional de la madre gestante durante el mes)" class="o_input" style="text-align: justify;width: 100%;" />
+                        </group>
+                        <group col="2" colspan="1">
+                            <field name="logros" class="o_input" style="text-align: justify;width: 100%;"/>
+                        </group>
+                        <group col="2" colspan="1">
+                            <field name="estrategias" class="o_input" style="text-align: justify;width: 100%;"/>
+                        </group>
+                        <group col="2" colspan="1">
+                            <field name="observacion" placeholder="(Aprendizajes, aportes, sugerencias, aspectos a fortalecer, entre otros)" class="o_input" style="text-align: justify;width: 100%;"/>
+                        </group>
+
+                        <!--
+                        <h2>Indicadores de la Dimensión Cognitiva</h2>
+                        <group col="5" colspan="1">
+                            <field name="indicador_proc1" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Reconoce las características de los objetos por medio de sus sentidos.
+                                <br/>
+                                <b>AVANZA</b>: Encuentra similitudes y diferencias en los objetos.
+                                <br/>
+                                <b>LOGRA</b>: Compara objetos teniendo en cuenta características como forma, color,
+                                tamaño, textura, entre otros.
+                            </div>
+                        </group>
+
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc2" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Identifica las características de los objetos.
+                                <br/>
+                                <b>AVANZA</b>: Reconoce diferencias y cambios en los objetos de su entorno.
+                                <br/>
+                                <b>LOGRA</b>: Hace comparaciones con los objetos, nombrando diferencias de cantidad,
+                                tamaño y espacio como: mucho-poco, grande-pequeño, dentro-fuera, entre otros.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc3" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Descubre las distintas posibilidades de exploración que le puede dar un
+                                objeto por medio del ensayo y error.
+                                <br/>
+                                <b>AVANZA</b>: Explora las características de objetos distintos, reconociendo sus
+                                diferencias y semejanzas para dar solución a un problema.
+                                <br/>
+                                <b>LOGRA</b>: Resuelve con mayor lógica problemas más complejos como: sacar e introducir
+                                objetos de otros, trasvasar1, envasar2 materiales y sustancias en recipientes de
+                                diferentes tamaños, entre otros.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc4" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Menciona palabras relacionadas con nociones de tiempo y espacio. (Ej.:
+                                “Es de día”, “Son las horas de la mañana”).
+                                <br/>
+                                <b>AVANZA</b>: Reconoce los cambios a nivel espacial y temporal, relacionándolos con sus
+                                acciones cotidianas. (Ej.: “Hay que desayunar porque es de día”, “En la noche se duerme
+                                y está la luna”.
+                                <br/>
+                                <b>LOGRA</b>: Comienza a identificar nociones de tiempo y espacio como el día y la
+                                noche, hoy y mañana, haciéndolo visible en dibujos y diálogos.
+                            </div>
+                        </group>
+
+                        <h2>Indicadores de la Dimensión Comunicativa</h2>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc5" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Amplía sus oraciones al incluir mayor cantidad de palabras.
+                                <br/>
+                                <b>AVANZA</b>: Expresa situaciones de su interés, involucrando personas, lugares y
+                                momentos específicos de manera más coherente.
+                                <br/>
+                                <b>LOGRA</b>: Dice oraciones cortas que contienen sujeto, verbo y predicado, sin
+                                importar su estructura gramatical (por ejemplo: “mira Lorenzo yo voy a hacer los
+                                pocillos en su lugar”.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc6" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Indaga constantemente las situaciones de su entorno, mencionando
+                                preguntas como: (“¿Por qué?”, “¿Cómo?”).
+                                <br/>
+                                <b>AVANZA</b>: Incluye más palabras en sus preguntas: (Ej.: “¿Qué desayunaste hoy?”,
+                                “¿Quién te trajo?”) Sus respuestas son acordes a las preguntas que le formulan.
+                                <br/>
+                                <b>LOGRA</b>: Realiza preguntas o afirmaciones que le permiten enriquecer su
+                                vocabulario.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc7" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Manifiesta palabras relacionadas con momentos significativos de sus
+                                contextos más cercanos. (Ej.: (Mamá trajo coche”).
+                                <br/>
+                                <b>AVANZA</b>: Expresa y relaciona situaciones específicas del presente con momentos
+                                significativos pasados, construyendo sus frases más estructuradamente.
+                                <br/>
+                                <b>LOGRA</b>: Habla con sus compañeros y maestros de cosas significativas para él, como
+                                la familia, los juguetes, lugares, mascotas, situaciones cotidianas, entre otros.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc8" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Al expresarse, menciona palabras relacionadas con nociones de tiempo y
+                                espacio al expresar sus oraciones. (Ej.: “No vino mañana”).
+                                <br/>
+                                <b>AVANZA</b>: Reconoce paulatinamente los cambios en ciertas palabras para referirse a
+                                un tiempo pasado o presente: (Ej.: “Yo trají mi león de colores”, “Comí huevo”, “Estoy
+                                pintando”, “Yo pinto”).
+                                <br/>
+                                <b>LOGRA</b>: En sus oraciones y diálogos empieza a usar tiempos verbales4 y ubicaciones
+                                de espacio5 (por ejemplo: “…los niños juegan en aeioTU y los papás fueron a la oficina y
+                                las mamás al trabajo…”).
+                            </div>
+                        </group>
+
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc9" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Manifiesta su deseo por expresar gráficamente objetos, elementos o
+                                personas significativas de su entorno.
+                                <br/>
+                                <b>AVANZA</b>: Revisita experiencias significativas de su cotidianidad para plasmarlas
+                                gráficamente, señalando en sus trazos la representación de objetos o personas.
+                                <br/>
+                                <b>LOGRA</b>: Inicia el garabateo controlado,7 le da un significado a sus trazos
+                                comunicando sus ideas, vivencias, pensamientos y/o emociones.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc10" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Explora materiales como marcadores, colores o pinceles de distintos
+                                grosores como medio para la expresión de sus ideas y pensamientos.
+                                <br/>
+                                <b>AVANZA</b>: Realiza trazos de distintas formas y tamaños describiendo ciertas
+                                características que le permitan relacionarlas con un objeto o elemento determinado.
+                                <br/>
+                                <b>LOGRA</b>: Incrementa la búsqueda de formas y curvas en sus dibujos incrementando su
+                                exploración en los procesos gráficos.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc11" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Le otorga un sentido a las distintas creaciones gráficas que realiza,
+                                especialmente a sus garabateos.
+                                <br/>
+                                <b>AVANZA</b>: Relaciona sus creaciones gráficas con momentos, objetos y personas
+                                significativas de su mundo más cercano.
+                                <br/>
+                                <b>LOGRA</b>: Explica y da nombre a sus dibujos.
+                            </div>
+                        </group>
+
+                        <h2>Indicadores de la Dimensión Socio-Afectiva</h2>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc12" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Identifica y reconoce a los compañeros con quienes tiene gustos e
+                                intereses en común.
+                                <br/>
+                                <b>AVANZA</b>: Inicia la construcción de acuerdos por medio de la expresión de ideas,
+                                pensamientos y emociones.
+                                <br/>
+                                <b>LOGRA</b>: Realiza juegos colectivos manifestando en ellos relaciones afectivas hacia
+                                sus compañeros.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc13" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Expresa por medio de distintos lenguajes las situaciones significativas
+                                de su contexto más cercano.
+                                <br/>
+                                <b>AVANZA</b>: Propone a sus compañeros representar situaciones específicas que le
+                                permitan revisitar momentos significativos.
+                                <br/>
+                                <b>LOGRA</b>: Realiza juegos de roles, representando a las personas cercanas,
+                                situaciones que ha vivido o creado.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc14" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Muestra interés por ser partícipe de los momentos cotidianos.
+                                <br/>
+                                <b>AVANZA</b>: Realiza de manera constante acciones por si solo en las que antes
+                                requería el apoyo constante del adulto. (Por ejemplo usar una peinilla para arreglar su
+                                pelo).
+                                <br/>
+                                <b>LOGRA</b>: Se muestra más autónomo en los momentos cotidianos como: cepillado de
+                                dientes, cambio de pañal o ida al baño, alimentación manifestando agrado por el
+                                desarrollo y participación en ellos.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc15" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Identifica y expresa palabras que hacen parte de los acuerdos de
+                                convivencia en momentos determinados.
+                                <br/>
+                                <b>AVANZA</b>: Otorga un significado a los acuerdos de convivencia y hace uso de los
+                                mismos en situaciones específicas.
+                                <br/>
+                                <b>LOGRA</b>: Se apropia de algunos acuerdos de convivencia como dar las gracias, pedir
+                                el favor, entre otros.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc16" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Percibe los espacios, personas y objetos que más le agradan.
+                                <br/>
+                                <b>AVANZA</b>: Explora las distintas relaciones que puede tener en su entorno,
+                                identificando las de su mayor interés y agrado para así construir vínculos más cercanos.
+                                <br/>
+                                <b>LOGRA</b>: Tiene sentimientos entrañables por compañeros, maestros, objetos y
+                                espacios.
+                            </div>
+                        </group>
+
+                        <h2>Indicadores de la Dimensión Corporal</h2>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc17" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Evita de manera constante apoyarse en otros objetos para mantenerse en
+                                pie o movilizarse de un lugar a otro.
+                                <br/>
+                                <b>AVANZA</b>: Logra tener mayor estabilidad para mantener una postura corporal adecuada
+                                en diferentes espacios, ya sea en una posición estática o en movimiento.
+                                <br/>
+                                <b>LOGRA</b>: Tiene mayor equilibrio para mantenerse en pie sin desplazarse y moverse
+                                durante los desplazamientos (por ejemplo para subir y bajar escaleras con facilidad,
+                                alternando los pies).
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc18" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Experimenta los elementos de su entorno y se cuestiona sobre el uso de
+                                los mismos por medio de la exploración.
+                                <br/>
+                                <b>AVANZA</b>: Enriquece sus juegos al relacionar la funcionalidad de un objeto con las
+                                posibilidades de movimiento que le brinda su cuerpo.
+                                <br/>
+                                <b>LOGRA</b>: Incluye objetos dentro de sus juegos (por ejemplo: balones, lazos, cajas,
+                                entre otros), utilizándolos con mayor habilidad.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc19" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Observa y explora los lugares en los que se encuentra para descubrir las
+                                diversas posibilidades de desplazamiento con su cuerpo.
+                                <br/>
+                                <b>AVANZA</b>: Reconoce las diferencias de las nociones de espacio al señalar
+                                determinados elementos que hacen parte de su entorno. Muestra interés por ser partícipe
+                                de melodías o canciones que realicen indicaciones sobre estas nociones.
+                                <br/>
+                                <b>LOGRA</b>: Sigue las indicaciones que se relacionan con nociones de espacio como:
+                                arriba y abajo, un lado y otro, atrás y adelante.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc20" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Reconoce que al flexionar sus rodillas tiene la posibilidad de impulsarse
+                                desde el lugar en que se encuentre.
+                                <br/>
+                                <b>AVANZA</b>: Tiene un mayor impulso al flexionar sus piernas sin la necesidad de
+                                apoyarse de algún elemento del espacio.
+                                <br/>
+                                <b>LOGRA</b>: Es capaz de saltar con los dos pies juntos a una distancia corta del
+                                suelo.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc21" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Identifica las partes de su cuerpo que usa con mayor frecuencia
+                                percibiendo las distintas posibilidades que le ofrece cada una de estas. (Brazos,
+                                piernas, manos, pies).
+                                <br/>
+                                <b>AVANZA</b>: Percibe y hace uso de las partes de su cuerpo al indicarle que mueva
+                                alguna de estas. Inicia sus primeras comparaciones al tocarse por sí mismo y a los
+                                otros.
+                                <br/>
+                                <b>LOGRA</b>: Nombra y Señala las partes del cuerpo en sí mismo, en las demás personas,
+                                en los muñecos y animales.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc22" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Descubre las diferentes posibilidades de movimiento que le brinda su
+                                cuerpo.
+                                <br/>
+                                <b>AVANZA</b>: Hace uso de las distintas posturas de su cuerpo para compararlo con las
+                                posiciones corporales de animales y personas que convocan su interés.
+                                <br/>
+                                <b>LOGRA</b>: Representa a través de su cuerpo diferentes acciones de personas y
+                                animales.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc23" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Percibe las diversas funcionalidades que le puede brindar un objeto por
+                                medio del contacto con los mismos.
+                                <br/>
+                                <b>AVANZA</b>: Identifica los distintos usos de un objeto al explorarlos y moverlos con
+                                las partes de su cuerpo.
+                                <br/>
+                                <b>LOGRA</b>: Realiza ejercicios más precisos en los que requiere utilizar ciertas
+                                partes de su cuerpo de forma independiente. (Por ejemplo: movimiento de la mano para
+                                dibujar, del brazo para lanzar, del pie para patear, agarre de los objetos, entre
+                                otros).
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc24" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Explora las distintas superficies en las que puede intentar realizar
+                                saltos cortos.
+                                <br/>
+                                <b>AVANZA</b>: Realiza flexión de sus rodillas para lograr un mayor impulso al momento
+                                del salto.
+                                <br/>
+                                <b>LOGRA</b>: Saltar en dos pies.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc25" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Tiene un mayor equilibrio de su cuerpo al no apoyarse en objetos que
+                                puede encontrar en su entorno.
+                                <br/>
+                                <b>AVANZA</b>: Mantiene una postura corporal más estable acorde a las superficies en las
+                                que se encuentre al levantarse y agacharse.
+                                <br/>
+                                <b>LOGRA</b>: Agacharse y levantarse.
+                            </div>
+                        </group>
+
+                        <h2>Indicadores de la Dimensión Corporal-Movimiento</h2>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc26" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Percibe y disfruta los distintos cambios y sensaciones que le ofrece su
+                                cuerpo en un espacio determinado.
+                                <br/>
+                                <b>AVANZA</b>: Combina diferentes movimientos, posturas y cambios de velocidades de su
+                                cuerpo.
+                                <br/>
+                                <b>LOGRA</b>: Experimenta sensaciones más arriesgadas (por ejemplo: montar en columpio,
+                                correr más velozmente de lo normal, rodar, lanzarse contra el suelo para deslizarse,
+                                entre otros).
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc27" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Tiene una mayor estabilidad en su marcha al no apoyarse de objetos.
+                                <br/>
+                                <b>AVANZA</b>: Explora las distintas posibilidades de la marcha, al descubrir que puede
+                                hacer pasos de distancia corta, media o larga.
+                                <br/>
+                                <b>LOGRA</b>: Caminar.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc28" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Descubre que al caminar de forma más rápida puede adquirir una mayor
+                                velocidad para correr.
+                                <br/>
+                                <b>AVANZA</b>: Explora las distintas velocidades que le ofrece su cuerpo al correr
+                                cayendo y levantándose de manera constante.
+                                <br/>
+                                <b>LOGRA</b>: Correr.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc29" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Explora diferentes espacios en los cuales realiza distintas posturas para
+                                subirse, y así saltar desde una distancia corta del suelo.
+                                <br/>
+                                <b>AVANZA</b>: Disminuye su temor y se arriesga a realizar saltos en superficies con
+                                distintas alturas, buscando alternativas con su cuerpo para amortiguar su caída.
+                                <br/>
+                                <b>LOGRA</b>: Saltar sobre diferentes alturas.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc30" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Descubre de manera espontánea las diversas posturas y movimientos que le
+                                ofrece su cuerpo.
+                                <br/>
+                                <b>AVANZA</b>: Tiene una intencionalidad en cada movimiento de su cuerpo para atravesar
+                                obstáculos o disfrutar de sus juegos.
+                                <br/>
+                                <b>LOGRA</b>: Practica y/o combina voluntariamente movimientos como: reptar, gatear,
+                                caminar, correr, saltar, rodar, trepar y lanzar.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc31" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Camina hacia adelante intentando girar la cabeza hacia atrás para
+                                observar el espacio.
+                                <br/>
+                                <b>AVANZA</b>: Es capaz de caminar hacia atrás, desplazándose de manera pausada,
+                                intentando girar constantemente su cabeza para evitar obstáculos.
+                                <br/>
+                                <b>LOGRA</b>: Descubre que puede caminar hacia atrás.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc32" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Explora movimientos y posturas de su cuerpo para intentar superar
+                                obstáculos.
+                                <br/>
+                                <b>AVANZA</b>: Realiza una determinada postura, acorde al obstáculo que encuentre para
+                                lograr atravesarlo.
+                                <br/>
+                                <b>LOGRA</b>: Comienza a realizar ejercicios que requieren mayor precisión y equilibrio,
+                                como atravesar obstáculos y seguir caminos.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc33" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Descubre los movimientos progresivos que puede realizar con su cuerpo.
+                                <br/>
+                                <b>AVANZA</b>: Explora los cambios de velocidad con su cuerpo al desplazarse en
+                                distintos espacios y superficies.
+                                <br/>
+                                <b>LOGRA</b>: Realiza cambios de velocidad en su desplazamiento.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc34" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Por medio del movimiento con sus pies reconoce que puede explorar las
+                                posibilidades que le brinda un objeto.
+                                <br/>
+                                <b>AVANZA</b>: Se interesa por manipular de forma constante con sus pies, objetos de
+                                distintos tamaños, adquiriendo mayor habilidad en este proceso.
+                                <br/>
+                                <b>LOGRA</b>: Inicia la coordinación ojo-pie, evidente cuando golpea balones u otros
+                                objetos con los pies de forma coordinada.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc35" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Explora distintos objetos de tamaño pequeño haciendo uso de todos sus
+                                dedos.
+                                <br/>
+                                <b>AVANZA</b>: Adquiere mayor habilidad y un mejor agarre al no dejar caer con
+                                frecuencia objetos pequeños, pasándolos de una mano a otra, al dejarlos caer
+                                intencionalmente y agarrarlos nuevamente.
+                                <br/>
+                                <b>LOGRA</b>: Logra con mayor facilidad tomar entre los dedos índice y pulgar objetos
+                                pequeños.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc36" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Hace uso tanto de las palmas y dedos de ambas manos para tomar objetos de
+                                diferentes tamaños, y así explorar sus distintas funcionalidades.
+                                <br/>
+                                <b>AVANZA</b>: Tiene un mejor agarre de los objetos con una sola mano, explorado
+                                distintos tipos de agarre, teniendo una intencionalidad de los movimientos que desea
+                                realizar para el uso de un objeto.
+                                <br/>
+                                <b>LOGRA</b>: Demuestra habilidad para realizar movimientos coordinados entre mano y
+                                ojo, lo que le permite desarrollar acciones como: encajar y desencajar, enhebrar, picar,
+                                rellenar, tapar y destapar, modelar y usar las tijeras para recortar diversos
+                                materiales.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc37" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Busca distintas alternativas con su cuerpo para desplazarse de un lugar a
+                                otro llevando uno o varios elementos en sus manos.
+                                <br/>
+                                <b>AVANZA</b>: Adquiere mayor equilibrio y estabilidad en su marcha, para llevar consigo
+                                objetos de un lugar a otro, intentando atravesar obstáculos.
+                                <br/>
+                                <b>LOGRA</b>: Logra llevar objetos de un lado a otro evitando dejarlos caer.
+                            </div>
+                        </group>
+
+                        <h2>Indicadores de la Dimensión Creativa</h2>
+                        <group col="5" colspan="1">
+                            <field name="indicador_proc38" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Identifica por medio de la exploración y el contacto con los otros las
+                                situaciones que más le agradan y llaman su atención.
+                                <br/>
+                                <b>AVANZA</b>: Encuentra en el juego de roles un medio para representar personas y
+                                espacios que son de su interés, explorando la diversidad de materiales que hay a su
+                                alrededor.
+                                <br/>
+                                <b>LOGRA</b>: A través de sus juegos representa situaciones de su realidad.
+                            </div>
+                        </group>
+
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc39" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Es consciente que al comunicarse en sus distintos lenguajes puede
+                                expresar sus ideas y pensamientos.
+                                <br/>
+                                <b>AVANZA</b>: Se interesa por participar en las relaciones que se dan con los otros,
+                                evidenciando la necesidad de expresar sus sentires.
+                                <br/>
+                                <b>LOGRA</b>: Comienza a interactuar con sus pares y adultos mediante juegos
+                                individuales y colectivos en los que expresa sus ideas y pensamientos.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc40" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Buscar ser partícipe de las relaciones que se dan en su entorno mostrando
+                                un interés constante.
+                                <br/>
+                                <b>AVANZA</b>: Comunica sus ideas y pensamientos como estrategia para dar solución a
+                                algún problema.
+                                <br/>
+                                <b>LOGRA</b>: Resuelve pequeños problemas y conflictos, fortaleciendo su relación con el
+                                entorno.
+                            </div>
+                        </group>
+                        <group col="5" colspan="1">
+
+                            <field name="indicador_proc41" widget="radio"/>
+                            <div colspan="3">
+                                <b>INICIA</b>: Explora su cuerpo como medio para crear sonidos, participando activamente
+                                en experiencias en donde se involucre la música.
+                                <br/>
+                                <b>AVANZA</b>: Percibe por medio de sus sentidos la creación y la escucha de diversas
+                                melodías, experimentando con los elementos de su entorno. Realiza movimientos acordes al
+                                ritmo de alguna canción.
+                                <br/>
+                                <b>LOGRA</b>: Se interesa por experimentar el mundo del sonido, los ritmos,
+                                composiciones musicales y de movimiento a través de la escucha y el movimiento.
+                            </div>
+                        </group>
+-->
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="conectu_ninos_seg_madres_tree" model="ir.ui.view">
+            <field name="name">conectu_ninos.seg_madres.tree</field>
+            <field name="model">conectu_ninos.seg_madres</field>
+            <!--   <field name="inherit_id" ref="conectu_ninos.view_conectu_ninos_children_form" />-->
+            <field name="arch" type="xml">
+                <tree string="Periodico">
+                    <field name="madre_seg_id"/>
+                    <field name="mes"/>
+                    <field name="fecha_seguimiento"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_conectu_ninos_seg_madres_graph" model="ir.ui.view">
+            <field name="name">conectu_ninos.seg_madres.graph</field>
+            <field name="model">conectu_ninos.seg_madres</field>
+            <field name="arch" type="xml">
+                <graph string="Grafica Seguimiento">
+                    <field name="mes" type="row"/>
+                </graph>
+            </field>
+        </record>
+
+    </data>
+</odoo>

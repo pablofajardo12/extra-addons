@@ -1,0 +1,293 @@
+<odoo>
+    <data>
+    <record id="action_form_caminadores" model="ir.actions.report">
+                <field name="name">Informe de Desarrollo Periodico Caminadores</field>
+                <field name="model">conectu_ninos.seg_caminadores</field>
+                <field name="report_type">qweb-pdf</field>
+                <field name="report_name">conectu_ninos.report_caminadores</field>
+                <field name="print_report_name">'Informe Periodico - %s' % (object.fecha_seguimiento)</field>
+                <field name="binding_model_id" ref="model_conectu_ninos_seg_caminadores"/>
+    </record>
+       
+    <template id="report_caminadores">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="d">
+                    <t>
+                        <header>
+                            <style>
+                                table, th, td {    border: 1px solid gray;   border-collapse: collapse;
+                                }
+                                th {  text-align: center;  border-collapse: collapse;   color: #ea5b0b;  font-family: sans-serif;   font-weight: bold;
+                                    font-size: 16px
+                                }
+                                p{    text-align: justify ;
+                                }
+                            </style>
+                        </header>
+                        <div class = "header" align= "center" >
+                            <img src='/conectu_ninos/static/src/img/header_avance.png' style="height: 120px align=center"/>
+                            <img src='/conectu_ninos/static/src/img/periodicos.png' />    
+                        </div>
+                        <div class="page" style=" font-family: sans-serif; text-align: center; font-size: 16px align:center ">
+                             <br/>
+                             <br/>
+                             <br/>
+                            <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 16px"> Encuentro periódico para dialogar sobre el proceso de aprendizaje del niño en la experiencia educativa aeioTU</p>
+                             <p>En el centro aeioTU Nogal dedicamos un espacio para reunirnos periódicamente con las
+                                familias y entregarles un informe detallado del proceso de aprendizaje del niño. Para facilitar
+                                este encuentro, utilizamos los objetivos de aprendizaje que aeioTU ha desarrollado.
+                                Reconociendo que tanto los maestros como la familia son partícipes del proceso de
+                                aprendizaje del niño, el encuentro periódico busca una colaboración conjunta en la
+                                observación del desarrollo del niño y sus avances en el aprendizaje. Los maestros preparan
+                                sus observaciones e invitan a las familias a incluir las suyas y a discutir las diferencias entre
+                                éstas. Lo más importante es que este diálogo favorece el adecuado desarrollo del niño.
+                                Entendemos que el desarrollo se da integralmente, pero para poder mirarlo de manera
+                                estructurada, lo dividimos en cinco dimensiones: cognitiva, comunicativa, socio-afectiva,
+                                corporal, y creativa. En cada una de estas dimensiones el niño logra avances, comprendiendo su ritmo de aprendizaje y
+                                las vivencias adquiridas en la experiencia educativa aeioTU
+                                Para cada dimensión hemos identificado objetivos de aprendizaje e indicadores .Sin embargo, estos indicadores no se
+                                dan de manera organizada en todos los niños, ya que el aprendizaje no es lineal, sino que pueden ocurrir antes o
+                                después de lo establecido. Los adultos no deben sacar conclusiones como verdades absolutas, sino usar el indicador
+                                como referencia para dialogar sobre cada dimensión. Además, se deben analizar las cinco dimensiones integralmente. Es
+                                posible que el niño avance más rápido en unas dimensiones que en otras. Debemos respetar el tiempo de los niños en
+                                ese proceso.
+                                Este documento tiene dos secciones: (a) Mirada integral del desarrollo del niño, y (b) Una Mirada por Dimensión. La
+                                primera sección es un análisis integral del niño desde su particularidad, que pretende capturar una observación más
+                                completa. La segunda sección entra en el detalle de cada dimenensión e incluye la observación de los maestros sobre el
+                                proceso por medio del cual el niño avanza y logra estos objetivos.
+                             </p>
+                             <table style="width:100%">
+                                <tr>
+                                    <td>Nombre del Niño: <span t-field="d.nino_seg_id"/></td>
+                                    <td>Fecha: <span t-field="d.fecha_seguimiento"/></td>
+                                    <td>Mes: <span t-field="d.mes"/></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Nivel: </td>
+                                    <td>Maestros: </td>
+                                    <td>Fecha de entrega de informe:</td>
+                                    <td>Nivel: </td>
+                                </tr>
+                            </table>
+                               
+                                <div style="margin: 0 0 4% 0;">
+                                    <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 16px">DIMENSION COGNITIVA</p>
+                                </div>
+                            <table style="border:1px solid black">
+                                <tr>
+                                    <th>Proceso</th>
+                                    <th>Inicia el Proceso</th>
+                                    <th>Avanza el Proceso</th>
+                                    <th>Logra el indicador</th>
+                                </tr>
+                                <tr>
+                                    <td>Asociación<br/><br/><span t-field="d.indicador_proc1" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Inicia la asociación de las personas cercanas que componen su familia a través de fotografías y paneles.<br/></td>
+                                    <td>Realiza comparaciones entre objetos e imágenes de su contexto inmediato y que llaman su atención, a través de procesos de causa y efecto (observa la pelota que rueda más rápido que un carrito).<br/></td>
+                                    <td>Se interesa por libros y por imágenes que representen elementos de la realidad (figuras de adultos, niños, animales, objetos, entre otros).<br/></td>
+                                </tr>
+                                <tr>
+                                    <td>Noción de cantidad<br/><br/><span t-field="d.indicador_proc2" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Identifica que los objetos y las personas tienen noción de permanencia. (Se emociona al ver o sentir que aparece o desaparece un objeto o persona).<br/></td>
+                                    <td>Ubica objetos y / o personas de su entorno inmediato señalándolos.<br/></td>
+                                    <td>Explora y reconoce materiales, objetos e imágenes de personas que se encuentran a su alrededor a través de sonidos y texturas, logrando desplazarlos de un lugar a otro.<br/></td>
+                                </tr>
+                                <tr>
+                                    <td>Noción de tipo lógico-Percepción<br/><br/><span t-field="d.indicador_proc3" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Identifica a las personas que se encuentran cerca de su entorno su voz, nombre, rol y/o cercanía.<br/></td>
+                                    <td>Reconoce objetos y materiales que le agradan o desagradan por medio de su textura, color y sonido.<br/></td>
+                                    <td>Hace comparaciones   entre sus objetos y los de sus compañeros (de forma, tamaño, color, nombre, sonido, entre otros).<br/></td>
+                                </tr>
+                                <tr>
+                                    <td>Noción espacio-temporal<br/><br/><span t-field="d.indicador_proc4" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Inicia sus recorridos y exploración del entorno inmediato a través de sus intereses y/ o gustos.<br/></td>
+                                    <td>Identifica los diferentes momentos cotidianos del día (alimentación, cambio de ropa, pañal, entre otros), desenvolviéndose de una manera más tranquila.<br/></td>
+                                    <td>A partir de la exploración y juegos en su entorno, resuelve problemas sencillos que se le presenten, como atravesar obstáculos, sacar y meter objetos, destapar y tapar, etc.<br/></td>
+                                </tr>
+                            </table>
+                            <div style="margin: 0 0 4% 0;">
+                                    <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 16px">DIMENSION COMUNICATIVA</p>
+                                </div>
+                            <table style="border:1px solid black">
+                                <tr>
+                                    <th>Proceso</th>
+                                    <th>Inicia el Proceso</th>
+                                    <th>Avanza el Proceso</th>
+                                    <th>Logra el indicador</th>
+                                </tr>
+                                <tr>
+                                    <td>Oralidad<br/><br/><span t-field="d.indicador_proc5" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Realiza sonidos junto a pronunciaciones parecidas a palabras  que sean utilizadas cotidianamente en su contexto.<br/></td>
+                                    <td>Se interesa por la creación de sonidos con objetos e instrumentos musicales relacionándolas con sus canciones favoritas.<br/></td>
+                                    <td>Realiza sonidos de palabras con características específicas como, cortar la palabra al pronunciarla (avión – “vión”), cambio de consonantes (tapa –“papa”).<br/></td>
+                                </tr>
+                                <tr>
+                                    <td>Oralidad–Comunicación verbal<br/><br/><span t-field="d.indicador_proc6" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Comunica sus estados de ánimo a través de sus expresiones gestuales.<br/></td>
+                                    <td>Se relaciona con sus compañeros por medio de la expresión verbal y corporal.<br/></td>
+                                    <td>Aumenta sus diálogos e introduce nuevas palabras a su vocabulario.<br/></td>
+                                </tr>
+                                <tr>
+                                    <td>Oralidad–Expresión verbal<br/><br/><span t-field="d.indicador_proc7" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Identifica expresiones verbales de sí mismo y de otros a través del tono de la voz, que denotan expresiones de sorpresa, mal genio, alegría, tristeza, entre otras.<br/></td>
+                                    <td>Reconoce y utiliza entre tres a cuatro palabras relacionadas con su cotidianidad en una pequeña conversación.<br/></td>
+                                    <td>Hace pequeñas conversaciones con las personas cercanas, a través de juego de preguntas y respuestas como si y no.<br/></td>
+                                </tr>
+                                <tr>
+                                    <td>Oralidad-Lenguaje verbal-Gramática<br/><br/><span t-field="d.indicador_proc8" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Siente curiosidad por los sonidos que va descubriendo de su entorno, asociándolos con situaciones que ha vivido, con objetos o lugares que frecuenta.<br/></td>
+                                    <td>Hace preguntas sencillas a partir del interés por objetos, lecturas o situaciones que se presentan a diario.<br/></td>
+                                    <td>Asocia palabras con elementos propios de su contexto (objetos, personas, lugares, etc.)<br/></td>
+                                </tr>
+                                <tr>
+                                    <td>Acercamiento al Lenguaje gráfico–Lenguaje escrito–Lenguaje gráfico<br/><br/><span t-field="d.indicador_proc9" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Utiliza los movimientos y partes de su cuerpo como sus manos y pies para realizar pequeñas intervenciones en el espacio dejando huellas y utilizando diferentes herramientas (telas, arena, palos, etc).<br/></td>
+                                    <td>Realiza trazos desordenados, garabateos, manchas, y líneas como señales con sentido en diferentes superficies.<br/></td>
+                                    <td>Realiza lectura de imágenes y las relaciona con su contexto (sus juegos, objetos, familia, lugares, etc.)<br/></td>
+                                </tr>
+                            </table>
+                            <div style="margin: 0 0 4% 0;">
+                                    <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 16px">DIMENSION SOCIO-AFECTIVA</p>
+                                </div>
+                            <table style="border:1px solid black">
+                                <tr>
+                                    <th>Proceso</th>
+                                    <th>Inicia el Proceso</th>
+                                    <th>Avanza el Proceso</th>
+                                    <th>Logra el indicador</th>
+                                </tr>
+                                <tr>
+                                    <td>Convivencia<br/><br/><span t-field="d.indicador_proc10" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Se relaciona de manera tranquila con sus pares y adultos, a través de juegos y canciones.<br/></td>
+                                    <td>Sus demostraciones de afecto con las personas cercanas son más notorias.<br/></td>
+                                    <td>Realiza juegos cortos en compañía de sus pares y adultos (juego paralelo).<br/></td>
+                                </tr>
+                                <tr>
+                                    <td>Identidad<br/><br/><span t-field="d.indicador_proc11" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Explora su cuerpo a través de sus sentidos, deteniéndose en algunas como rostro, manos y pies.<br/></td>
+                                    <td>Asume ciertas formas de independencia del adulto, logrando reflejar sus intereses a partir de su desplazamiento y exploración. (ir a ciertos lugares, coger y explorar los objetos que le gustan, demostrar rechazo por los que no le gustan, etc).<br/></td>
+                                    <td>Crea juegos que involucran a otras personas, reconociendo que en las acciones que realiza obtiene respuestas o reacciones inmediatas de ellos.<br/></td>
+                                </tr>
+                                <tr>
+                                    <td>Autonomía<br/><br/><span t-field="d.indicador_proc12" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Expresa situaciones que le agradan o no, utilizando su comunicación verbal y no verbal.<br/></td>
+                                    <td>Recorre y explora el espacio y entorno inmediato y escogiendo los lugares, objetos y/o materiales donde quiere jugar.<br/></td>
+                                    <td>Hace comparaciones   entre sus objetos y los de sus compañeros (de forma, tamaño, color, nombre, sonido, entre otros).<br/></td>
+                                </tr>
+                                <tr>
+                                    <td>Convivencia–Toma de decisiones<br/><br/><span t-field="d.indicador_proc13" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Inicia sus recorridos y exploración del entorno inmediato a través de sus intereses y/ o gustos.<br/></td>
+                                    <td>Identifica los diferentes momentos cotidianos del día (alimentación, cambio de ropa, pañal, entre otros), desenvolviéndose de una manera más tranquila.<br/></td>
+                                    <td>Afirma y/o niega al momento de preguntarle ante situaciones, lugares, personas, objetos, que se conectan con sus intereses y gustos.<br/></td>
+                                </tr>
+                            </table>
+                            <div style="margin: 0 0 4% 0;">
+                                    <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 16px">DIMENSION CORPORAL</p>
+                                </div>
+                            <table style="border:1px solid black">
+                                <tr>
+                                    <th>Proceso</th>
+                                    <th>Inicia el Proceso</th>
+                                    <th>Avanza el Proceso</th>
+                                    <th>Logra el indicador</th>
+                                </tr>
+                                <tr>
+                                    <td>Orientación temporal y espacial<br/><br/><span t-field="d.indicador_proc14" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Explora los espacios de pie, apoyándose de los objetos que encuentra a su alrededor.<br/></td>
+                                    <td>Sube y baja escalones de uno en uno y/o apoyado de alguien<br/></td>
+                                    <td>En la exploración de su espacio ha logrado adquirir destreza para trepar a distancias cortas del suelo.<br/></td>
+                                </tr>
+                                <tr>
+                                    <td>Imagen corporal<br/><br/><span t-field="d.indicador_proc15" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Busca diferentes maneras para expresar sus sentimientos a través de gestos faciales y corporales.<br/></td>
+                                    <td>Imita movimientos de los adultos que involucran la totalidad de su cuerpo como bailar y saltar.<br/></td>
+                                    <td>Se identifica en fotografías, y mediante el juego con el espejo.<br/></td>
+                                </tr>
+                                <tr>
+                                    <td>Concepto de cuerpo<br/><br/><span t-field="d.indicador_proc16" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Señala las partes del cuerpo en sí mismo y las identifica en las demás personas, en los muñecos y animales.<br/></td>
+                                    <td>Realiza movimientos que involucran balanceos, giros y estiramientos<br/></td>
+                                    <td>Encuentra otras posibilidades que le ofrece su cuerpo, como aferrar, apretar, soltar y dar palmadas.<br/></td>
+                                </tr>
+                                <tr>
+                                    <td>Control Postural-Tonicidad<br/><br/><span t-field="d.indicador_proc17" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Utiliza diferentes objetos que le puedan brindar soporte para poder caminar.<br/></td>
+                                    <td>Realiza diversas posiciones como levantarse, agacharse, sentarse, entre otras, mostrando mayor control de su postura corporal.<br/></td>
+                                    <td>Es independiente en la marcha y carrera, logrando sostenerse por sí mismo y tener mayor equilibrio.<br/></td>
+                                </tr>
+                            </table>
+                            <div style="margin: 0 0 4% 0;">
+                                    <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 16px">DIMENSION CORPORAL-MOVIMIENTO</p>
+                                </div>
+                            <table style="border:1px solid black">
+                                <tr>
+                                    <th>Proceso</th>
+                                    <th>Inicia el Proceso</th>
+                                    <th>Avanza el Proceso</th>
+                                    <th>Logra el indicador</th>
+                                </tr>
+                                <tr>
+                                    <td>Locomotoras<br/><br/><span t-field="d.indicador_proc18" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Realiza movimientos corporales de arrastre y de deslizamiento.<br/></td>
+                                    <td>Demuestra más equilibrio y dominio de su cuerpo, adquiriendo mayor destreza para: Caminar sin apoyo, correr, Impulsarse para saltar.<br/></td>
+                                    <td>Controla diferentes movimientos de su cuerpo y se desplaza en diferentes direcciones, utilizando diferentes estrategias para arrastre, subir y bajar, entrar y salir, entre otros.<br/></td>
+                                </tr> 
+                                <tr>
+                                    <td>Manipulación<br/><br/><span t-field="d.indicador_proc19" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Inserta con mayor precisión objetos pequeños en otros más grandes.<br/></td>
+                                    <td>Inicia el agarre de los objetos a través de la coordinación entre el dedo índice y el dedo pulgar (usualmente llamada pinza) para manipular objetos pequeños (por ejemplo cuando lleva los alimentos a la boca, pasa hojas de un libro, entre otros).<br/></td>
+                                    <td>Hace agarre completo (por ejemplo cuando manipula un vaso logra sostenerlo con las dos manos, al lanzar un balón, y construye torres de dos o más cubos y arma figuras o formas con diversos materiales.<br/></td>
+                                </tr>
+                            </table>
+                            <div style="margin: 0 0 4% 0;">
+                                    <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 16px">DIMENSION CREATIVA</p>
+                                </div>
+                            <table style="border:1px solid black">
+                                <tr>
+                                    <th>Proceso</th>
+                                    <th>Inicia el Proceso</th>
+                                    <th>Avanza el Proceso</th>
+                                    <th>Logra el indicador</th>
+                                </tr>
+                                <tr>
+                                    <td>Expresión<br/><br/><span t-field="d.indicador_proc20" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Se expresa a través del lenguaje artístico como la música, el baile, la mímica y la expresión plástica.<br/></td>
+                                    <td>Realiza juegos en donde involucra y expresa a través de elementos de su cotidianidad.<br/></td>
+                                    <td>Representa situaciones y personajes imaginarios, relacionándolos con elementos reales, involucrándolos en sus juegos y diálogos.<br/></td>
+                                </tr>
+                                <tr>
+                                    <td>Expresión-Creatividad<br/><br/><span t-field="d.indicador_proc21" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Le agrada experimentar diferentes sensaciones como untarse y mojarse, entre otras, expresando sus emociones a sus pares y adultos.<br/></td>
+                                    <td>Utiliza los objetos y materiales que encuentra en su entorno, dándoles diferentes usos y significados de acuerdo a sus exploraciones.<br/></td>
+                                    <td>Manipula diferentes materiales, transformando objetos y creando con ellos nuevas formas de juego.<br/></td>
+                                </tr>
+                                <tr>
+                                    <td>Resolución de conflictos-Percepción<br/><br/><span t-field="d.indicador_proc22" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Identifica situaciones que implican riesgo para sí mismo.<br/></td>
+                                    <td>Manifiesta su intención de resolver conflictos a través del contacto físico y/o llegando a acuerdos.<br/></td>
+                                    <td>Participa de los acuerdos realizados en el aula a través de expresiones de afirmación y/o negación.<br/></td>
+                                </tr>
+                                <tr>
+                                    <td>Sentido estético<br/><br/><span t-field="d.indicador_proc23" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>A través de sus sentidos reconoce diferentes aromas, sensaciones, olores y sabores, comparándolos con otros que ha encontrado en su entorno.<br/></td>
+                                    <td>Realiza exploraciones detalladas de momentos, objetos y personas, reconociendo en ellos características que le agradan desde expresiones verbales y no verbales.<br/></td>
+                                    <td>Manifiesta curiosidad y se sorprende con manifestaciones artísticas y desde la exploración de su entorno al observar, sentir y escuchar elementos que incorporan en su cotidianidad.<br/></td>
+                                </tr> 
+                            </table>    
+                            
+                        </div>
+                        <div class="footer">
+                        <p>Todos los derechos reservados. Cualquier forma no autorizada de distribución, copia, duplicación, venta o reproducción (total ó parcial) 
+                        de esta obra, en cualquier medio conocido o por conocer, para uso distinto del personal, esta totalmente prohibido y constituirá una 
+                        infracción de los  derechos de autor, a menos que se solicite autorización expresa y por escrito a la Fundación Carulla Aeiotu. 
+                        El contenido aquí expuesto es propiedad intelecual de la fundación Carulla Aeiotu y se encuentra protegido por las leyes que regulan los derechos de autor y la propiedad intelectual.
+                        </p>
+                        <p>EF-FT-12-v001-27 de agosto de 2015</p>
+                        </div >
+                    </t>
+                </t>
+            </t>
+    </template>
+    </data>
+</odoo>

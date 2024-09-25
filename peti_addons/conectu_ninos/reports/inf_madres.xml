@@ -1,0 +1,244 @@
+<odoo>
+    <data>
+        <record id="action_form_madres" model="ir.actions.report">
+            <field name="name">Informe Mensual Madre Gestante</field>
+            <field name="model">conectu_ninos.seg_madres</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">conectu_ninos.report_madres</field>
+            <field name="print_report_name">'Informe mensual Madres Gestantes- %s' % (object.madre_seg_id.nombre_completo)
+            </field>
+            <field name="binding_model_id" ref="model_conectu_ninos_seg_madres"/>
+        </record>
+
+        <template id="report_madres">
+            <t t-call="conectu_ninos.reportes_nimbutech_report_external_layout">
+                <t t-call="web.html_container">
+                    <t t-foreach="docs" t-as="d">
+                        <header>
+                            <style>
+                                table, th, td { border: 1px solid gray; border-collapse: collapse; padding: 5px;
+                                font-size: 16px;
+                                }
+                                th { text-align: center; border-collapse: collapse; color: black; font-family:
+                                sans-serif; font-weight: bold;
+                                font-size: 16px;
+                                }
+                                h2 { text-align: left; border-collapse: collapse; color: #ea5b0b; font-family:
+                                sans-serif; font-weight: bold;
+                                font-size: 17px
+                                }
+                                p { text-align: justify; font-size: 16px
+                                }
+                                hr { border-color: #000000;
+                                }
+                            </style>
+                        </header>
+                        <div class="page">
+                            <div>
+                                <img src='/conectu_ninos/static/src/img/header_madre.png'
+                                     width="100%" />
+                            </div>
+                            <br/>
+                            <p>
+                                Acompañar el período de gestación de las madres, es de vital importancia para
+                                asegurar
+                                un comienzo
+                                feliz y seguro para los niños y niñas. En esta etapa la madre comienza a
+                                experimentar
+                                diversas
+                                sensaciones y sentimientos de ambivalencia que la llevan a tomar diferentes
+                                posiciones
+                                frente a la
+                                llegada de su bebé, es por esto que necesita un acompañamiento constante que le
+                                ayude
+                                afrontar
+                                estos momentos de la mejor forma posible.
+                            </p>
+                            <p>
+                                En aeioTU en casa dedicamos un espacio para reunirnos en el mes, invitando a las
+                                madres
+                                gestantes a
+                                dialogar sobre sus emociones y sensaciones que se han generado en esta nueva etapa,
+                                buscando
+                                establecer una mejor relación de la madre con su bebé, fortaleciendo su vínculo
+                                afectivo
+                                y
+                                acompañándola en la mejora de su ambiente y contexto familiar.
+                            </p>
+                            <p>
+                                Establecer un diálogo en el que la comunicación sea recíproca, escuchando al otro y
+                                reconociéndolo
+                                como parte del proceso, implica conocer sus creencias, costumbres, temores y
+                                preguntas,
+                                comprendiendo las dinámicas que se dan en su contexto y comunidad para fortalecer
+                                los
+                                procesos
+                                con la madres gestante y su familia.
+                            </p>
+                            <p>
+                                Este documento busca registrar:
+                            </p>
+                            <p>
+                                <ul>
+                                    <li align="left" style="font-size: 16px">Datos médicos y nutricionales posibilitando anudar este
+                                        diagnóstico con el
+                                        acompañamiento
+                                        pedagógico.
+                                    </li>
+                                    <li align="left" style="font-size: 16px">Desarrollo emocional y físico de la gestante, validando sus
+                                        emociones y
+                                        desarrollando un
+                                        acompañamiento que responda a sus necesidades e intereses.
+                                    </li>
+                                    <li align="left" style="font-size: 16px">Estrategias pedagógicas su registro permitirá tener al maestro,
+                                        madre gestante y
+                                        familia
+                                        claridad sobre el desarrollo y aprendizajes del acompañamiento.
+                                    </li>
+                                    <li align="left" style="font-size: 16px">Observaciones y acuerdos, estos orientaran el seguimiento en el
+                                        próximo mes e
+                                        ira hilando el
+                                        proceso posterior.
+                                    </li>
+                                </ul>
+                            </p>
+                            <p>
+                                Agradecemos a la madre gestante, familia y maestro, diligenciar el formato que se
+                                encuentran a
+                                continuación:
+                            </p>
+                            <br/>
+                            <h2>1. Información madre gestante</h2>
+
+                            <table style="width:100%">
+                                <tr>
+                                    <td style="text-align: left">
+                                        <strong>Centro aeioTU:</strong>
+                                        <span t-field="d.madre_seg_id.school_id"/>
+                                    </td>
+                                    <td style="text-align: left">
+                                        <strong>Fecha:</strong>
+                                        <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d-%m-%Y')"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="text-align: left">
+                                        <strong>Maestros:</strong>
+                                        <span t-field="d.madre_seg_id.maestro1"/> - <span t-field="d.madre_seg_id.maestro2"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: left">
+                                        <strong>Nombre gestante:</strong>
+                                        <span t-field="d.madre_seg_id"/>
+                                    </td>
+                                    <td style="text-align: left">
+                                        <strong>Edad:</strong>
+                                        <span t-field="d.madre_seg_id.edad_string"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: left">
+                                        <strong>Edad gestacional:</strong>
+                                        <span t-field="d.edad_gestacional"/>
+                                    </td>
+                                    <td style="text-align: left">
+                                        <strong>Peso usual:</strong>
+                                        <span t-field="d.peso_usual"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: left">
+                                        <strong>Peso actual:</strong>
+                                        <span t-field="d.peso_actual"/>
+                                    </td>
+                                    <td style="text-align: left">
+                                        <strong>Talla:</strong>
+                                        <span t-field="d.talla"/>
+                                    </td>
+                                </tr>
+                            </table>
+                            <br/>
+                            <table style="border:1px solid black" width="100%">
+                                <tr>
+                                    <th>
+                                        <strong>Aspectos relevantes del proceso de la madre</strong>
+                                        <br/>
+                                        <span style="font-size: 16px">(Cambios emocionales, físicos, médico,
+                                            nutricional
+                                            de la madre gestante durante el mes)
+                                        </span>
+                                    </th>
+                                </tr>
+                                <tr valign="top">
+                                    <td class="text-justify">
+                                        <span t-field="d.aspectos"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <strong>Estrategias Utilizadas</strong>
+                                    </th>
+                                </tr>
+                                <tr valign="top">
+                                    <td class="text-justify">
+                                        <span t-field="d.estrategias"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <strong>Logros alcanzados</strong>
+                                    </th>
+                                </tr>
+                                <tr valign="top">
+                                    <td class="text-justify">
+                                        <span t-field="d.logros"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <strong>Observación y acuerdos con la gestante y familia</strong>
+                                        <br/>
+                                        <span style="font-size: 16px">(Aprendizajes, aportes, sugerencias, aspectos
+                                            a
+                                            fortalecer, entre otros)
+                                        </span>
+                                    </th>
+                                </tr>
+                                <tr valign="top">
+                                    <td class="text-justify">
+                                        <span t-field="d.observacion"/>
+                                    </td>
+                                </tr>
+                            </table>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <table style="border:hidden;width:100%">
+                                <tr style="border:hidden">
+                                    <td align="center" style="border:hidden">
+                                        <hr width="180px" color="black"/>
+                                    </td>
+                                    <td align="center" style="border:hidden">
+                                        <hr width="180px" color="black"/>
+                                    </td>
+                                </tr>
+                                <tr style="border:hidden">
+                                    <td align="center" style="border:hidden">
+                                        <span>Maestro</span>
+                                    </td>
+                                    <td align="center" style="border:hidden">
+                                        <span>Madre gestante</span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div style="page-break-before: always;"/>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

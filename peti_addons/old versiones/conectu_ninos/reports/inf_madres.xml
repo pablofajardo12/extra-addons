@@ -1,0 +1,130 @@
+<odoo>
+    <data>
+    <record id="action_form_madres" model="ir.actions.report">
+                <field name="name">Informe de Desarrollo Periodico Madres Gestantes</field>
+                <field name="model">conectu_ninos.seg_madres</field>
+                <field name="report_type">qweb-pdf</field>
+                <field name="report_name">conectu_ninos.report_madres</field>
+                <field name="print_report_name">'Informe Periodico Madres Gestantes- %s' % (object.fecha_seguimiento)</field>
+                <field name="binding_model_id" ref="model_conectu_ninos_seg_madres"/>
+    </record>
+       
+    <template id="report_madres">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="d">
+                    <t>
+                        <header>
+                            <style>
+                                table, th, td {    border: 1px solid gray;   border-collapse: collapse;
+                                }
+                                th {  text-align: center;  border-collapse: collapse;   color: #ea5b0b;  font-family: sans-serif;   font-weight: bold;
+                                    font-size: 12px
+                                }
+                                p{    text-align: justify ;
+                                }
+                            </style>
+                        </header>
+                        <div class = "header" align= "center" >
+                            <img src='/conectu_ninos/static/src/img/header_avance.png' style="height: 120px align=center"/>
+                            <img src='/conectu_ninos/static/src/img/periodicos.png' />    
+                        </div>
+                        <div class="page" style=" font-family: sans-serif; text-align: center; font-size: 16px align:center ">
+                             <br/>
+                             <br/>
+                             <br/>
+                            <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 16px"> Encuentro periódico para dialogar sobre el proceso de aprendizaje del niño en la experiencia educativa aeioTU</p>
+                             <p>En el centro aeioTU Nogal dedicamos un espacio para reunirnos periódicamente con las
+                                familias y entregarles un informe detallado del proceso de aprendizaje del niño. Para facilitar
+                                este encuentro, utilizamos los objetivos de aprendizaje que aeioTU ha desarrollado.
+                                Reconociendo que tanto los maestros como la familia son partícipes del proceso de
+                                aprendizaje del niño, el encuentro periódico busca una colaboración conjunta en la
+                                observación del desarrollo del niño y sus avances en el aprendizaje. Los maestros preparan
+                                sus observaciones e invitan a las familias a incluir las suyas y a discutir las diferencias entre
+                                éstas. Lo más importante es que este diálogo favorece el adecuado desarrollo del niño.
+                                Entendemos que el desarrollo se da integralmente, pero para poder mirarlo de manera
+                                estructurada, lo dividimos en cinco dimensiones: cognitiva, comunicativa, socio-afectiva,
+                                corporal, y creativa. En cada una de estas dimensiones el niño logra avances, comprendiendo su ritmo de aprendizaje y
+                                las vivencias adquiridas en la experiencia educativa aeioTU
+                                Para cada dimensión hemos identificado objetivos de aprendizaje e indicadores .Sin embargo, estos indicadores no se
+                                dan de manera organizada en todos los niños, ya que el aprendizaje no es lineal, sino que pueden ocurrir antes o
+                                después de lo establecido. Los adultos no deben sacar conclusiones como verdades absolutas, sino usar el indicador
+                                como referencia para dialogar sobre cada dimensión. Además, se deben analizar las cinco dimensiones integralmente. Es
+                                posible que el niño avance más rápido en unas dimensiones que en otras. Debemos respetar el tiempo de los niños en
+                                ese proceso.
+                                Este documento tiene dos secciones: (a) Mirada integral del desarrollo del niño, y (b) Una Mirada por Dimensión. La
+                                primera sección es un análisis integral del niño desde su particularidad, que pretende capturar una observación más
+                                completa. La segunda sección entra en el detalle de cada dimenensión e incluye la observación de los maestros sobre el
+                                proceso por medio del cual el niño avanza y logra estos objetivos.
+                             </p>
+                             <table style="width:100%">
+                                <tr>
+                                    <td>Nombre del Niño: <span t-field="d.nino_seg_id"/></td>
+                                    <td>Fecha: <span t-field="d.fecha_seguimiento"/></td>
+                                    <td>Periodo: <span t-field="d.mes"/></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Nivel: </td>
+                                    <td>Maestros: </td>
+                                    <td>Fecha de entrega de informe:</td>
+                                    <td></td>
+                                    <td>Nivel: </td>
+                                    <td></td>
+                                </tr>
+                            </table>
+                               
+                                <div style="margin: 0 0 4% 0;">
+                                    <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 16px">DIMENSION COGNITIVA</p>
+                                </div>
+                            <table style="border:1px solid black">
+                                <tr>
+                                    <th>Proceso</th>
+                                    <th>Inicia el Proceso</th>
+                                    <th>Avanza el Proceso</th>
+                                    <th>Logra el indicador</th>
+                                </tr>
+                                <tr>
+                                    <td>Percepción auditiva1<br/><br/>
+                                    <span t-field="d.indicador_proc1" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Fija su atención en un sonido por lapsos de tiempo cortos.<br/>
+                                    </td>
+                                    <td>Intenta buscar con su mirada el lugar de donde proviene el sonido.<br/></td>
+                                    <td>Dirige sus ojos y cabeza en la dirección de donde proviene un sonido<br/></td>
+                                </tr>
+                                <tr>
+                                    <td>Percepción auditiva2<br/><br/><span style="color: #ea5b0b; text-align: center;" t-field="d.indicador_proc2"/></td>
+                                    <td>Dirige su atención hacia sonidos fuertes.<br/></td>
+                                    <td>Reacciona a través de actos reflejos de forma espontánea ante sonidos fuertes.<br/></td>
+                                    <td>Reacciona y se sobresalta ante sonidos fuertes (parpadeo, sobresalto, llanto).<br/></td>
+                                </tr>
+                                <tr>
+                                    <td>Percepción auditiva - olfativa<br/><br/><span t-field="d.indicador_proc3" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td>Percibe y discrimina sonidos y olores familiares que hay en su entorno más cercano.<br/></td>
+                                    <td>Reacciona con su cuerpo a través de gestos y movimientos al percibir sonidos y olores cercanos.<br/></td>
+                                    <td>Demuestra a través de los gestos del rostro y movimiento de brazos y piernas, el reconocimiento de los olores y sonidos familiares.<br/></td>
+                                </tr>
+                                 <tr>
+                                    <td>Percepción visual<br/><br/><span t-field="d.indicador_proc4" style="color: #ea5b0b; text-align: center;"/></td>
+                                    <td> Concentra su mirada en un objeto ubicado frente a él.<br/></td>
+                                    <td>Sigue con su mirada el objeto o persona que se le presente.<br/></td>
+                                    <td> Intenta mover su cabeza hacia un objeto que llama su atención.<br/></td>
+                                </tr>
+                            </table>
+                            
+                        </div>
+                        <div class="footer">
+                        <p>Todos los derechos reservados. Cualquier forma no autorizada de distribución, copia, duplicación, venta o reproducción (total ó parcial) 
+                        de esta obra, en cualquier medio conocido o por conocer, para uso distinto del personal, esta totalmente prohibido y constituirá una 
+                        infracción de los  derechos de autor, a menos que se solicite autorización expresa y por escrito a la Fundación Carulla Aeiotu. 
+                        El contenido aquí expuesto es propiedad intelecual de la fundación Carulla Aeiotu y se encuentra protegido por las leyes que regulan los derechos de autor y la propiedad intelectual.
+                        </p>
+                        <p>EF-FT-12-v001-27 de agosto de 2015</p>
+                        </div >
+                    </t>
+                </t>
+            </t>
+    </template>
+    </data>
+</odoo>

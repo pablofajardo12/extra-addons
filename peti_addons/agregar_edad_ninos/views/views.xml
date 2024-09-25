@@ -1,0 +1,15 @@
+<odoo>
+  <data>
+    <record id="view_inherit_children_form" model="ir.ui.view">
+            <field name="name">view.inherit.children.form</field>
+            <field name="model">conectu_ninos.children</field>
+            <field name="inherit_id" ref="conectu_ninos.view_conectu_ninos_children_form"/>
+            <field name="arch" type="xml">
+                <field name="edad_string" position="replace">
+                    <field name="edad_string"/>
+                </field>
+            </field>
+        </record>
+
+  </data>
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates id="import_template" xml:space="preserve">
+
+    <t t-extend="ListView.buttons">
+
+        <t t-jquery="button.o_list_button_add" t-operation="after">
+
+            <t t-if="widget.modelName == 'conectu_ninos.alertas'">
+
+               <button class="btn btn-primary fa fa-plus crear_cierre" type="button">
+
+                   Cierre
+
+               </button>
+
+            </t>
+
+        </t>
+
+    </t>
+
+</templates>

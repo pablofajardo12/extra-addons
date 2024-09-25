@@ -1,0 +1,30 @@
+<odoo>
+    <data noupdate="0">
+        <!--Categoria-->
+        <record id="module_conectu_centros_category" model="ir.module.category">
+            <field name="name">Centros</field>
+            <field name="sequence">50</field>
+        </record>
+
+        <!-- Travel Route educador Group -->
+        <record id="conectu_centros_educador_group" model="res.groups">
+            <field name="name">Educador</field>
+            <field name="category_id"
+                   ref="module_conectu_centros_category"/>
+        </record>
+
+        <!-- Travel Route coordinador Group -->
+        <record id="conectu_centros_coordinador_group" model="res.groups">
+            <field name="name">Coordinador</field>
+            <field name="category_id"
+                   ref="module_conectu_centros_category"/>
+        </record>
+
+        <!-- Travel Route Manager Group -->
+        <record id="conectu_centros_administrador_group" model="res.groups">
+            <field name="name">Administrador</field>
+            <field name="category_id" ref="module_conectu_centros_category"/>
+            <field name="users" eval="[(4, ref('base.user_root')),(4, ref('base.user_admin'))]"/>
+        </record>
+    </data>
+</odoo>

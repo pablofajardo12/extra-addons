@@ -1,0 +1,34 @@
+# -*- coding: utf-8 -*-
+{
+    'name': "ConecTU Centros",
+
+    'summary': """Sistema de Información aeioTU""",
+     'sequence': -100,
+    'description': """
+        Modulo de Registro de centros aeioTU
+    """,
+
+    'author': "aeioTU",
+    'website': "http://www.aeiotu.com",
+
+    # Categories can be used to filter modules in modules listing
+    # Check https://github.com/odoo/odoo/blob/14.0/odoo/addons/base/data/ir_module_category_data.xml
+    # for the full list
+    'category': 'Tutorials',
+    'version': '0.1',
+
+    # any module necessary for this one to work correctly
+    'depends': ['base', 'hr'],
+
+    # always loaded
+    'data': [
+        'security/ir.model.access.csv',
+        'views/views.xml',
+        'views/templates.xml',
+        'views/views_educadores.xml',
+    ],
+    # only loaded in demonstration mode
+    'demo': [
+        'demo/demo.xml',
+    ],
+}

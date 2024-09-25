@@ -1,0 +1,378 @@
+ <odoo>
+    <data> 
+     <template id="form_sonadores">
+            <header>
+                <style>
+                                table, th, td {    border: 1px solid gray;   border-collapse: collapse;
+                                }
+                                th {  text-align: center;  border-collapse: collapse;   color: #ea5b0b;  font-family: sans-serif;   font-weight: bold;
+                                    font-size: 16px
+                                }
+                                p{    text-align: justify ;
+                                }
+                                
+                                label{
+                                    font-size: 16px;
+                                    text-align: center;
+                                    color: red;
+                                }
+                </style>
+            </header>
+     </template>
+  <!-- VISTA BOTON SEGUIMIENTO PERIODICO  -->
+                       
+        <record id="conectu_ninos_seg_sonadores0_form" model="ir.ui.view"> 
+            <field name="name">conectu_ninos.seg_sonadores0.form</field>
+            <field name="model">conectu_ninos.seg_sonadores0</field>
+            <!--<field name="inherit_id" ref="conectu_ninos.view_conectu_ninos_children_form" />-->
+            <field name="arch" type="xml">
+			
+                <form string="Periodico" class="o_form_label">
+				<h2 align="center">Seguimiento Periodico Soñadores 0-3</h2>
+                <sheet>
+                <div align="center"><field name="foto" widget="image" style="max-width:150px;" rowspan="3"/></div>
+                    <group col="4" colspan="1">          
+                        
+                        <field name="nombre_nino"/>
+                        <field name="apellido_nino"/>
+                        <field name="edad"/>
+                        <field name="centro"/>
+                        <field name="maestro1"/>
+                        <field name="maestro2"/>
+                        <field name="fecha_seguimiento"/>
+                        <field name="periodo"/>
+                        <field name="estado_informe"/>
+
+                </group>
+                    <group>
+                    <field name="mirada_integral" attrs="{'invisible':[('periodo','=','Diagnostico')]}" />
+                    </group>
+                    <br/>
+                    <br/>
+                    <!-- INICIA DIMENSION COGNITIVA--> 
+                    <div class="o_horizontal_separator">Indicadores Dimensión Cognitiva</div>
+                    <hr/>
+                    <group col="5" colspan="1">
+                    
+                            <field name="indicador_proc1" widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Fija su atención en un sonido por lapsos de tiempo cortos.<br/>
+                                <b>AVANZA</b>: Intenta buscar con su mirada el lugar de donde proviene el sonido.<br/>
+                                <b>LOGRA</b>: Dirige sus ojos y cabeza en la dirección de donde proviene un sonido.
+                            </div>
+                    </group>        
+                    <hr/> 
+                    <group col="5" colspan="1">
+                            
+                            <field name="indicador_proc2" widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+							    <b>INICIA</b>: Dirige su atención hacia sonidos fuertes.<br/>
+                                <b>AVANZA</b>: Reacciona a través de actos reflejos de forma espontánea ante sonidos fuertes.<br/>
+                                <b>LOGRA</b>: Reacciona y se sobresalta ante sonidos fuertes (parpadeo, sobresalto, llanto).
+                            </div>
+                    </group>
+                    <hr/>
+                    <group col="5" colspan="1">
+                            
+                            <field name="indicador_proc3"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Percibe y discrimina sonidos y olores familiares que hay en su entorno más cercano.<br/>
+                                <b>AVANZA</b>:Reacciona con su cuerpo a través de gestos y movimientos al percibir sonidos y olores cercanos.<br/>
+                                <b>LOGRA</b>: Demuestra a través de los gestos del rostro y movimiento de brazos y piernas, el reconocimiento de los olores y sonidos familiares.
+                            </div>
+                    </group>
+                    <hr/>
+					<group col="5" colspan="1">
+                            
+                            <field name="indicador_proc4" widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Concentra su mirada en un objeto ubicado frente a él.<br/>
+                                <b>AVANZA</b>: Sigue con su mirada el objeto o persona que se le presente.<br/>
+                                <b>LOGRA</b>: Intenta mover su cabeza hacia un objeto que llama su atención.
+                            </div>
+                    </group>
+                    <group>
+                         <field name="observaciones_cognitiva" attrs="{'invisible':[('periodo','=','Diagnostico')]}"/>
+                    </group>
+                    
+                   <!-- INICIA DIMENSION COMUNICATIVA--> 
+                    <div class="o_horizontal_separator">Indicadores Dimensión Comunicativa</div>
+                    <hr/>
+                     		<group col="5" colspan="1">
+                            
+                            <field name="indicador_proc5"  widget="radio" />
+                            <div colspan="3" style=" text-align: justify;"> 
+                                <b>INICIA</b>: Reconoce las situaciones que le generan agrado o desagrado, recurriendo a gritos o al llanto.<br/>
+                                <b>AVANZA</b>: Se comunica a través del llanto, la fijación de la mirada (por breves instantes de tiempo) y la emisión de sonidos y pataleos.<br/>
+                                <b>LOGRA</b>: Explora de manera constante los gestos que puede realizar con su rostro y los sonidos que puede emitir.
+                            </div>
+                    </group>
+                    <hr/>
+					<group col="5" colspan="1">
+                            <field name="indicador_proc6"  widget="radio" />
+                            <div colspan="3" style=" text-align: justify;"> 
+                                <b>INICIA</b>: Intenta dar respuesta, inicialmente al diálogo de su madre por medio de gestos y sonidos.<br/>
+                                <b>AVANZA</b>: Explora distintas reacciones gestuales y fonéticas para dar respuesta al diálogo del adulto.<br/>
+                                <b>LOGRA</b>: Responde a la voz humana y es capaz de gorjear, gritar, sonreír y producir sonidos simples como “ga” y “gu”, “j”, “k”.
+                            </div>
+                    </group>
+                    <hr/>
+					<group col="5" colspan="1">
+                            
+                            <field name="indicador_proc7"  widget="radio" class=" text-align: right;"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Emite sonidos cortos y espontáneos al observar una persona u objeto que llama su atención.<br/>
+                                <b>AVANZA</b>: RIntenta imitar los sonidos que le hacen los otros.<br/>
+                                <b>LOGRA</b>: Balbucea y hace ruidos, explora y emite nuevos sonidos con su lengua y cuerdas vocales, a modo de relación con los adultos cercanos y a manera de juego cuando está solo.
+                            </div>
+                    </group>
+                    <hr/>
+					<group col="5" colspan="1">      
+                            <field name="indicador_proc8"  widget="radio" class=" text-align: right;"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Explora diversidad de gestos y sonidos al estar en contacto con otras personas u objetos.<br/>
+                                <b>AVANZA</b>: Distingue el sonido de su propio llanto como un medio para generar determinadas reacciones en los adultos que lo rodean.<br/>
+                                <b>LOGRA</b>: Utiliza el llanto para comunicarse y transmitir sus necesidades y emociones.
+                            </div>
+                    </group>
+                    <hr/>
+                    <group>
+                         <field name="observaciones_comunicativa" attrs="{'invisible':[('periodo','=','Diagnostico')]}"/>
+                    </group>
+                    
+                    <!-- INICIA DIMENSION SOCIO AFECTIVA --> 
+                    <div class="o_horizontal_separator">Indicadores Dimensión Socio-Afectiva</div>
+                    <hr/>
+						<group col="5" colspan="1">
+                            
+                            <field name="indicador_proc9"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Diferencia la presencia de su madre por su olor y voz.<br/>
+                                <b>AVANZA</b>: Identifica paulatinamente distintas acciones y contactos visuales, físicos y verbales de su madre al tocarla y observarla.<br/>
+                                <b>LOGRA</b>: Reconoce a su madre respondiendo con una sonrisa.
+                            </div>
+                    </group>
+                    <hr/>
+					<group col="5" colspan="1">
+                            
+                            <field name="indicador_proc10"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Muestra curiosidad e interés por los gestos y sonidos de las personas que lo rodean.<br/>
+                                <b>AVANZA</b>: Intenta expresarse por medio de la emisión de sonidos y gestos al estar en contacto con adultos cercanos.<br/>
+                                <b>LOGRA</b>: Responde con sonrisas como respuesta a la relación con los adultos cercanos.
+                            </div>
+                    </group>
+                    <hr/>
+					<group col="5" colspan="1">
+                            
+                            <field name="indicador_proc11"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Explora de manera constante los objetos a su alrededor por medio de sus sentidos.<br/>
+                                <b>AVANZA</b>: Diferencia objetos de personas que convocan su interés y le generan tranquilidad.<br/>
+                                <b>LOGRA</b>: Desarrolla la capacidad de tranquilizarse él mismo con objetos que tenga a su alcance.
+                            </div>
+                    </group>
+                    <hr/>
+					<group col="5" colspan="1">
+                            
+                            <field name="indicador_proc12"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Manifiesta a través de gritos, llantos, balbuceos diversas formas de expresión.<br/>
+                                <b>AVANZA</b>: Reconoce en el llanto o la emisión de sonidos y en los gestos una forma de llamar la atención de otra persona.<br/>
+                                <b>LOGRA</b>: Es capaz de pasar de un estado de llanto a un estado tranquilo, una vez satisfecha una necesidad.
+                            </div>
+                    </group>
+                    <hr/>
+					<group col="5" colspan="1">
+                            
+                            <field name="indicador_proc13"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Realiza de forma involuntaria gestos con su rostro, como abrir y cerrar su boca de manera pausada.<br/>
+                                <b>AVANZA</b>: Manifiesta reflejos faciales involuntarios al percibir algún estímulo sensorial.<br/>
+                                <b>LOGRA</b>: Sonríe como acción reflejo, durante el sueño.
+                            </div>
+                    </group>
+                    <hr/>
+					<group col="5" colspan="1">
+                            
+                            <field name="indicador_proc14"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Constantemente observa con detenimiento los objetos que se le presentan de manera directa hacia su rostro como forma de reconocimiento y exploración.<br/>
+                                <b>AVANZA</b>: Distingue los objetos o acciones de personas que le agradan, manteniendo la mirada fija en estos, intentando a su vez tener un contacto visual y táctil con los mismos por periodos de tiempo cortos.<br/>
+                                <b>LOGRA</b>: Por espacios cortos mira con interés los rostros que se aproximan a su campo visual, reaccionando con gestos y gorjeos.
+                            </div>
+                    </group>
+                    
+                    <group>
+                         <field name="observaciones_socioafectiva" attrs="{'invisible':[('periodo','=','Diagnostico')]}"/>
+                    </group>
+                    <!-- INICIA DIMENSION CORPORAL -->
+                    <div class="o_horizontal_separator">Indicadores Dimensión Corporal</div>
+                    <hr/>
+	                    <group col="5" colspan="1">
+                            <field name="indicador_proc15"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Fija su mirada en un objeto o rostro que perciba al frente.<br/>
+                                <b>AVANZA</b>: Es capaz de seguir un objeto con la mirada, intentando realizar leves movimientos con su cabeza para tener un mayor campo de visión.<br/>
+                                <b>LOGRA</b>: Con el movimiento de los ojos, sigue el rostro humano u objetos que se encuentren en su campo visual (volteando la cabeza lentamente de lado a lado). 
+                            </div>
+                        </group>
+                        <hr/>
+                    <group col="5" colspan="1">
+                            <field name="indicador_proc16"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Los actos reflejos permanecen durante las primeras semanas (como el de prensión y el de succión).<br/>
+                                <b>AVANZA</b>: Realiza de manera más controlada sus movimientos involuntarios.<br/>
+                                <b>LOGRA</b>: Sus movimientos son aún involuntarios, sin embargo las respuestas reflejas comienzan a desaparecer (ver anexo), existiendo mayor control de sus movimientos.
+                            </div>
+                    </group>
+                    <hr/>
+                    <group col="5" colspan="1">
+                            <field name="indicador_proc17"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Muestra interés por observar fijamente los gestos que realizan los adultos que se ubiquen frente de él.<br/>
+                                <b>AVANZA</b>: Concentra su mirada en el rostro de las personas que están frente a él.<br/>
+                                <b>LOGRA</b>: Se interesa por observar las características del rostro de las personas cercanas, fijando su atención de manera especial en los ojos y boca (sus movimientos y cualidades).
+                            </div>
+                    </group>
+                    <hr/>
+                    <group col="5" colspan="1">
+                            <field name="indicador_proc18"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Mantiene su puño cerrado (acto reflejo de prensión) durante las primeras semanas como reflejo natural propio de su desarrollo.<br/>
+                                <b>AVANZA</b>: Gradualmente intenta abrir el puño de su mano.<br/>
+                                <b>LOGRA</b>: Cuando un objeto roza las palmas de sus manos, éstas se cierran presionando fuertemente y sujetándolo unos diez segundos.
+                            </div>
+                    </group>
+                    <hr/>
+                    <group col="5" colspan="1">
+                            <field name="indicador_proc19"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Por medio del sentido del gusto, explora y percibe la textura de sus manos al llevárselas a la boca, haciendo uso en ocasiones de su reflejo de succión.<br/>
+                                <b>AVANZA</b>: Es capaz de levantar sus manos por medio de distintos movimientos espontáneos para así, lograr llevarlas hacia el frente de su rostro y poder observarlas directamente.<br/>
+                                <b>LOGRA</b>: Inicia el descubrimiento de sus manos, juega intentando seguirlas con la mirada, unirlas, separarlas6 y llevárselas a la boca.
+                            </div>
+                    </group>
+                    <hr/>
+                    <group col="5" colspan="1">
+                            <field name="indicador_proc20"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Muestre interés al fijar su mirada en los rostros de las personas que se ubican frente a él.<br/>
+                                <b>AVANZA</b>: Por medio de la observación constante de los otros, intenta hacer uso de sus propios gestos como forma de imitar y responder a las acciones de los otros, por ejemplo sacar la lengua o abrir y cerrar su boca.<br/>
+                                <b>LOGRA</b>: Imita gestos y expresiones de rostros de personas cercanas a él.
+                            </div>
+                    </group>
+                    <hr/>
+                    <group col="5" colspan="1">
+                            <field name="indicador_proc21"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Ubica sus manos en su boca como forma de percibir su cuerpo a través del uso de sus sentidos.<br/>
+                                <b>AVANZA</b>: Agita sus manos de manera constante, también es capaz de abrir y cerrar sus manos explorando dicho movimiento al tocar su rostro o sus manos entre sí.<br/>
+                                <b>LOGRA</b>: Empieza a descubrirse y reconocerse a sí mismo, a través del movimiento de sus manos.  
+                            </div>
+                    </group>
+                    <hr/>
+                    <group col="5" colspan="1">
+                            <field name="indicador_proc22"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Al encontrarse en posición boca abajo, por unos instantes puede levantar su cabeza en una distancia muy corta de la superficie en que se encuentre. Aún no logra levantar su cabeza estando boca arriba.<br/>
+                                <b>AVANZA</b>: Al estar boca arriba, intenta de forma espontánea levantar levemente su cabeza, especialmente cuando observa un objeto en movimiento que le llama la atención.<br/>
+                                <b>LOGRA</b>: Tanto en posición boca abajo, como boca arriba, intenta levantar la cabeza por unos segundos.
+                            </div>
+                    </group>
+                    <hr/>
+                    <group col="5" colspan="1">
+                            <field name="indicador_proc23"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: De forma inicial, solo levanta su cabeza al encontrarse boca abajo.<br/>
+                                <b>AVANZA</b>: Al estar en una posición boca abajo, transitoriamente puede sostenerse sobre sus brazos para levantar la cabeza, en ocasiones es necesario apoyarlo para que gire su cuerpo hacia arriba.<br/>
+                                <b>LOGRA</b>: Acostado boca abajo gira hacia la posición boca arriba.  
+                            </div>
+                    </group>
+                
+                    <group>
+                         <field name="observaciones_corporal" attrs="{'invisible':[('periodo','=','Diagnostico')]}"/>
+                    </group>
+                   <!-- INICIA DIMENSION CPORPORAL MOV -->
+                    <div class="o_horizontal_separator">Indicadores Dimensión Corporal-movimiento</div>
+                    <hr/>
+                    <group col="5" colspan="1">
+                            <field name="indicador_proc24"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Acostado boca arriba o cuando lo toman en brazos, agita sus pies de manera repetitiva.<br/>
+                                <b>AVANZA</b>: Cuando las plantas de sus pies perciben alguna superficie, de forma pausada y espontanea intenta realizar movimientos de marcha.<br/>
+                                <b>LOGRA</b>: Presenta el reflejo de marcha, realiza movimientos que simulan caminar.
+                            </div>
+                    </group>
+                    <hr/>
+                    <group col="5" colspan="1">
+                            <field name="indicador_proc25"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Mantiene su reflejo de prensión en las primeras semanas después de su nacimiento.<br/>
+                                <b>AVANZA</b>: De manera paulatina abre poco a poco los puños de sus manos, sin embargo al percibir que alguien toca su palma, cierra la mano inmediatamente como forma de agarre.<br/>
+                                <b>LOGRA</b>: Los puños los mantiene cerrados la mayor parte del tiempo. Cierra fuertemente la mano cuando un dedo acaricia su palma.
+                            </div>
+                    </group>
+                  
+                    <group>
+                         <field name="observaciones_corporalmov" attrs="{'invisible':[('periodo','=','Diagnostico')]}"/>
+                    </group>
+                    <!-- INICIA DIMENSION CREATIVA -->
+                    <div class="o_horizontal_separator">Indicadores Dimensión Creativa</div>
+                    <hr/>
+                    <group col="5" colspan="1">
+                            <field name="indicador_proc26"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Busca el lugar donde se emite un sonido determinado por medio de su mirada.<br/>
+                                <b>AVANZA</b>: Al escuchar un sonido realiza movimientos leves con su cabeza y cuerpo como estrategia más compleja para buscar el origen del mismo. Hace uso de sus manos para agitar y así experimentar distintos ritmos que le puede posibilitar un objeto.<br/>
+                                <b>LOGRA</b>: A través de la observación y la escucha se interesa por experimentar el mundo del sonido y del movimiento.
+                            </div>
+                    </group>
+                    <hr/>
+                    <group col="5" colspan="1">
+                            <field name="indicador_proc27"  widget="radio"/>
+                            <div colspan="3" class=" text-align: justify;"> 
+                                <b>INICIA</b>: Por medio del tacto con sus manos, realiza un primer acercamiento a los objetos que rodean su mundo más cercano.<br/>
+                                <b>AVANZA</b>: Involucra el movimiento de sus manos y rostro para explorar de forma más compleja distintos objetos, por ejemplo al agitarlo o llevárselos a la boca.<br/>
+                                <b>LOGRA</b>: A través de la exploración y de los sentidos, comienza a buscar las posibilidades que un mismo objeto le proporciona.
+                            </div>
+                    </group>
+                   
+                    <group>
+                         <field name="observaciones_creativa" attrs="{'invisible':[('periodo','=','Diagnostico')]}"/>
+                    </group>
+                    <hr/>
+                    </sheet>     
+                </form>
+            </field>
+        </record>
+
+        <record id="conectu_ninos_seg_sonadores0_tree" model="ir.ui.view">
+            <field name="name">conectu_ninos.seg_sonadores0.tree</field>
+            <field name="model">conectu_ninos.seg_sonadores0</field>
+         <!--   <field name="inherit_id" ref="conectu_ninos.view_conectu_ninos_children_form" />-->
+            <field name="arch" type="xml">
+                <tree string="Periodico">
+                    <field name="fecha_seguimiento"/>
+                    <field name="periodo"/>
+                    <field name="prom_cognitiva" widget="progressbar"/>
+                    <field name="prom_comunicativa" widget="progressbar"/>
+                    <field name="prom_socioafectiva" widget="progressbar"/>
+                    <field name="prom_corporal" widget="progressbar"/>
+                    <field name="prom_creativa" widget="progressbar"/>
+                    <field name="prom_general" widget="progressbar"/>
+                </tree>
+            </field>
+
+        </record>
+        <record id="view_conectu_ninos_sonadores0_graph" model="ir.ui.view">
+            <field name="name">conectu_ninos.seg_sonadores0.graph</field>
+            <field name="model">conectu_ninos.seg_sonadores0</field>
+            <field name="arch" type="xml">
+                <graph string="Grafica Seguimiento">
+                        <field name="periodo" type="row"/>                       
+                </graph>
+            </field> 
+        </record> 
+		</data>
+</odoo>

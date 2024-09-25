@@ -1,0 +1,299 @@
+<odoo>
+    <data>
+        <record id="conectu_ninos_seg_investigadores_tree_all" model="ir.ui.view">
+            <field name="name">conectu_ninos.seg_investigadores.tree.all</field>
+            <field name="model">conectu_ninos.seg_investigadores</field>
+            <field name="arch" type="xml">
+                <tree string="Periodico" create="0" expand="1">
+                    <field name="nino_seg_id"/>
+                    <field name="fecha_seguimiento"/>
+                    <field name="periodo"/>
+                    <field name="centro"/>
+                    <field name="grupo"/>
+                    <field name="prom_cognitiva" widget="progressbar"/>
+                    <field name="prom_comunicativa" widget="progressbar"/>
+                    <field name="prom_socioafectiva" widget="progressbar"/>
+                    <field name="prom_corporal" widget="progressbar"/>
+                    <field name="prom_creativa" widget="progressbar"/>
+                    <field name="prom_general" widget="progressbar"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_seg_investigadores_search" model="ir.ui.view">
+            <field name="name">search.seg.investigadores</field>
+            <field name="model">conectu_ninos.seg_investigadores</field>
+            <field name="arch" type="xml">
+                <search string="Investigadores">
+                    <field name="nino_seg_id" filter_domain="['|',('nino_seg_id.nombre','ilike',self),('nino_seg_id.apellido','ilike',self)]"/>
+                    <field name="nino_seg_id" string="Documento" filter_domain="[('nino_seg_id.num_documento','=',self)]"/>
+                    <field name="fecha_seguimiento" filter_domain="[('fecha_seguimiento','=',self)]"/>
+                    <field name="grupo" filter_domain="[('grupo','ilike',self)]"/>
+                    <field name="centro" filter_domain="[('centro','ilike',self)]"/>
+                </search>
+            </field>
+        </record>
+
+        <!--Acciones de informes-->
+        <record id="action_conectu_ninos_informe_seg_investigadores" model="ir.actions.act_window">
+            <field name="name">Informes del Desarrollo y Aprendizaje (Investigadores)</field>
+            <field name="res_model">conectu_ninos.seg_investigadores</field>
+            <field name="domain">
+                [('nino_seg_id.school_id.company_id','in',allowed_company_ids),('nino_seg_id.grupo_id.user_id','=',uid)]
+            </field>
+            <field name="search_view_id" ref="view_seg_investigadores_search"/>
+            <field name="context">{"group_by": ['centro']}</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="conectu_ninos_seg_investigadores_tree_all"/>
+        </record>
+
+        <!-- VISTA BOTON SEGUIMIENTO PERIODICO -->
+        <record id="conectu_ninos_seg_investigadores_form" model="ir.ui.view">
+            <field name="name">conectu_ninos.seg_investigadores.form</field>
+            <field name="model">conectu_ninos.seg_investigadores</field>
+            <!--<field name="inherit_id" ref="conectu_ninos.view_conectu_ninos_children_form" />-->
+            <field name="arch" type="xml">
+               <form string="Periodico" create="0">
+                    <h2 align="center" attrs="{'invisible':[('periodo','=','Diagnostico')]}">Informe Periódico Investigadores (4 a 5 años)</h2>
+                    <h2 align="center" attrs="{'invisible':[('periodo','!=','Diagnostico')]}">Informe Diagnóstico Investigadores (4 a 5 años)</h2>
+                    <sheet>
+                        <field name="nino_seg_id" invisible="1"/>
+                        <field name="prom_cognitiva" invisible="1"/>
+                        <field name="prom_comunicativa" invisible="1"/>
+                        <field name="prom_socioafectiva" invisible="1"/>
+                        <field name="prom_corporal" invisible="1"/>
+                        <field name="prom_creativa" invisible="1"/>
+                        <field name="prom_general" invisible="1"/>
+                        <div class="o_horizontal_separator">Información del niño</div>
+                        <group col="12">
+                            <group col="3" colspan="2">
+                                <field name="foto" widget="image" style="max-width:150px;" nolabel="1" rowspan="2"/>
+                            </group>
+                            <group col="2" colspan="5">
+                                <field name="nombre_nino"/>
+                                <field name="centro"/>
+                                <field name="maestro1"/>
+                                <field name="fecha_seguimiento"/>
+                                <field name="fecha_ingreso"/>
+                            </group>
+                            <group col="2" colspan="5">
+                                <field name="edad"/>
+                                <field name="grupo"/>
+                                <field name="maestro2"/>
+                                <field name="periodo"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="mirada_integral" class="o_input" style="text-align: justify;width: 100%;" attrs="{'invisible':[('periodo','=','Diagnostico')]}"/>
+                        </group>
+                        <br/>
+                        <br/>
+                        <div class="o_horizontal_separator">Mirada por dimensión</div>
+                        <notebook>
+                            <page name="Cognitiva" string="Dimensión Cognitiva">
+                                <form>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc1" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc2" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc3" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc4" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc5" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc6" widget="radio"/>
+                                    </group>
+                                    <group>
+                                        <field name="observaciones_cognitiva" class="o_input" style="text-align: justify;width: 100%;"
+                                               attrs="{'invisible':[('periodo','=','Diagnostico')]}"/>
+                                    </group>
+                                </form>
+                            </page>
+                            <page name="Comunicativa" string="Dimensión Comunicativa">
+                                <form>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc7" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc8" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc9" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc10" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc11" widget="radio"/>
+                                    </group>
+                                    <group>
+                                        <field name="observaciones_comunicativa" class="o_input" style="text-align: justify;width: 100%;"
+                                               attrs="{'invisible':[('periodo','=','Diagnostico')]}"/>
+                                    </group>
+                                </form>
+                            </page>
+                            <page name="Socio-Afectiva" string="Dimensión Socio-Afectiva">
+                                <form>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc12" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc13" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc14" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc15" widget="radio"/>
+                                    </group>
+                                    <group>
+                                        <field name="observaciones_socioafectiva" class="o_input" style="text-align: justify;width: 100%;"
+                                               attrs="{'invisible':[('periodo','=','Diagnostico')]}"/>
+                                    </group>
+                                </form>
+                            </page>
+                            <page name="Corporal" string="Dimensión Corporal">
+                                <form>
+                                    <div class="o_horizontal_separator" style="font-size: 14px">Esquema corporal</div>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc16" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc17" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc18" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc19" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc20" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc21" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc22" widget="radio"/>
+                                    </group>
+                                    <div class="o_horizontal_separator" style="font-size: 14px">Movimiento</div>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc23" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc24" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc25" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc26" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc27" widget="radio"/>
+                                    </group>
+                                    <hr/>
+                                    <group>
+                                        <field name="observaciones_corporal" class="o_input" style="text-align: justify;width: 100%;"
+                                               attrs="{'invisible':[('periodo','=','Diagnostico')]}"/>
+                                    </group>
+                                </form>
+                            </page>
+                            <page name="Creativa" string="Dimensión Creativa">
+                                <form>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc28" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc29" widget="radio"/>
+                                    </group>
+                                    <br/>
+                                    <group col="5" colspan="1">
+                                        <field name="indicador_proc30" widget="radio"/>
+                                    </group>
+                                    <group>
+                                        <field name="observaciones_creativa" class="o_input" style="text-align: justify;width: 100%;"
+                                               attrs="{'invisible':[('periodo','=','Diagnostico')]}"/>
+                                    </group>
+                                </form>
+                            </page>
+                            <page name="grafico" string="Gráfico ">
+                                <div>
+                                    <field name="plotly_chart" widget="plotly_chart" nolabel="1"/>
+                                </div>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="conectu_ninos_seg_investigadores_tree" model="ir.ui.view">
+            <field name="name">conectu_ninos.seg_investigadores.tree</field>
+            <field name="model">conectu_ninos.seg_investigadores</field>
+            <!--   <field name="inherit_id" ref="conectu_ninos.view_conectu_ninos_children_form" />-->
+            <field name="arch" type="xml">
+                <tree string="Periodico">
+                    <field name="nino_seg_id"/>
+                    <field name="fecha_seguimiento"/>
+                    <field name="periodo"/>
+                    <field name="centro"/>
+                    <field name="grupo"/>
+                    <field name="prom_cognitiva" widget="progressbar"/>
+                    <field name="prom_comunicativa" widget="progressbar"/>
+                    <field name="prom_socioafectiva" widget="progressbar"/>
+                    <field name="prom_corporal" widget="progressbar"/>
+                    <field name="prom_creativa" widget="progressbar"/>
+                    <field name="prom_general" widget="progressbar"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_conectu_ninos_investigadores_graph" model="ir.ui.view">
+            <field name="name">conectu_ninos.seg_investigadores.graph</field>
+            <field name="model">conectu_ninos.seg_investigadores</field>
+            <field name="arch" type="xml">
+                <graph string="Gráfica Seguimiento">
+                    <field name="periodo" type="col"/>
+                    <field name="fecha_seguimiento" type="col"/>
+                    <field name="prom_cognitiva" type="row"/>
+                    <field name="prom_comunicativa" type="row"/>
+                    <field name="prom_corporal" type="row"/>
+                    <field name="prom_socioafectiva" type="row"/>
+                    <field name="prom_creativa" type="row"/>
+                    <field name="prom_general" type="row"/>
+                </graph>
+            </field>
+        </record>
+    </data>
+</odoo>

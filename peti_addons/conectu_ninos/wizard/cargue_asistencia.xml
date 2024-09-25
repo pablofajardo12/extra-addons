@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="wizard_cargu_asistencia_form" model="ir.ui.view">
+            <field name="name">Wizard cargue asistencia </field>
+            <field name="model">cargue.asistencia</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Import XLSX">
+                    <group>
+                        <group>
+                           <field name="file" />                           
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="Upload_info" type="object" string="Cargar" class="oe_highlight"/>
+                        <button special="cancel" class="oe_highlight" string="Cerrar"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="wizard_cargue_asistencia_action" model="ir.actions.act_window">
+            <field name="name">Cargue Asistencia</field>
+            <field name="res_model">cargue.asistencia</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

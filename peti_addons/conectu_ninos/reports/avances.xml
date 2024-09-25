@@ -1,0 +1,151 @@
+<odoo>
+    <data>
+        <record id="action_form_card2" model="ir.actions.report">
+            <field name="name">Informe de Avances en el Desarrollo</field>
+            <field name="model">conectu_ninos.avances</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">conectu_ninos.report_avance</field>
+            <field name="print_report_name">'Informe Avances - %s' % (object.nino_avan_id.nombre_completo)</field>
+            <field name="binding_model_id" ref="model_conectu_ninos_avances"/>
+        </record>
+        <template id="report_avance">
+            <t t-call="conectu_ninos.reportes_nimbutech_report_external_layout">
+                <t t-call="web.html_container">
+                    <t t-foreach="docs" t-as="d">
+                        <div class="page"
+                             style=" font-family: sans-serif; text-align: center; font-size: 14px; align:center ">
+                            <div align="left">
+                                <img src='/conectu_ninos/static/src/img/header_avance.png'
+                                     width="100%"/>
+                            </div>
+                            <br/>
+                            <table style="width:100%; margin: 5px;">
+                                <tr style="text-align: left">
+                                    <td width="20%">
+                                        <p><strong>Centro aeioTU:</strong>
+                                        <br/></p>
+                                    </td>
+                                    <td width="30%">
+                                        <p><span t-field="d.centro_id"/>
+                                        <br/></p>
+                                    </td>
+                                    <td width="20%">
+                                        <p><strong>Nombre del Niño:</strong>
+                                        <br/></p>
+                                    </td>
+                                    <td width="30%">
+                                        <p><span t-field="d.nino_avan_id"/>
+                                        <br/></p>
+                                    </td>
+                                </tr>
+                                <tr style="text-align: left">
+                                    <td width="20%">
+                                        <p><strong>Mes:</strong>
+                                        <br/></p>
+                                    </td>
+                                    <td width="30%">
+                                        <p><span t-field="d.mes"/>
+                                        <br/></p>
+                                    </td>
+                                    <td width="20%">
+                                        <p><strong>Nivel:</strong>
+                                        <br/></p>
+                                    </td>
+                                    <td width="30%">
+                                        <p><span t-field="d.nivel"/>
+                                        <br/></p>
+                                    </td>
+                                </tr>
+                                <tr style="text-align: left">
+                                    <td width="20%">
+                                        <p><strong>Maestros:</strong></p>
+                                    </td>
+                                    <td colspan="3" width="80%">
+                                        <p><span t-field="d.maestro1"/>
+                                        -
+                                        <span t-field="d.maestro2"/></p>
+                                    </td>
+                                </tr>
+                            </table>
+                            <br/>
+                            <br/>
+                            <p style="text-align: justify">Realice una reflexión pedagógica sobre el desarrollo del niño, realizando una
+                                especificación del proceso en cada dimensión.
+                            </p>
+                            <br/>
+                            <div style="margin: 0 0 4% 0;">
+                                <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 14px">
+                                    DIMENSIÓN COGNITIVA
+                                </p>
+                                <table style="width:100%; border: 1pt solid #ea5b0b; border-collapse:separate; border-radius:13pt;">
+                                    <tr>
+                                        <td>
+                                            <p class="text-justify m-3"><span t-field="d.dim_cognitiva"/></p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div style="margin: 0 0 4% 0;">
+                                <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 14px">
+                                    DIMENSIÓN COMUNICATIVA
+                                </p>
+                                <table style="width:100%; border: 1pt solid #ea5b0b; border-collapse:separate; border-radius:15pt;">
+                                    <tr>
+                                        <td>
+                                            <p class="text-justify m-3">
+                                                <span t-field="d.dim_comunicativa"/>
+                                            </p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div style="margin: 0 0 4% 0;">
+                                <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 14px">
+                                    DIMENSIÓN SOCIO AFECTIVA
+                                </p>
+                                <table style="width:100%; border: 1pt solid #ea5b0b; border-collapse:separate; border-radius:15pt;">
+                                    <tr>
+                                        <td>
+                                            <p class="text-justify m-3">
+                                                <span t-field="d.dim_socio_afectiva"/>
+                                            </p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div style="margin: 0 0 4% 0;">
+                                <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 14px">
+                                    DIMENSIÓN CREATIVA
+                                </p>
+                                <table style="width:100%; border: 1pt solid #ea5b0b; border-collapse:separate; border-radius:15pt;">
+                                    <tr>
+                                        <td>
+                                            <p class="text-justify m-3">
+                                                <span t-field="d.dim_creativa"/>
+                                            </p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div style="margin: 0 0 4% 0;">
+                                <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 14px">
+                                    DIMENSIÓN CORPORAL
+                                </p>
+                                <table style="width:100%; border: 1pt solid #ea5b0b; border-collapse:separate; border-radius:15pt;">
+                                    <tr>
+                                        <td>
+                                            <p class="text-justify m-3">
+                                                <span t-field="d.dim_corporal"/>
+                                            </p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div style="page-break-before: always;"/>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

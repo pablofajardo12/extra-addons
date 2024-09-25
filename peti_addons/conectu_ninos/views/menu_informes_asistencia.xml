@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem id="menu_conectu_ninos_asistencia_informe" name="Informe Asistencia" parent="menu_conectu_ninos_asistencia" sequence="2"              
+                  action="wizard_informe_asistencia_action"/>
+        <menuitem id="menu_conectu_ninos_asistencia_cargue" name="Cargue Asistencia" parent="menu_conectu_ninos_asistencia" sequence="4"              
+                  action="wizard_cargue_asistencia_action"/> 
+ </data>
+</odoo>

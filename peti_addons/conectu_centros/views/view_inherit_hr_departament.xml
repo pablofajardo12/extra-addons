@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="view_inherit_hr_department_form">
+            <field name="name">vew.inherit.hr.departament.form</field>
+            <field name="model">hr.department</field>
+            <field name="inherit_id" ref="hr.view_department_form"/>
+            <field name="arch" type="xml">
+                <field name="name" position="replace">
+                    <field name="name" string="Nombre del Equipo"/>
+                </field>
+                <field name="parent_id" position="replace">
+                    <field name="parent_id" string="Equipo Principal"/>
+                </field>
+                <field name="manager_id" position="replace">
+                    <field name="manager_id" string="Coordinador"/>
+                </field>
+                <field name="company_id" position="replace">
+                    <field name="company_id" string="Jardín"/>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>

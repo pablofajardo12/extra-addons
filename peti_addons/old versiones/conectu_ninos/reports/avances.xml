@@ -1,0 +1,91 @@
+<odoo>
+    <data>
+    <record id="action_form_card2" model="ir.actions.report">
+                <field name="name">Informe de Avances en el Desarrollo</field>
+                <field name="model">conectu_ninos.avances</field>
+                <field name="report_type">qweb-pdf</field>
+                <field name="report_name">conectu_ninos.report_avance</field>
+                <field name="print_report_name">'Informe Avances - %s' % (object.id)</field>
+                <field name="binding_model_id" ref="model_conectu_ninos_avances"/>
+        </record>
+        <template id="report_avance">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="d">
+                    <t>
+                        <div class = "header" align= "center" >
+                            <img src='/conectu_ninos/static/src/img/header_avance.png' style="height: 120px align=center"/>
+                            <img src='/conectu_ninos/static/src/img/aprendizaje.png' />
+                        </div>
+                        <div class="page" style=" font-family: sans-serif; text-align: center; font-size: 16px align:center ">
+                             <br/>
+                             <br/>
+                             <br/>
+                            <table>
+                                <tr>
+                                    <td>Centro aeioTU: </td>
+                                    <td><span t-field="d.centro"/></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>Nombre del Niño: </td>
+                                    <td><span t-field="d.nino_avan_id"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Mes: </td>
+                                    <td><span t-field="d.mes"/></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>Nivel: </td>
+                                    <td><span t-field="d.nivel"/></td>
+                                </tr>
+                                <tr>
+                                    <td>Maestros: </td>
+                                    <td><span t-field="d.maestro1"/> - <span t-field="d.maestro2"/></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </table>
+                            <p>Realice una reflexión pedagógica sobre el desarrollo del niño, realizando una especificación del proceso en cada dimensión.</p>
+                            <div style="margin: 0 0 4% 0;">
+                                    <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 16px">DIMENSION COGNITIVA</p>
+                                    <p style="color: #2c2c2c; font-family: sans-serif; border: 1px #ea5b0b solid; border-radius: 50px; padding: 9px 9px; font-size: 16px"><span t-field="d.dim_cognitiva"/></p>
+                            </div>
+                            <div style="margin: 0 0 4% 0;">
+                                    <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 16px">DIMENSION COMUNICATIVA</p>
+                                    <p style="color: #2c2c2c; font-family: sans-serif; border: 1px #ea5b0b solid; border-radius: 50px; padding: 9px 9px; font-size: 16px"><span t-field="d.dim_comunicativa"/></p>
+                            </div>
+                            <div style="margin: 0 0 4% 0;">
+                                    <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 16px">DIMENSION SOCIO AFECTIVA</p>
+                                    <p style="color: #2c2c2c; font-family: sans-serif; border: 1px #ea5b0b solid; border-radius: 50px; padding: 9px 9px; font-size: 16px"><span t-field="d.dim_socio_afectiva"/></p>
+                            </div>
+                            <div style="margin: 0 0 4% 0;">
+                                    <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 16px">DIMENSION CREATIVA</p>
+                                    <p style="color: #2c2c2c; font-family: sans-serif; border: 1px #ea5b0b solid; border-radius: 50px; padding: 9px 9px; font-size: 16px"><span t-field="d.dim_creativa"/></p>
+                            </div>
+                            <div style="margin: 0 0 4% 0;">
+                                    <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 16px">DIMENSION CORPORAL</p>
+                                    <p style="color: #2c2c2c; font-family: sans-serif; border: 1px #ea5b0b solid; border-radius: 50px; padding: 9px 9px; font-size: 16px"><span t-field="d.dim_corporal"/></p>
+                            </div>
+                            <div style="margin: 0 0 4% 0;">
+                                    <p style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 16px">DIMENSION MOVIMIENTO</p>
+                                    <p style="color: #2c2c2c; font-family: sans-serif; border: 1px #ea5b0b solid; border-radius: 50px; padding: 9px 9px; font-size: 16px"><span t-field="d.dim_movimiento"/></p>
+                            </div>
+                            
+                        </div>
+                        <div class="footer">
+                        <p>Todos los derechos reservados. Cualquier forma no autorizada de distribución, copia, duplicación, venta o reproducción (total ó parcial) 
+                        de esta obra, en cualquier medio conocido o por conocer, para uso distinto del personal, esta totalmente prohibido y constituirá una 
+                        infracción de los  derechos de autor, a menos que se solicite autorización expresa y por escrito a la Fundación Carulla Aeiotu. 
+                        El contenido aquí expuesto es propiedad intelecual de la fundación Carulla Aeiotu y se encuentra protegido por las leyes que regulan los derechos de autor y la propiedad intelectual.
+                        </p>
+                        <p>EF-FT-12-v001-27 de agosto de 2015</p>
+                        </div >
+                    </t>
+                </t>
+            </t>
+        </template>
+
+
+    </data>
+</odoo>

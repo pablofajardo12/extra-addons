@@ -1,0 +1,30 @@
+<odoo>
+    <data>
+        <template id="reportes_header">
+            <div class="header mt-5"  align="left">
+                <img src='/conectu_ninos/static/src/img/header.png'
+                                     width="100%" align="left"/>                                    
+            </div>
+        </template>
+
+        <template id="reportes_footer">
+            <div class="footer mt-1" align="left">
+                <p> Copyright aeioTU </p>            
+            </div>            
+        </template>
+
+        <template id="reportes_nimbutech_report_external_layout">
+            <t t-if="o and 'company_id' in o">
+                <t t-set="company" t-value="o.company_id"/>
+            </t>
+            <t t-if="not o or not 'company_id' in o">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+            <div class="article">
+                <t t-call="conectu_ninos.reportes_header"/>
+                <t t-raw="0"/>
+                <t t-call="conectu_ninos.reportes_footer"/>
+            </div>
+        </template>
+    </data>
+</odoo>

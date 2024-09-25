@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+        <!-- Form View of terminate student wizard -->
+        <record id="periodo_centros" model="ir.ui.view">
+            <field name="name">Configurar Periodo</field>
+            <field name="model">centros.periodos</field>
+                            <field name="periodo_ids" colspan="4" >
+                                <form string="Reference">
+                                    <group col="4" colspan="4">
+                                        <field name="year" placeholder="Nombre"/>
+                                        <field name="calendario" placeholder="apellido"/>
+                                        <field name="observacion" placeholder="Observacion"/>
+                                        <field name="estado" placeholder="Grupo"/>
+                                    </group>
+                                </form>
+                                <tree string="Reference" editable="top">
+                                    <field name="year" placeholder="Año"/>
+                                    <field name="calendario" placeholder="Calendario"/>
+                                    <field name="observacion" placeholder="observacion"/>
+                                    <field name="estado" placeholder="Estado"/>
+                                </tree>
+                            </field>
+        </record>
+        <!-- Action of Terminate Student Wizard -->
+        <record id="action_periodos_centros_target" model="ir.actions.act_window">
+            <field name="name">Configuracion Periodos Centros</field>
+            <field name="res_model">centros.periodos</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="0">
+<!--    Tipo de accidentes    -->
+        <record id="caida" model="clasificaciones">
+            <field name="name">Caida</field>
+            <field name="tipo">Accidente</field>
+        </record>
+
+        <record id="Cortaduras" model="clasificaciones">
+            <field name="name">Cortaduras</field>
+            <field name="tipo">Accidente</field>
+        </record>
+
+        <record id="Golpes" model="clasificaciones">
+            <field name="name">Golpes</field>
+            <field name="tipo">Accidente</field>
+        </record>
+
+        <record id="Introduccion_elementos_pequeños" model="clasificaciones">
+            <field name="name">Introducción de elementos pequeños(oído, nariz, otros)</field>
+            <field name="tipo">Accidente</field>
+        </record>
+
+        <record id="Mordeduras" model="clasificaciones">
+            <field name="name">Mordeduras</field>
+            <field name="tipo">Accidente</field>
+        </record>
+
+        <record id="Quemaduras_con_líquido" model="clasificaciones">
+            <field name="name">Quemaduras con líquido</field>
+            <field name="tipo">Accidente</field>
+        </record>
+
+        <record id="Raspaduras" model="clasificaciones">
+            <field name="name">Raspaduras</field>
+            <field name="tipo">Accidente</field>
+        </record>
+
+<!--    Tipo de ausencias    -->
+        <record id="alergia" model="clasificaciones">
+            <field name="name">Brotes, Alergia, Dermatitis, etc</field>
+            <field name="tipo">Ausencia</field>
+        </record>
+
+        <record id="eda" model="clasificaciones">
+            <field name="name">EDA:(diarrea, gastroenteritis, etc)</field>
+            <field name="tipo">Ausencia</field>
+        </record>
+
+        <record id="era" model="clasificaciones">
+            <field name="name">ERA: (Gripe, fiebre, asma, bronquiolitis, etc)</field>
+            <field name="tipo">Ausencia</field>
+        </record>
+
+        <record id="eruptiva" model="clasificaciones">
+            <field name="name">Eruptiva: Varicela, Herpes zóster, Rubéola, Roséola, Sarampión.</field>
+            <field name="tipo">Ausencia</field>
+        </record>
+
+        <record id="ortopedia" model="clasificaciones">
+            <field name="name">Ortopedia</field>
+            <field name="tipo">Ausencia</field>
+        </record>
+
+        <record id="otras_patologias" model="clasificaciones">
+            <field name="name">Otras Patologías Medicas</field>
+            <field name="tipo">Ausencia</field>
+        </record>
+
+        <record id="terapias" model="clasificaciones">
+            <field name="name">Terapias y/o chequeo médico</field>
+            <field name="tipo">Ausencia</field>
+        </record>
+
+        <record id="Otras_Causas" model="clasificaciones">
+            <field name="name">Otras Causas</field>
+        </record>
+
+        <record id="injustificada" model="clasificaciones">
+            <field name="name">Injustificada</field>
+            <field name="tipo">Ausencia</field>
+        </record>
+
+        <record id="transporte" model="clasificaciones">
+            <field name="name">Dificultad de transporte</field>
+            <field name="tipo">Ausencia</field>
+        </record>
+
+<!--    documentos    -->
+       
+        <record id="grado" model="cambio.estatus">
+            <field name="name">Grado</field>
+        </record>
+
+        <record id="cambio_domicilio" model="cambio.estatus">
+            <field name="name">Cambio de domicilio</field>
+        </record>
+
+        <record id="traslado_institucion" model="cambio.estatus">
+            <field name="name">Traslado de institución</field>
+        </record>
+
+        <record id="inasistencia_recurrente" model="cambio.estatus">
+            <field name="name">Inasistencia recurrente</field>
+        </record>
+
+        <record id="retiro_voluntario" model="cambio.estatus">
+            <field name="name">Retiro voluntario</field>
+        </record>
+
+        <record id="alto_costo" model="cambio.estatus">
+            <field name="name">Alto costo</field>
+        </record>
+
+        <record id="enfermedad" model="cambio.estatus">
+            <field name="name">Enfermedad</field>
+        </record>
+
+        <record id="cambio_modalidad" model="cambio.estatus">
+            <field name="name">Cambio de modalidad</field>
+        </record>
+
+        <record id="nacimiento" model="cambio.estatus">
+            <field name="name">Nacimiento del bebe</field>
+        </record>
+    </data>
+</odoo>

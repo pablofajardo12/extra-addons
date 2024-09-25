@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="0">
+        <!-- Personalizacion modulo empledados -->
+        <record id="view_empleados_form_inherit" model="ir.ui.view">
+            <field name="name">hr.employee.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header[button]" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <field name="company_id" position="replace">
+                    <field name="company_id" string="Centro" required="1" placeholder="Centro"/>
+                </field>
+                <field name="job_title" position="replace">
+                    <field name="job_title" string="Cargo" placeholder="Cargo"/>
+                </field>
+                <field name="category_ids" position="replace">
+                    <field name="category_ids" invisible="1"/>
+                </field>
+                <field name="passport_id" position="replace">
+                    <field name="passport_id" attrs="{'invisible': True}"/>
+                </field>
+                <field name="name" position="replace">
+                    <field name="name" placeholder="Nombre del Educador" string="Nombre del educador" required="1"/>
+                </field>
+                <field name="parent_id" position="replace">
+                    <field name="parent_id" string="Coordinador Centro" placeholder="Coordinador del centro"/>
+                </field>
+                <field name="coach_id" position="replace">
+                    <field name="coach_id" invisible="1"/>
+                </field>
+                <xpath expr="//sheet/group" position="inside">
+                    <group>
+                        <field name="fecha_ingreso" string="Fecha Ingreso" placeholder="Seleccione Fecha"/>
+                        <field name="estado" string="Estado" placeholder="Seleccione estado"/>
+                        <field name="direccion_personal" string="Direccion de vivienda"
+                               placeholder="Direccion vivienda"/>
+                    </group>
+                </xpath>
+                <xpath expr="//field[@name='country_id']" position="after">
+                    <field name="tipo_documento" string="Tipo Documento" placeholder="Seleccione Tipo documento"/>
+                </xpath>
+                <xpath expr="//field[@name='work_location']" position="after">
+                    <xpath expr="//field[@name='company_id']" position="move"/>
+                </xpath>
+                <xpath expr="//field[@name='work_location']" position="after">
+                    <xpath expr="//field[@name='job_id']" position="move"/>
+                </xpath>
+                <xpath expr="//field[@name='work_location']" position="after">
+                    <xpath expr="//field[@name='user_id']" position="move"/>
+                </xpath>
+                <xpath expr="//field[@name='private_email']" position="after">
+                    <xpath expr="//field[@name='direccion_personal']" position="move"/>
+                </xpath>
+                <!--<xpath expr="//field[@name='private_email']" position="after">
+                    <xpath expr="//field[@name='telefono_personal']" position="move"/>
+                </xpath>-->
+                <page name="hr_settings" position="replace">
+                    <page name="hr_settings" invisible="1"/>
+                </page>
+                <group name="managers" position="replace">
+                    <group name="managers" invisible="1"/>
+                </group>
+<!--                <xpath expr="//form/sheet/notebook/page/div/div/group[4]" position="attributes">-->
+<!--                    <attribute name="invisible">1</attribute>-->
+<!--                </xpath>-->
+                <field name="bank_account_id" position="replace">
+                    <field name="bank_account_id" invisible="1"/>
+                </field>
+                <field name="km_home_work" position="replace">
+                    <field name="km_home_work" invisible="1"/>
+                </field>
+                <xpath expr="//div[@name='div_km_home_work']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//label[@for='km_home_work']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+<!--                <xpath expr="//label[@for='km_home_work']" position="attributes">-->
+<!--                    <attribute name="invisible">1</attribute>-->
+<!--                </xpath>-->
+                <field name="certificate" position="replace">
+                    <field name="nivel_educativo"/>
+                </field>
+                <field name="study_field" position="replace">
+                    <field name="study_field" string="Título obtenido" placeholder="Título obtenido"/>
+                </field>
+                <field name="study_school" position="replace">
+                    <field name="study_school" invisible="1"/>
+                </field>
+                <field name="parent_id" position="after">
+                    <field name="grupos_asignados" widget="many2many_tags"/>
+                </field>
+                <field name="grupos_asignados" position="after">
+                    <field name="psicosocial" widget="checkbox"/>
+                </field>
+                <field name="job_id" position="attributes">
+                    <attribute name="string">Cargo</attribute>
+                </field>
+            </field>
+        </record>
+
+        <!-- Top menu item -->
+        <menuitem
+                id="menu_educadores_root"
+                name="Educadores"
+                groups="hr.group_hr_manager,hr.group_hr_user,base.group_user"
+                web_icon="conectu_centros,static/description/maestros.png"
+                sequence="75"/>
+
+        <!--cambiando los submenus al nuevo menu-->
+        <record model="ir.ui.menu" id="hr.menu_hr_main">
+            <field name="parent_id" ref="menu_educadores_root"/>
+        </record>
+
+        <record model="ir.ui.menu" id="hr.menu_hr_employee_payroll">
+            <field name="parent_id" ref="menu_educadores_root"/>
+        </record>
+
+        <record model="ir.ui.menu" id="hr.menu_hr_employee">
+            <field name="parent_id" ref="menu_educadores_root"/>
+        </record>
+
+        <record model="ir.ui.menu" id="hr.hr_menu_hr_reports">
+            <field name="parent_id" ref="menu_educadores_root"/>
+        </record>
+        <record model="ir.ui.menu" id="hr.menu_hr_reporting_timesheet">
+            <field name="parent_id" ref="menu_educadores_root"/>
+        </record>
+        <record model="ir.ui.menu" id="hr.menu_human_resources_configuration">
+            <field name="parent_id" ref="menu_educadores_root"/>
+        </record>
+
+        <record model="ir.ui.menu" id="hr.menu_hr_department_kanban">
+            <field name="parent_id" ref="menu_educadores_root"/>
+        </record>
+
+    </data>
+</odoo>

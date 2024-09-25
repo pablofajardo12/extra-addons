@@ -1,0 +1,282 @@
+<odoo>
+    <data>
+        <record id="action_form_card1" model="ir.actions.report">
+            <field name="name">Informe de Alertas en el Desarrollo</field>
+            <field name="model">conectu_ninos.alertas</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">conectu_ninos.report_alerta</field>
+            <field name="print_report_name">'Informe Alertas - %s' % (object.fecha_alerta)</field>
+            <field name="binding_model_id" ref="model_conectu_ninos_alertas"/>
+        </record>
+
+        <record id="action_cerrar_alerta" model="ir.actions.report">
+            <field name="name">Informe de Cierre de alerta</field>
+            <field name="model">conectu_ninos.alertas</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">conectu_ninos.report_alerta_cerrada</field>
+            <field name="print_report_name">'Informe Alerta Cerrada - %s' % (object.fecha_alerta)</field>
+            <field name="binding_model_id" ref="model_conectu_ninos_alertas"/>
+        </record>
+        <template id="report_alerta">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="d">
+                    <t>
+                        <header>
+                            <style>
+                                table, th, td { border: 1px solid #ea5b0b; border-collapse: collapse;
+                                }
+                                th { text-align: center; border-collapse: collapse; color: #ea5b0b; font-family:
+                                sans-serif; font-weight: bold;
+                                font-size: 16px
+                                }
+                                p1 { text-align: center; border-collapse: collapse; color: #ea5b0b; font-family:
+                                sans-serif; font-weight: bold;
+                                font-size: 16px
+                                }
+                                p{ text-align: justify ; font-size: 15px
+                                }
+                            </style>
+                        </header>
+                        <div class="header" align="center">
+                            <img src='/conectu_ninos/static/src/img/header_avance.png'
+                                 style="height: 150px align=center"/>
+                            <h1 style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 16px">
+                                ALERTAS EN EL DESARROLLO
+                            </h1>
+                        </div>
+                        <div class="page"
+                             style=" font-family: sans-serif; text-align: center; font-size: 16px align:center ">
+                            <br/>
+                            <br/>
+                            <br/>
+                            <p>Para detectar una alerta en el desarrollo tenga en cuenta la edad del niño, su situación
+                                contextual e historia familiar, además tenga presente el proceso del niño en relación
+                                con los objetivos de aprendizaje.
+                            </p>
+                            <br/>
+                            <p>
+                                <p1>Centro aeioTU:</p1>
+                                <span t-field="d.nino_alerta_id.school_id"/>
+                            </p>
+                            <p>
+                                <p1>Fecha:</p1>
+                                <span t-field="d.fecha_alerta"/>
+                            </p>
+                            <p>
+                                <p1>Maestros:</p1>
+                                <span t-field="d.nino_alerta_id.maestro1"/>
+                            </p>
+                            <p>
+                                <p1>Profesional Equipo Psicosocial:</p1>
+                                <span t-field="d.profesional"/>
+                            </p>
+
+                            <br/>
+                            <table style="width:100%">
+                                <tr>
+                                    <td>Nivel:
+                                        <span t-field="d.nino_alerta_id.formato_nivel"/>
+                                    </td>
+                                    <td colspan="3">Nombres y Apellidos:
+                                        <span t-field="d.nino_alerta_id"/>
+                                    </td>
+                                    <td>Edad:
+                                        <span t-field="d.nino_alerta_id.edad_string"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th colspan="5">Alerta en el desarrollo</th>
+                                </tr>
+                                <tr>
+                                    <td align="center">Alerta comunicativa</td>
+                                    <td align="center">Alerta corporal</td>
+                                    <td align="center">Alerta Socio Afectiva</td>
+                                    <td align="center">Alerta Alerta Cognitiva</td>
+                                    <td align="center">Alerta Creativa</td>
+                                </tr>
+                                <tr>
+                                    <td align="center">
+                                        <span t-if="d.alerta_comunicativa">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                 fill="currentColor" class="bi bi-check" viewBox="0 0 16 16">
+                                                <path d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z"/>
+                                            </svg>
+                                        </span>
+                                    </td>
+                                    <td align="center">
+                                        <span t-if="d.alerta_corporal">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                 fill="currentColor" class="bi bi-check" viewBox="0 0 16 16">
+                                                <path d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z"/>
+                                            </svg>
+                                        </span>
+                                    </td>
+                                    <td align="center">
+                                        <span t-if="d.alerta_socioafectiva">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                 fill="currentColor" class="bi bi-check" viewBox="0 0 16 16">
+                                                <path d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z"/>
+                                            </svg>
+                                        </span>
+                                    </td>
+                                    <td align="center">
+                                        <span t-if="d.alerta_cognitiva">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                 fill="currentColor" class="bi bi-check" viewBox="0 0 16 16">
+                                                <path d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z"/>
+                                            </svg>
+                                        </span>
+                                    </td>
+                                    <td align="center">
+                                        <span t-if="d.alerta_creativa">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                 fill="currentColor" class="bi bi-check" viewBox="0 0 16 16">
+                                                <path d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z"/>
+                                            </svg>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th colspan="3">Descripcion Alerta en el desarrollo</th>
+                                    <th colspan="2">Estrategias Apoyo pedagogico*</th>
+                                </tr>
+                                <td colspan="3">
+                                    <span t-field="d.descripcion"/>
+                                </td>
+                                <td colspan="2">
+                                    <span t-field="d.estrategia"/>
+                                </td>
+                            </table>
+
+
+                            <p>*Las experiencias deben estar pensadas desde el reconocimiento de la diversidad de
+                                caracteristicas de los niños de su grupo, en donde TODOS participen en la construcción
+                                de aprendizajes.
+                            </p>
+                        </div>
+
+                        <div>
+                            <p>Todos los derechos reservados. Cualquier forma no autorizada de distribución, copia,
+                                duplicación, venta o reproducción (total ó parcial)
+                                de esta obra, en cualquier medio conocido o por conocer, para uso distinto del personal,
+                                esta totalmente prohibido y constituirá una
+                                infracción de los derechos de autor, a menos que se solicite autorización expresa y por
+                                escrito a la Fundación Carulla Aeiotu.
+                                El contenido aquí expuesto es propiedad intelecual de la fundación Carulla Aeiotu y se
+                                encuentra protegido por las leyes que regulan los derechos de autor y la propiedad
+                                intelectual.
+                            </p>
+
+                            <p>EF-FT-12-v001-27 de agosto de 2015</p>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <template id="report_alerta_cerrada">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="d">
+                    <t>
+                        <header>
+                            <style>
+                                table, th, td { border: 1px solid black; border-collapse: collapse;
+                                }
+                                th { text-align: center; border-collapse: collapse; color: #ea5b0b; font-family:
+                                sans-serif; font-weight: bold;
+                                font-size: 16px
+                                }
+                                p1 { text-align: center; border-collapse: collapse; color: #ea5b0b; font-family:
+                                sans-serif; font-weight: bold;
+                                font-size: 16px
+                                }
+                                p{ text-align: justify ; font-size: 15px
+                                }
+                            </style>
+                        </header>
+                        <div class="header" align="center">
+                            <img src='/conectu_ninos/static/src/img/header_avance.png'
+                                 style="height: 150px align=center"/>
+                            <h1 style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 16px">
+                                CIERRE DE ALERTA
+                            </h1>
+                        </div>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <table style="width:100%">
+                            <tr>
+                                <td>Centro aeioTU:
+                                    <span t-field="d.nino_alerta_id.school_id"/>
+                                </td>
+                                <td>Fecha:
+                                    <span t-field="d.fecha_cierre"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Nombre del niño:
+                                    <span t-field="d.nino_alerta_id"/>
+                                </td>
+                                <td>Grupo:
+                                    <span t-field="d.nino_alerta_id.grupo_id"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Nombre de la persona que asiste a la sesión de cierre:
+                                    <br/>
+                                </td>
+                                <td>Parentesco:
+                                    <br/>
+                                </td>
+                            </tr>
+                        </table>
+                        <br/>
+                        <br/>
+                        <table style="width:100%">
+                            <tr>
+                                <td>N° de seguimientos</td>
+                                <td><span t-field="d.n_seguimientos"></span></td>
+                                <td>N° de inasistencias</td>
+                                <td><span t-field="d.n_inasistencia"></span></td>
+                                <td>N° de sesiones realizadas</td>
+                                <td><span t-field="d.n_sesiones"></span></td>
+                            </tr>
+                            <tr>
+                                <th bgcolor="#ea5b0b" align="center" colspan="6">
+                                    <span style="color: black">RESUMEN DEL PROCESO</span>
+                                </th>
+                            </tr>
+                            <tr>
+                                <td colspan="6" height="100" valign="top">
+                                    <span t-field="d.resumen"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th bgcolor="#ea5b0b" align="center" colspan="6">
+                                    <span style="color: black">EVALUACIÓN DE LOS RESULTADO DEL PROCESO</span>
+                                </th>
+                            </tr>
+                            <tr>
+                                <td colspan="6" height="100" valign="top">
+                                    <span t-field="d.evaluacion"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th bgcolor="#ea5b0b" align="center" colspan="6">
+                                    <span style="color: black">MOTIVO DEL CIERRE DEL PROCESO</span>
+                                </th>
+                            </tr>
+                            <tr>
+                                <td colspan="6" height="100" valign="top">
+                                    <span t-field="d.motivo"></span>
+                                </td>
+                            </tr>
+                        </table>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+
+    </data>
+</odoo>
