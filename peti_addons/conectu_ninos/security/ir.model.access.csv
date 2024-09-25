@@ -33,6 +33,6 @@ access_cambio_estatus,cambio.estatus,model_cambio_estatus,base.group_user,1,1,0,
 access_vulnerabilidad_familia,conectu.vulnerabilidad_familia,model_conectu_ninos_vulnerabilidad_familia,base.group_user,1,1,0,0
 access_informe_asistencia, conectu.informe_asistencia,model_informe_asistencia,base.group_user,1,1,1,1
 access_cargue_asistencia, conectu.access_cargue_asistencia,model_cargue_asistencia,base.group_user, 1,1,1,1
-
+access_conectu_ninos_register_history_line_manager,conectu_ninos_register_history_line_manager,model_conectu_ninos_register_history_line,,1,1,1,1
 
 

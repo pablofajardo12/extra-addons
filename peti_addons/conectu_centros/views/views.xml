@@ -167,6 +167,7 @@
                             <page string="FORMACIÓN A MAESTROS">
                                 <field name="tertulia_ids" colspan="4">
                                     <tree string="Reference" editable="top">
+                                        <field name="fecha" placeholder="Fecha"/>
                                         <field name="mes" placeholder="Mes"/>
                                         <field name="tertulias_jornadas" placeholder="Selecciones"/>
                                         <field name="cual" placeholder="Otro" attrs="{'invisible': [('tertulias_jornadas','!=','Otro')]}"/>

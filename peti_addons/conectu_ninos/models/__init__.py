@@ -5,3 +5,4 @@ from . import model_seguimiento
 from . import asistencia
 from . import estado_nutricional
 from . import Vulnerabilidad_familia
+from . import conectu_ninos_register_history_line

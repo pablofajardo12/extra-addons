@@ -164,6 +164,17 @@
                                 <field name="maestro2" placeholder="Maestro 2" string="Maestro 2"/>
                                 <field name="modalidad"/>
                                 <field name="periodo"/>
+
+                                <field name="register_history_line_ids">
+                                    <tree string="Historial de registros">
+                                        <field name="date" />
+                                    </tree>
+                                    <form>
+                                        <group>
+                                            <field name="date" />
+                                        </group>
+                                    </form>
+                                </field>
                             </group>
                         </group>
                         <hr/>
@@ -200,6 +211,7 @@
                                         <field name="nivelestudio_fam1" placeholder="Seleccione" string="Nivel de estudio"/>
                                         <field name="estadocivil_fam1" placeholder="Seleccione" string="Estado civil"/>
                                         <field name="correo_fam1" placeholder="correo" />
+                                        <field name="autoriza_fotografias" widget="radio" options="{'horizontal': true}"/>
                                     </group>
                                     <group string="Información Familiar 2">
                                         <field name="nombre_fam2" placeholder="Nombre Completo" string="Nombre completo"/>
@@ -254,6 +266,8 @@
                                     <field name="tipo_afiliacion"/>
                                     <field name="entidad_salud"/>
                                     <field name="vacunas_covid"/>
+                                    <field name="es_restriccion_alimentaria" widget="boolean_toggle" />
+                                    <field name="restriccion_alimentaria" attrs="{'invisible': [('es_restriccion_alimentaria', '=', False)]}" />
                                 </group>
                             </page>
                             <page string="Novedades de Salud">

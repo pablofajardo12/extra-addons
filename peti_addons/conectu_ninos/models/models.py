@@ -102,6 +102,8 @@ class children(models.Model):
         [('Primera Dosis', 'Primera Dosis'), ('Esquema Completo ', 'Esquema Completo'), ('Sin Vacuna', 'Sin Vacuna')],
         string='Vacunación COVID')
     sexo = fields.Selection([('Masculino', 'Masculino'), ('Femenino', 'Femenino')], string='Sexo')
+    es_restriccion_alimentaria = fields.Boolean(string='Restriccion Alimentaria')
+    restriccion_alimentaria = fields.Char(string='¿Cuál?')
 
     afectado_violencia = fields.Boolean('Afectado por la violencia(Desplazamiento)',
                                         help='El niño esta incluido en la poblacion afectada por la violencia')
@@ -213,6 +215,7 @@ class children(models.Model):
     estadocivil_fam1 = fields.Selection(
         [('Soltero', 'Soltero'), ('Casado', 'Casado'), ('Unión libre', 'Unión libre'), ('Divorciado', 'Divorciado'),
          ('Viudo', 'Viudo')], 'Estado Civil familiar 1', help='Seleccion el estado civil')
+    autoriza_fotografias = fields.Selection([('si', 'Si'), ('no', 'No')], string='¿Autoriza la toma fotográfica y de video?')
 
     nombre_fam2 = fields.Char(string='Nombre Familiar 2')
     parentesco_fam2 = fields.Selection(
@@ -304,6 +307,8 @@ class children(models.Model):
     nombre_cat_sisben = fields.Char('Nombre categoría del sisben', compute='_compute_clasificacion_sisben')
     archivo = fields.Binary("Archivo de cargue masivo")
     nombre_archivo = fields.Char("Nombre del archivo")
+
+    register_history_line_ids = fields.One2many('conectu_ninos.register.history.line', 'children_id', string='Historial de registros')
 
 
     @api.depends('vulnerabilidad_familia')
