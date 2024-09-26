@@ -13,6 +13,9 @@ access_conectu_centros_programas,conectu_centros.programas,model_conectu_centros
 "access_res_company_group_coordinador","res_company conectu_centros_coordinador_group","base.model_res_company","conectu_centros_coordinador_group",1,1,1,1
 "access_res_company_group_administrador","res_company conectu_centros_administrador_group","base.model_res_company","conectu_centros_administrador_group",1,1,1,1
 "access_encuentros_grupales","encuentros.grupales","model_encuentros_grupales","base.group_user",1,1,1,1
+access_conectu_school_tarifa,access_conectu_school_tarifa,model_school_tarifa,base.group_user,1,1,1,1
+access_conectu_detalle_tarifa,access_conectu_detalle_tarifa,model_tarifa_detalle,base.group_user,1,1,1,1
+access_conectu_concepto_tarifa,access_conectu_concepto_tarifa,model_detalle_concepto,base.group_user,1,1,1,1
 
 
 

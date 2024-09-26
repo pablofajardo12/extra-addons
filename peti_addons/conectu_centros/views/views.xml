@@ -202,6 +202,17 @@
                                 </field>
 
                             </page>
+
+                             <page string="TARIFAS ">
+                                <field name="tarifas_id" colspan="4">
+                                    <tree editable="top">
+                                        <field name="year" />
+                                        <field name="Jornada" />
+                                        <button name="action_open_detalle_tarifa_form" type="object" string="Detalles" class="oe_highlight"/>                                        
+                                    </tree>
+                                </field>
+
+                            </page>
                         </notebook>
                     </sheet>
                 </form>
@@ -378,6 +389,33 @@
             </field>
         </record>
 
+
+        <!-- Detalles tarifas -->
+        <record id="view_detalle_tarifa_form" model="ir.ui.view">
+            <field name="name">view_detalle_tarifa_form</field>
+            <field name="model">school.tarifa</field>
+            <field name="arch" type="xml">         
+                    <form string="test" create="false">
+                        <sheet>
+                        <group>
+                            <field name="Jornada" readonly="1"/>
+                            <field name="year" readonly="1"/>
+                        </group>
+                            <group>
+                                 <field name="detalle_ids"  editable="top">
+                                    <tree editable="bottom">
+                                        <field name="tarifa_id" invisible="1"/>
+                                        <field name="concepto_id"/>
+                                        <field name="valor"/>
+                                    </tree>
+                                 </field>
+                                 
+                            </group>
+                        </sheet>
+                    </form>  
+            </field>
+        </record>
+
         <menuitem id="menu_conectu_centros_root" name="Centros"
                   web_icon="conectu_centros,static/description/centros.png" sequence="3"
                   groups="conectu_centros_coordinador_group,conectu_centros_administrador_group,conectu_centros_educador_group"/>
@@ -391,4 +429,6 @@
                   action="action_conectu_centros_encuentros_grupales"/>
 
     </data>
+
+
 </odoo>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+    <record id="matricula" model="detalle.concepto">
+            <field name="name">Matricula</field>            
+    </record>
+    <record id="materiales" model="detalle.concepto">
+        <field name="name">Materiales</field>            
+    </record>
+    <record id="seguro" model="detalle.concepto">
+        <field name="name">Seguro</field>            
+    </record>
+    <record id="pension" model="detalle.concepto">
+        <field name="name">Pensión</field>            
+    </record>
+    <record id="refrigero" model="detalle.concepto">
+        <field name="name">Refrigerio (incluye desayuno)</field>            
+    </record>
+    <record id="almuerzo" model="detalle.concepto">
+        <field name="name">Almuerzo mes (incluye refrigerio de la tarde)</field>            
+    </record>
+    <record id="almuerzo_diario" model="detalle.concepto">
+        <field name="name">Almuerzo diario</field>            
+    </record>
+    <record id="hora_adicional" model="detalle.concepto">
+        <field name="name">Hora adicional</field>            
+    </record>
+    <record id="vacaciones" model="detalle.concepto">
+        <field name="name">Programa de vacaciones</field>            
+    </record>
+    <record id="ruta_completa" model="detalle.concepto">
+        <field name="name">Ruta Completa</field>            
+    </record>
+    <record id="media_ruta" model="detalle.concepto">
+        <field name="name">Media Ruta</field>            
+    </record>   
+    </data>
+</odoo>     

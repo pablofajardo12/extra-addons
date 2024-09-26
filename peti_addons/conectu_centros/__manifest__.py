@@ -28,7 +28,8 @@
         'views/view_inherit_hr_employee.xml',
         'views/view_inherit_hr_departament.xml',
         'security/ir.model.access.csv',
-        'views/view_inherit_res_users.xml'
+        'views/view_inherit_res_users.xml',
+        'data/Conceptos_tarifas.xml'
     ],
     # only loaded in demonstration mode
     'demo': [
