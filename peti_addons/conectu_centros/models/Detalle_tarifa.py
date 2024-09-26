@@ -16,6 +16,19 @@ class DetalleTarifa(models.Model):
     concepto_id =  fields.Many2one( 'detalle.concepto', string='Concepto', ondelete='cascade',)
     valor =  fields.Integer(string='Valor', )
 
+
+    @api.constrains('concepto_id', 'tarifa_id')
+    def _check_unique_detalle_tarifa(self):
+        for record in self:
+            if self.search_count([('concepto_id', '=', record.concepto_id.id), ('tarifa_id', '=', record.tarifa_id.id)]) > 1:
+                raise ValidationError('Ya existe una tarifa relacionada con este concepto')
+                
+    @api.constrains('valor')
+    def _check_positive_valor(self):
+        for record in self:
+            if record.valor < 1:
+                raise ValidationError('El valor debe ser mayor a 0')
+
     
     
 
