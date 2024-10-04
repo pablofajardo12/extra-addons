@@ -22,7 +22,7 @@ class InformeAsistencia(models.TransientModel):
         else:
             #filtra por fecha y compañias seleccionadas
             companies = self.env.context['allowed_company_ids']
-            domain = [('date','>=',self.fecha_inicio), ('date','<=',self.fecha_fin),('company_id','in', companies)]
+            domain = [('date','>=',self.fecha_inicio), ('date','<=',self.fecha_fin),('school_id.company_id','in', companies)]
             if self.grupos:
                 domain.append(('grupo_id', 'in' , self.grupos.ids))
             asistencias = self.env['asistencia'].search(domain)
