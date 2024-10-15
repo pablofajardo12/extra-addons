@@ -156,7 +156,7 @@ class AsistenciaDiaria(models.Model):
             rec.maneja_desayuno = False
             tarifa_almuerzo = self.env['school.tarifa'].search([('year','=', rec.date.year),('centro_tar_id','=', rec.asistencia_id.school_id.id)])
             for tarifa in tarifa_almuerzo:
-                linea_almuerzo = tarifa.detalle_ids.filtered(lambda x: x.concepto_id.name in ('Refrigerio','Desayuno' , 'desayuno'))
+                linea_almuerzo = tarifa.detalle_ids.filtered(lambda x: 'refrigerio' in x.concepto_id.name.lower() or 'desayuno' in x.concepto_id.name.lower())
                 if linea_almuerzo:
                     rec.maneja_desayuno = True
                     break
