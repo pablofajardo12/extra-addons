@@ -23,6 +23,12 @@
             <field name="view_mode">tree,form</field>
         </record>
 
+         <record id="action_conectu_conceptos_tarifa_form" model="ir.actions.act_window">
+            <field name="name">Conceptos</field>
+            <field name="res_model">detalle.concepto</field>            
+            <field name="view_mode">tree,form</field>
+        </record>
+
         <!-- Form View Of School Information -->
         <record id="view_conectu_centros_school_form" model="ir.ui.view">
             <field name="name">conectu_centros.school.form</field>
@@ -427,6 +433,9 @@
         <menuitem id="menu_conectu_centros_encuentros_grupales" name="Encuentros Grupales" parent="menu_conectu_centros_root" sequence="20"
                   groups="conectu_centros.conectu_centros_educador_group"
                   action="action_conectu_centros_encuentros_grupales"/>
+        <menuitem id="menu_conectu_centros_conceptos_tarifas" name="Conceptos Tarifas" parent="menu_conectu_centros_root" sequence="50"
+                  groups="conectu_centros.conectu_centros_educador_group"
+                  action="action_conectu_conceptos_tarifa_form"/>
 
     </data>
 

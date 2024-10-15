@@ -25,6 +25,7 @@ class Asistencia(models.Model):
     periodo_id = fields.Many2one('conectu_centros.periodos', 'Período', related="grupo_id.periodo_id", store=True,
                                  help='Seleccione el período')
     lineas_ids = fields.One2many('asistencia.diaria', 'asistencia_id', help='Líneas de asistencia', string='Líneas de asistencia')
+    horas_ids = fields.One2many('asistencia.horas.adicionales', 'asistencia_id', help='Horas adicionales de asistencia', string='Horas adicionales de asistencia')
     date = fields.Date('Fecha', default=fields.Date.today(), required=True)
     mes = fields.Selection(
         [('1', 'Enero'), ('2', 'Febrero'), ('3', 'Marzo'), ('4', 'Abril'), ('5', 'Mayo'), ('6', 'Junio'),
@@ -129,3 +130,54 @@ class AsistenciaDiaria(models.Model):
                                     domain="['|', ('tipo', '=', 'Ausencia'), ('tipo', '=', False)]")
     clasificacion_name = fields.Char(related='clasificacion.name', store=True)
     text_otros = fields.Text('Otro ¿Cuál?')
+    almuerzo = fields.Boolean('Almuerzo', default=False)
+    desayuno = fields.Boolean('Desayuno ', default=False)
+    maneja_almuerzo = fields.Boolean('centro maneja almuerzo', compute="_tarifa_almuerzo")
+    maneja_desayuno = fields.Boolean('centro maneja desayuno', compute="_tarifa_desayuno")
+
+    @api.depends('date')
+    def _tarifa_almuerzo(self):
+        for rec in self:
+            rec.maneja_almuerzo = False
+            tarifa_almuerzo = self.env['school.tarifa'].search([('year','=', rec.date.year),('centro_tar_id','=', rec.asistencia_id.school_id.id), ('Jornada', '=', rec.nino_id.jornada)])
+            for tarifa in tarifa_almuerzo:
+                linea_almuerzo = tarifa.detalle_ids.filtered(lambda x: 'almuerzo' in x.concepto_id.name.lower()) 
+                if linea_almuerzo:
+                    almuerzo_mensual_nino = self.env['children.tarifa'].search([('year','=',rec.date.year),('month','=',rec.date.month),('children_id','=',rec.nino_id.id)])
+                    if almuerzo_mensual_nino:
+                        linea_almuerzo_mensual = almuerzo_mensual_nino.detalle_ids.filtered(lambda x:'almuerzo' in x.concepto.lower() and x.periodicidad == 'mensual')
+                        if linea_almuerzo:
+                            rec.almuerzo = True
+                    rec.maneja_almuerzo = True
+                    break
+    @api.depends('date')
+    def _tarifa_desayuno(self):
+        for rec in self:
+            rec.maneja_desayuno = False
+            tarifa_almuerzo = self.env['school.tarifa'].search([('year','=', rec.date.year),('centro_tar_id','=', rec.asistencia_id.school_id.id)])
+            for tarifa in tarifa_almuerzo:
+                linea_almuerzo = tarifa.detalle_ids.filtered(lambda x: x.concepto_id.name in ('Refrigerio','Desayuno' , 'desayuno'))
+                if linea_almuerzo:
+                    rec.maneja_desayuno = True
+                    break
+
+    
+    @api.onchange('presente')
+    def _onchange_field(self):
+        for rec in self:
+            if not rec.presente:
+                rec.almuerzo = False
+                rec.desayuno = False
+
+    
+    
+
+class AsistenciaHorasAdicionales(models.Model):
+    _name = "asistencia.horas.adicionales"
+    _description = "Horas adicionales de asistencia"
+
+    asistencia_id = fields.Many2one("asistencia", "lista de asistencia")
+    nino_id = fields.Many2one("conectu_ninos.children", string='Niño')
+    cantidad = fields.Integer('Horas adicionales')   
+
+    

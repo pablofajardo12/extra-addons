@@ -84,15 +84,29 @@
                                     <field name="date" readonly="1"/>
                                     <field name="nino_id" readonly="1"/>
                                     <field name="presente"/>
+                                    <field name="maneja_almuerzo" invisible="1"/>
+                                    <field name="maneja_desayuno" invisible="1"/>
+                                    <field name="desayuno" attrs="{'invisible':[('maneja_desayuno','=',False)]}"/>
+                                    <field name="almuerzo" attrs="{'invisible':[('maneja_almuerzo','=',False)]}"/>
                                     <field name="clasificacion_name" invisible="1"/>
                                     <field name="clasificacion" placeholder="Motivo"
                                            attrs="{'invisible':[('presente','=',True)]}"/>
                                         <field name="text_otros"
                                                attrs="{'invisible':['|',('presente','=',True),('clasificacion_name','!=','Otras Causas')]}"/>
+                                    
                                 </tree>
                             </field>
                         </page>
-                    </notebook>
+                        <page string="Horas Adicionales">
+                            <field name="horas_ids" >
+                                <tree string="Horas adicionales diaria" editable="buttom" create="1" delete="1">
+                                    <field name="asistencia_id" invisible="1"/>                              
+                                    <field name="nino_id" width="600"/>
+                                    <field name="cantidad" width="400"/>     
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook> 
                 </form>
             </field>
         </record>

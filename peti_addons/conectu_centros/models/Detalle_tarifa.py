@@ -12,6 +12,9 @@ class DetalleTarifa(models.Model):
     '''Defining a student information.'''
 
     _name = 'tarifa.detalle'
+    _rec_name = 'name'  
+
+    name = fields.Char(string='Nombre', compute='_compute_name', store=True)
     tarifa_id = fields.Many2one('school.tarifa', string='Tarifa', required=True,  ondelete="cascade",)
     concepto_id =  fields.Many2one( 'detalle.concepto', string='Concepto', ondelete='cascade',)
     valor =  fields.Integer(string='Valor', )
@@ -29,13 +32,19 @@ class DetalleTarifa(models.Model):
             if record.valor < 1:
                 raise ValidationError('El valor debe ser mayor a 0')
 
+    @api.depends('concepto_id', 'concepto_id.name')
+    def _compute_name(self):
+        for record in self:
+            record.name = record.concepto_id.name if record.concepto_id else ''
+
     
     
 
 class DetalleConcepto(models.Model):
       _name = 'detalle.concepto'
 
-      _description = "Tipo de clasificiaciones para cada tipo de novedad"
+      _description = "Tipo de clasificaciones para cada tipo de novedad"
       _order = 'name'
       name = fields.Char('Concepto')
+      periodicidad = fields.Selection([('anual', 'Anual'),('mensual','Mensual'), ('diario','Diario') ], 'Periodicidad' , default='mensual',required=True)
 
