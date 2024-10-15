@@ -87,7 +87,7 @@ class InformeAsistencia(models.TransientModel):
                                
                                 worksheet.write(row, col, 1 if linea.presente else 0)
                                 worksheet.write(row, col  + 1, 1 if linea.desayuno else 0)
-                                worksheet.write(row, col + 2, 1 if linea.presente else 0)
+                                worksheet.write(row, col + 2, 1 if linea.almuerzo else 0)
                             else:
                                 worksheet.write(row, col, 0)
                             #Realiza la sumatoria de asistencias por fechas y por grupo    

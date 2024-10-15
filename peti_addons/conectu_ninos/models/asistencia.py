@@ -135,7 +135,7 @@ class AsistenciaDiaria(models.Model):
     maneja_almuerzo = fields.Boolean('centro maneja almuerzo', compute="_tarifa_almuerzo")
     maneja_desayuno = fields.Boolean('centro maneja desayuno', compute="_tarifa_desayuno")
 
-    @api.depends('date')
+    @api.onchange('date')
     def _tarifa_almuerzo(self):
         for rec in self:
             rec.maneja_almuerzo = False
@@ -150,7 +150,7 @@ class AsistenciaDiaria(models.Model):
                             rec.almuerzo = True
                     rec.maneja_almuerzo = True
                     break
-    @api.depends('date')
+    @api.onchange('date')
     def _tarifa_desayuno(self):
         for rec in self:
             rec.maneja_desayuno = False
