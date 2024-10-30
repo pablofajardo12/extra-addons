@@ -104,6 +104,7 @@ class children(models.Model):
     sexo = fields.Selection([('Masculino', 'Masculino'), ('Femenino', 'Femenino')], string='Sexo')
     es_restriccion_alimentaria = fields.Boolean(string='Restriccion Alimentaria')
     restriccion_alimentaria = fields.Char(string='¿Cuál?')
+    soporte_restriccion_alimentaria = fields.Binary(string='Soporte')
 
     afectado_violencia = fields.Boolean('Afectado por la violencia(Desplazamiento)',
                                         help='El niño esta incluido en la poblacion afectada por la violencia')
@@ -297,9 +298,12 @@ class children(models.Model):
                                           ('extendida', 'Jornada Extendida (7:30am - 5pm)')], string="Jornada")
     tarifa_mensual = fields.Float('Tarifa mensual')
     referido = fields.Selection(selection=[('SI', 'SI'), ('NO', 'NO')], string="Referido")
-    almuerzo = fields.Selection(selection=[('SI', 'SI'), ('NO', 'NO')], string="Almuerzo")
+    almuerzo = fields.Selection(selection=[('SI', 'SI'), ('NO', 'NO')], string="Almuerzo diario")
+    desayuno = fields.Selection(selection=[('SI', 'SI'), ('NO', 'NO')], string="Desayuno diario")
     extracurricular = fields.Selection(selection=[('SI', 'SI'), ('NO', 'NO')], string="Extracurriculares")
     tipo_extracurricular = fields.Char("Tipo de extracurricular")
+    responsable_pago = fields.Char("Responsable Pago")
+    codigo_responsable = fields.Char("Codigo Responsable")
     grupo_sisben = fields.Selection(selection=[('A', 'A'), ('B', 'B'),
                                                ('C', 'C'), ('D', 'D')],
                                     string="Categoría del sisben")
@@ -309,6 +313,12 @@ class children(models.Model):
     nombre_archivo = fields.Char("Nombre del archivo")
 
     register_history_line_ids = fields.One2many('conectu_ninos.register.history.line', 'children_id', string='Historial de registros')
+
+    #Costos
+    tarifa_detalle_anio_ids = fields.One2many('children.tarifa', 'children_id', string='Detalles de la Tarifa Anual', domain=[('tipo_tarifa', '=', 'anual')], context={'default_tipo_tarifa': 'anual'})
+
+    tarifa_detalle__mes_ids = fields.One2many('children.tarifa', 'children_id', string='Detalles de la Tarifa Mesual',domain=[('tipo_tarifa', '=', 'mensual')], context={'default_tipo_tarifa': 'mensual'})
+
 
 
     @api.depends('vulnerabilidad_familia')

@@ -34,5 +34,8 @@ access_vulnerabilidad_familia,conectu.vulnerabilidad_familia,model_conectu_ninos
 access_informe_asistencia, conectu.informe_asistencia,model_informe_asistencia,base.group_user,1,1,1,1
 access_cargue_asistencia, conectu.access_cargue_asistencia,model_cargue_asistencia,base.group_user, 1,1,1,1
 access_conectu_ninos_register_history_line_manager,conectu_ninos_register_history_line_manager,model_conectu_ninos_register_history_line,,1,1,1,1
+access_conectu_ninos_tarifas_line,access_conectu_ninos_tarifas_line,model_children_tarifa_line,,1,1,1,1
+access_conectu_ninos_tarifas,access_conectu_ninos_tarifas,model_children_tarifa,,1,1,1,1
+access_conectu_ninos_asistencia_horas_adicionales,access_conectu_ninos_asistencia_horas_adicionales,model_asistencia_horas_adicionales,,1,1,1,1
 
 
