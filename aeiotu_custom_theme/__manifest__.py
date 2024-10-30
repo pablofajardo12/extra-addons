@@ -6,7 +6,7 @@
     'author': '',
     'website': '',
     'category': '',
-    'depends': ['base', 'web'],
+    'depends': ['base', 'web', 'web_responsive'],
     'data': [
         'views/assets.xml',
     ],

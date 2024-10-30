@@ -1,0 +1,23 @@
+.o_menu_apps {
+    .dropdown-menu {
+        .search-container {
+            .search-input {
+                .input-group {
+                    .input-group-prepend {
+                        span.fa {
+                            color: #0d2947;
+                        }
+                    }
+
+                    .form-control {
+                        color: #0d2947;
+
+                        &::placeholder {
+                            color: #0d2947;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
