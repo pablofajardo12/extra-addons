@@ -12,9 +12,11 @@ class CustomerPortal(CustomerPortal):
 
     def _children_domain(self):
         return [
-            '|',
+            '|', '|',
             ('familiar1', '=', request.env.user.partner_id.id),
             ('familiar2', '=', request.env.user.partner_id.id),
+            ('message_partner_ids', 'child_of',
+             [request.env.user.partner_id.id]),
         ]
 
     def _prepare_home_portal_values(self, counters):
@@ -30,10 +32,6 @@ class CustomerPortal(CustomerPortal):
             'page_name': 'child',
             'child': children,
         }
-        if children:
-            partner = request.env.user.partner_id
-            if partner.id not in (children.familiar1.id, children.familiar2.id):
-                raise AccessError(_("No tienes acceso a este niño."))
 
         return self._get_page_view_values(children, access_token, values, 'my_children_history', False, **kwargs)
 

@@ -24,6 +24,13 @@
                 <button name="action_sync_familiar2" string="Sincronizar" type="object"
                     class="oe_highlight" />
             </xpath>
+
+
+            <xpath expr="//div[@class='oe_button_box']" posible="inside">
+                <button class="oe_stat_button" type="object" name="action_view_portal"
+                    icon="fa-globe" string="Ver en Portal">
+                </button>
+            </xpath>
         </field>
     </record>
 
