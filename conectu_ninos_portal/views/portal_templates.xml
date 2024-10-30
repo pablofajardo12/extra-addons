@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="portal_layout" name="Portal layout: project menu entry"
+        inherit_id="portal.portal_breadcrumbs" priority="40">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'child' or child"
+                t-attf-class="breadcrumb-item #{'active ' if not child else ''}">
+                <a t-if="child" t-attf-href="/my/children?{{ keep_query() }}">Niños</a>
+                <t t-else="">Niños</t>
+            </li>
+            <li t-if="child" class="breadcrumb-item active col-8 col-lg-10 text-truncate">
+                <span t-field="child.nombre_completo" />
+            </li>
+        </xpath>
+    </template>
+
+
+    <template id="portal_my_home" name="Show Children" customize_show="True"
+        inherit_id="portal.portal_my_home" priority="40">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Niños</t>
+                <t t-set="url" t-value="'/my/children'" />
+                <t t-set="placeholder_count" t-value="'children_count'" />
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_my_children" name="My Children">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="{'step': 1}" />
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Mis Niños</t>
+                <t t-set="search_in">name</t>
+                <t t-set="sortby">name</t>
+                <t t-set="filters" t-value="searchbar_filters" />
+                <t t-set="sortings" t-value="searchbar_sortings" />
+            </t>
+
+            <div class="container">
+                <h1>Mis Niños</h1>
+                <t t-if="not children">
+                    <p>No se encontraron niños asociados a tu cuenta.</p>
+                </t>
+                <t t-else="">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Nombre Completo</th>
+                                <th>Centro</th>
+                                <th>Grupo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="children" t-as="child">
+                                <tr>
+                                    <td>
+                                        <a t-attf-href="/my/children/#{child.id}">
+                                            <t t-esc="child.nombre_completo" />
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <t t-esc="child.school_id.name" />
+                                    </td>
+                                    <td>
+                                        <t t-esc="child.grupo_id.name" />
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </t>
+                <t t-call="portal.pager" />
+            </div>
+        </t>
+    </template>
+
+
+    <template id="portal_my_children_details" name="My Children Details">
+        <t t-call="portal.portal_layout">
+            <div class="container py-5">
+                <h1 class="text-center mb-5 text-primary">Detalles del Niño</h1>
+
+                <t t-if="child">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4 mb-4 mb-md-0">
+                                    <div class="card">
+                                        <t t-if="child.foto" t-set="avatar_source"
+                                            t-value="image_data_uri(child.foto)" />
+                                        <t
+                                            t-elif="not child.foto and child.sexo == 'Masculino'"
+                                            t-set="avatar_source"
+                                            t-value="'/conectu_ninos_portal/static/src/img/nino.png'" />
+                                        <t
+                                            t-elif="not child.foto and child.sexo == 'Femenino'"
+                                            t-set="avatar_source"
+                                            t-value="'/conectu_ninos_portal/static/src/img/nina.png'" />
+                                        <t t-else="" t-set="avatar_source"
+                                            t-value="'/base/static/img/avatar_grey.png'" />
+                                        <img t-att-src="avatar_source"
+                                            class="card-img-top img-fluid rounded"
+                                            alt="Foto del Niño" />
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <h2 class="card-title mb-4 text-primary"
+                                        t-esc="child.nombre_completo" />
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <p>
+                                                <i class="bi bi-book me-2"></i>
+                                                <strong>Programa:</strong>
+                                                <span t-esc="child.formato_nivel" />
+                                            </p>
+                                            <p t-if="child.maestro1">
+                                                <i class="bi bi-person-badge me-2"></i>
+                                                <strong>Maestro Asignado 1:</strong>
+                                                <span t-esc="child.maestro1.name" />
+                                            </p>
+                                            <p t-if="child.maestro2">
+                                                <i class="bi bi-person-badge me-2"></i>
+                                                <strong>Maestro Asignado 2:</strong>
+                                                <span t-esc="child.maestro2.name" />
+                                            </p>
+                                            <p>
+                                                <i class="bi bi-card-text me-2"></i>
+                                                <strong>Tipo de Documento:</strong>
+                                                <span t-esc="child.tipo_documento" />
+                                            </p>
+                                            <p>
+                                                <i class="bi bi-hash me-2"></i>
+                                                <strong>Número de Documento:</strong>
+                                                <span t-esc="child.num_documento" />
+                                            </p>
+                                            <p>
+                                                <i class="bi bi-hourglass-split me-2"></i>
+                                                <strong>Edad:</strong>
+                                                <span t-esc="child.edad_string" />
+                                            </p>
+                                            <p>
+                                                <i class="bi bi-droplet me-2"></i>
+                                                <strong>Tipo de Sangre:</strong>
+                                                <span t-esc="child.rh" />
+                                            </p>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <p>
+                                                <i class="bi bi-calendar-event me-2"></i>
+                                                <strong>Fecha de Nacimiento:</strong>
+                                                <span t-esc="child.nacimiento_fecha"
+                                                    t-options="{'widget': 'date'}" />
+                                            </p>
+
+                                            <p>
+                                                <i class="bi bi-people me-2"></i>
+                                                <strong>Número de Hermanos:</strong>
+                                                <span t-esc="child.nhermanos" />
+                                            </p>
+                                            <p>
+                                                <i class="bi bi-gender-ambiguous me-2"></i>
+                                                <strong>Sexo:</strong>
+                                                <span t-esc="child.sexo" />
+                                            </p>
+                                            <p>
+                                                <i class="bi bi-globe me-2"></i>
+                                                <strong>Nacionalidad:</strong>
+                                                <span t-esc="child.nacionalidad.name" />
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="alert alert-info" role="alert">
+                        <i class="bi bi-info-circle me-2"></i> No se encontró el niño. </div>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

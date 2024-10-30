@@ -1,0 +1,108 @@
+# -*- coding: utf-8 -*-
+# Copyright 2024 Nimbutech
+
+from odoo import models, fields, api, _
+
+
+class ConectuNinos(models.Model):
+    _inherit = 'conectu_ninos.children'
+
+    # Familiar 1
+    familiar1 = fields.Many2one('res.partner', string='Familiar 1')
+
+    # Familiar 2
+    familiar2 = fields.Many2one('res.partner', string='Familiar 2')
+
+    def _get_identification_types(self):
+        identification_types = {
+            'Cédula de Ciudadania':  '13',
+            'Cédula Extranjeria': '22',
+            'tarjeta de identidad': '12',
+            'Identificación Extranjera': '42',
+            'Pasaporte': '41',
+        }
+        return identification_types
+
+    def action_sync_familiar1(self):
+        if self.familiar1:
+            if not self.familiar1.name:
+                self.familiar1.name = self.nombre_fam1
+
+            identification_type = self._get_identification_types().get(
+                self.tdocumento_fam1, False)
+            document_type = False
+            if identification_type:
+                document_type = self.env['res.partner.document.type'].search(
+                    [('code', '=', identification_type)], limit=1)
+
+            idenfification_document = "{:.0f}".format(self.numdocumento_fam1).replace(
+                '.', '').replace(',', '').replace('-', '').replace(' ', '')
+
+            if not self.familiar1.document_type_id:
+                self.familiar1.document_type_id = document_type
+            if not self.familiar1.identification_document:
+                self.familiar1.identification_document = idenfification_document
+
+            notification = {
+                'type': 'ir.actions.client',
+                'tag': 'display_notification',
+                'params': {
+                    'title': _('Alert'),
+                    'type': 'success',
+                    'message': _('Familiar 1 has been synchronized'),
+                    'sticky': False,
+                }
+            }
+            return notification
+
+    def action_sync_familiar2(self):
+        if self.familiar2:
+            if not self.familiar2.name:
+                self.familiar2.name = self.nombre_fam2
+
+            identification_type = self._get_identification_types().get(
+                self.tdocumento_fam2, False)
+            document_type = False
+            if identification_type:
+                document_type = self.env['res.partner.document.type'].search(
+                    [('code', '=', identification_type)], limit=1)
+
+            idenfification_document = "{:.0f}".format(self.numdocumento_fam2).replace(
+                '.', '').replace(',', '').replace('-', '').replace(' ', '')
+
+            # convertir a entero evitando errores de tipo de datos
+            try:
+                idenfification_document = idenfification_document
+            except ValueError:
+                idenfification_document = False
+
+            if not self.familiar2.document_type_id:
+                self.familiar2.document_type_id = document_type
+            if not self.familiar2.identification_document:
+                self.familiar2.identification_document = idenfification_document
+
+            notification = {
+                'type': 'ir.actions.client',
+                'tag': 'display_notification',
+                'params': {
+                    'title': _('Alert'),
+                    'type': 'success',
+                    'message': _('Familiar 2 has been synchronized'),
+                    'sticky': False,
+                }
+            }
+            return notification
+
+    def _get_familiar_data(self):
+        family = []
+        family.append({
+            'nombre': self.nombre_fam1,
+            'parentesco': self.parentesco_fam1,
+            # ... other fields for familiar 1
+        })
+        family.append({
+            'nombre': self.nombre_fam2,
+            'parentesco': self.parentesco_fam2,
+            # ... other fields for familiar 2
+        })
+        return family

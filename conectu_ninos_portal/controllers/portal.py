@@ -1,0 +1,138 @@
+from odoo import http, _
+from odoo.http import request
+from odoo.addons.portal.controllers.portal import CustomerPortal, pager as portal_pager
+from odoo.osv.expression import OR
+from collections import OrderedDict
+from operator import itemgetter
+from odoo.tools import groupby as groupbyelem
+from odoo.exceptions import AccessError, MissingError
+
+
+class CustomerPortal(CustomerPortal):
+
+    def _children_domain(self):
+        return [
+            '|',
+            ('familiar1', '=', request.env.user.partner_id.id),
+            ('familiar2', '=', request.env.user.partner_id.id),
+        ]
+
+    def _prepare_home_portal_values(self, counters):
+        values = super()._prepare_home_portal_values(counters)
+
+        if 'children_count' in counters:
+            values['children_count'] = request.env['conectu_ninos.children'].search_count(self._children_domain()) \
+                if request.env['conectu_ninos.children'].check_access_rights('read', raise_exception=False) else 0
+        return values
+
+    def _children_get_page_view_values(self, children, access_token, **kwargs):
+        values = {
+            'page_name': 'child',
+            'child': children,
+        }
+        if children:
+            partner = request.env.user.partner_id
+            if partner.id not in (children.familiar1.id, children.familiar2.id):
+                raise AccessError(_("No tienes acceso a este niño."))
+
+        return self._get_page_view_values(children, access_token, values, 'my_children_history', False, **kwargs)
+
+    @http.route(['/my/children', '/my/children/page/<int:page>'], type='http', auth="user", website=True)
+    def portal_my_children(self, page=1, sortby=None, filterby=None, search=None, search_in='name', **kw):
+        values = self._prepare_portal_layout_values()
+        Children = request.env['conectu_ninos.children']
+
+        searchbar_sortings = {
+            'name': {'label': _('Name'), 'order': 'nombre_completo'},
+            'school': {'label': _('School'), 'order': 'school_id'},
+            'grupo': {'label': _('Group'), 'order': 'grupo_id'},
+        }
+
+        searchbar_filters = {
+            'all': {'label': _('All'), 'domain': []},
+        }
+
+        searchbar_inputs = {
+            'name': {'input': 'name', 'label': _('Search <span class="nolabel"> (in Name)</span>')},
+            'school': {'input': 'school', 'label': _('Search in School')},
+            'grupo': {'input': 'grupo', 'label': _('Search in Group')},
+
+        }
+
+        # default sort by value
+        if not sortby:
+            sortby = 'name'
+        order = searchbar_sortings[sortby]['order']
+
+        # default filter by value
+        if not filterby:
+            filterby = 'all'
+        domain = searchbar_filters.get(
+            filterby, searchbar_filters.get('all'))['domain']
+
+        # search
+        if search and search_in:
+            search_domain = []
+            if search_in in ('name', 'all'):
+                search_domain = OR(
+                    [search_domain, [('nombre_completo', 'ilike', search)]])
+            if search_in in ('school', 'all'):
+                search_domain = OR(
+                    [search_domain, [('school_id', 'ilike', search)]])
+            if search_in in ('grupo', 'all'):
+                search_domain = OR(
+                    [search_domain, [('grupo_id', 'ilike', search)]])
+
+            domain += search_domain
+
+        domain += self._children_domain()
+
+        print("**************** domain ***************")
+        print(domain)
+
+        # children count
+        children_count = Children.search_count(domain)
+        # pager
+        pager = portal_pager(
+            url="/my/children",
+            url_args={'sortby': sortby, 'filterby': filterby,
+                      'search': search, 'search_in': search_in},
+            total=children_count,
+            page=page,
+            step=self._items_per_page
+        )
+
+        # content according to pager and archive selected
+        children = Children.search(
+            domain, order=order, limit=self._items_per_page, offset=pager['offset'])
+        request.session['my_children_history'] = children.ids[:100]
+
+        values.update({
+            'children': children,
+            'page_name': 'children',
+            'pager': pager,
+            'default_url': '/my/children',
+            'searchbar_sortings': searchbar_sortings,
+            'sortby': sortby,
+            'searchbar_filters': OrderedDict(sorted(searchbar_filters.items())),
+            'filterby': filterby,
+            'searchbar_inputs': searchbar_inputs,
+            'search_in': search_in,
+            'search': search,
+
+        })
+        return request.render("conectu_ninos_portal.portal_my_children", values)
+
+    # auth="public" if you want public access
+    @http.route(['/my/children/<int:children_id>'], type='http', auth="user", website=True)
+    def portal_my_children_details(self, children_id=None, access_token=None, **kw):
+
+        try:
+            children_sudo = self._document_check_access(
+                'conectu_ninos.children', children_id, access_token=access_token)
+        except (AccessError, MissingError):
+            return request.redirect('/my')
+
+        values = self._children_get_page_view_values(
+            children_sudo, access_token, **kw)
+        return request.render("conectu_ninos_portal.portal_my_children_details", values)

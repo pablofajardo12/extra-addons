@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View conectu_ninos.children form -->
+    <record id="view_conectu_ninos_children_form" model="ir.ui.view">
+        <field name="name">view.conectu_ninos.children.portal.form</field>
+        <field name="model">conectu_ninos.children</field>
+        <field name="inherit_id" ref="conectu_ninos.view_conectu_ninos_children_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='correo_fam1']" position="after">
+                <field name="familiar1" domain="[('name', '!=', False)]" />
+            </xpath>
+
+            <xpath expr="//notebook//page[2]//group[1]//group[1]" position="inside">
+                <button name="action_sync_familiar1" string="Sincronizar" type="object"
+                    class="oe_highlight" />
+            </xpath>
+
+            <xpath expr="//field[@name='correo_fam2']" position="after">
+                <field name="familiar2" domain="[('name', '!=', False)]" />
+            </xpath>
+
+            <xpath expr="//notebook//page[2]//group[1]//group[2]" position="inside">
+                <button name="action_sync_familiar2" string="Sincronizar" type="object"
+                    class="oe_highlight" />
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
