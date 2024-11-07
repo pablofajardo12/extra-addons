@@ -31,6 +31,12 @@
                     icon="fa-globe" string="Ver en Portal">
                 </button>
             </xpath>
+
+            <xpath
+                expr="//notebook//page//field[@name='checklist_documentos_ids']//tree//field[@name='documento_id']"
+                position="after">
+                <field name="attachment_datas" readonly="0" />
+            </xpath>
         </field>
     </record>
 

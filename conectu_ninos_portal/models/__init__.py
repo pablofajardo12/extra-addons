@@ -2,3 +2,4 @@
 # Copyright 2024 Nimbutech
 
 from . import conectu_ninos
+from . import conectu_ninos_checklist_documentos

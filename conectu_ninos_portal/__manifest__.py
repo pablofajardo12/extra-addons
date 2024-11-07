@@ -22,5 +22,8 @@
     'demo': [
     ],
     'assets': {
+        'web.assets_frontend': [
+            '/conectu_ninos_portal/static/src/js/upload_document.js', 
+        ],
     }
 }
