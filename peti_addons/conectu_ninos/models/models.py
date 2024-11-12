@@ -1029,7 +1029,7 @@ class Alertas(models.Model):
             'view_mode': 'form',
             'view_id': self.env.ref('conectu_ninos.view_cerrar_alerta_form_wizard').id,
             'res_model': 'cerrar.alerta',
-            'context': {'default_fecha_cierre': fields.Date.today(), 'default_n_inasistencia': self.n_inasistencia},
+            'context': {'default_fecha_cierre': fields.Date.today(), 'default_n_inasistencia': self.n_inasistencia, 'default_alerta_id' : self.id},
             'target': 'new'
         }
 

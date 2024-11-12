@@ -134,6 +134,8 @@ class AsistenciaDiaria(models.Model):
     desayuno = fields.Boolean('Desayuno ', default=False)
     maneja_almuerzo = fields.Boolean('centro maneja almuerzo', compute="_tarifa_almuerzo")
     maneja_desayuno = fields.Boolean('centro maneja desayuno', compute="_tarifa_desayuno")
+    almuerzo_mensual = fields.Boolean(string='Fue almuerzo mensual',help='Valida si el check de almuerzo fue marcado debido a que el niño maneja la tarifa de almuerzo mensual', default=False)
+    desayuno_mensual = fields.Boolean(string='Fue desayuno mensual',hrlp='Valida si el check de desayuno fue marcado debido a que el niño maneja la tarifa de desayuno mensual', default=False)
 
     @api.onchange('date')
     def _tarifa_almuerzo(self):
@@ -148,6 +150,7 @@ class AsistenciaDiaria(models.Model):
                         linea_almuerzo_mensual = almuerzo_mensual_nino.detalle_ids.filtered(lambda x:'almuerzo' in x.concepto.lower() and x.periodicidad == 'mensual')
                         if linea_almuerzo:
                             rec.almuerzo = True
+                            rec.almuerzo_mensual = True
                     rec.maneja_almuerzo = True
                     break
     @api.onchange('date')

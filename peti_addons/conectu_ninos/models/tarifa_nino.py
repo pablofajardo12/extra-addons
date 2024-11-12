@@ -32,7 +32,7 @@ class Ninotarifa(models.Model):
 
     total = fields.Integer('total', compute='_compute_total_tarifa')
 
-
+    adicional_asistencia = fields.Integer('Valor Adicional asistencias', help='Valor calculado con el total de lo registrado en asistencias ( desayuno, almuerzo, horas adicionales)',compute='_compute_total_asistencia')
 
     def action_open_detalle_tarifa_nino_form(self):
         form_view_id = self.env.ref(
@@ -59,7 +59,53 @@ class Ninotarifa(models.Model):
         for rec in self:
             rec.total = 0
             for line in rec.detalle_ids:
-                rec.total += line.total
+                rec.total += line.total 
+            rec.total += rec.total_asistencia() if rec.month else 0
+    @api.depends('detalle_ids')
+    def _compute_total_asistencia(self):
+        for rec in self:           
+            rec.adicional_asistencia = rec.total_asistencia() if rec.month else 0
+            
+
+    #Calcular lo adicional por asistencias (horas adicionales, almuerzo y desayuno diario)
+    def total_asistencia(self):
+         # Convertir el mes y año a enteros
+        mes = int(self.month)
+        anio = int(self.year)
+        
+        # Obtener el primer día del mes
+        Inicio_mes = datetime.date(anio, mes, 1)
+        # Obtener el último día del mes
+        if mes == 12:
+            siguiente_mes = datetime.date(anio + 1, 1, 1)
+        else:
+            siguiente_mes = datetime.date(anio, mes + 1, 1)
+        Fin_mes = siguiente_mes - datetime.timedelta(days=1)
+        total_adic = 0
+        #consulta tarifas para cálculos
+        Tarifa_centro = self.env['school.tarifa'].search([('year','=', self.year),('centro_tar_id','=', self.children_id.school_id.id)])
+        linea_horas_adic = Tarifa_centro.detalle_ids.filtered(lambda x: 'horas' in x.concepto_id.name.lower())
+        tarifa_almuerzo_dia = Tarifa_centro.detalle_ids.filtered(lambda x: 'almuerzo' in x.concepto_id.name.lower() and x.concepto_id.periodicidad == 'diario')
+        tarifa_desayuno_dia = Tarifa_centro.detalle_ids.filtered(lambda x: 'desayuno' in x.concepto_id.name.lower() and x.concepto_id.periodicidad == 'diario')
+
+        #Asistencias del mes para el niño
+        Asisencias = self.env['asistencia.diaria'].search([('date', '>=', Inicio_mes),('date', '<=', Fin_mes),('nino_id', '=', self.children_id.id)])
+        #Suma horas adicionales
+        for asistencia in Asisencias:
+            horas_Adic = asistencia.asistencia_id.horas_ids.filtered(lambda x: x.nino_id == self.children_id)          
+            if horas_Adic and linea_horas_adic:  
+                    total_adic += horas_Adic.cantidad * linea_horas_adic[0].valor
+            #Valida si el niño tuvo almuerzos registrados que no provinieran de almuerzo mensual
+            almuerzo = asistencia.almuerzo and not asistencia.almuerzo_mensual
+            if almuerzo and tarifa_almuerzo_dia:
+                total_adic += tarifa_almuerzo_dia[0].valor
+            #Valida si el niño tuvo desayunos registrados que no provinieran de almuerzo mensual
+            desayuno = asistencia.desayuno and not asistencia.desayuno_mensual
+            if desayuno and tarifa_desayuno_dia:
+                total_adic += tarifa_desayuno_dia[0].valor
+
+        return total_adic
+
 
     @api.constrains('year', 'children_id','month')
     def _check_unique_tarifa(self):
