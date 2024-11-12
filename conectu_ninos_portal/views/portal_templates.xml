@@ -189,14 +189,24 @@
                                         t-esc="child.nombre_completo" />
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
+                                        <p>
+                                                <i class="bi bi-book me-2"></i>
+                                                <strong>Sede:</strong>
+                                                <span t-esc="child.school_id.name" />
+                                            </p>
                                             <p>
                                                 <i class="bi bi-book me-2"></i>
                                                 <strong>Programa:</strong>
                                                 <span t-esc="child.formato_nivel" />
                                             </p>
+                                            <p t-if="child.get_coordinator()">
+                                                <i class="bi bi-person-badge me-2"></i>
+                                                <strong>Coordinador (a):</strong>
+                                                <span t-esc="child.get_coordinator()" />
+                                            </p>
                                             <p t-if="child.maestro1">
                                                 <i class="bi bi-person-badge me-2"></i>
-                                                <strong>Maestro Asignado 1:</strong>
+                                                <strong>Maestro:</strong>
                                                 <span t-esc="child.maestro1.name" />
                                             </p>
                                             <p t-if="child.maestro2">

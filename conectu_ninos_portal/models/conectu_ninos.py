@@ -14,6 +14,13 @@ class ConectuNinos(models.Model):
 
     # Familiar 2
     familiar2 = fields.Many2one('res.partner', string='Familiar 2')
+    #Se usa para mostrar en el portal el educador que está configurado con el puesto de coordinador
+    def get_coordinator(self):
+        coordinador_name = ''
+        Coordinador = self.env['hr.employee'].search([('company_id','=',self.company_id.id),('job_title','ilike','Coordinador'),('active','=',True)],limit = 1)
+        if Coordinador:
+            coordinador_name = Coordinador.name
+        return coordinador_name
 
     def _get_identification_types(self):
         identification_types = {
