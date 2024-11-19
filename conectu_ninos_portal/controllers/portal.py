@@ -8,6 +8,8 @@ from odoo.tools import groupby as groupbyelem
 from odoo.exceptions import AccessError, MissingError
 import base64
 import traceback
+import json
+
 
 class CustomerPortal(CustomerPortal):
 
@@ -140,28 +142,55 @@ class CustomerPortal(CustomerPortal):
             children_sudo, access_token, **kw)
         return request.render("conectu_ninos_portal.portal_my_children_details", values)
 
-    @http.route(['/my/children/upload_document'], type='http', auth='user', website=True, methods=['POST'])
-    def upload_document(self, child_id, linea_id=None, attachment=None, **kw):
-        child = request.env['conectu_ninos.children'].browse(int(child_id))
-        if attachment and linea_id:
-            linea = request.env['lineas.documentos'].browse(int(linea_id))
-            vals = {}
-            vals['attachment_id'] = self._create_attachment(
-                attachment, child, linea.documento_id.name, linea=linea).id
-            vals['entregado'] = True  # Marcar como entregado
-            linea.write(vals)
+    @http.route('/my/children/upload_document', type='http', auth="user", website=True, methods=['POST'], csrf=False)
+    def upload_document(self, child_id, linea_id, attachment, **kw):
+        try:
+            child = request.env['conectu_ninos.children'].browse(int(child_id))
+            if attachment and linea_id:
+                
+                # Leer el archivo UNA SOLA VEZ
+                try:
+                    file_content = attachment.stream.read()
+                except AttributeError:
+                    file_content = attachment.read()
 
-        return request.redirect('/my/children/%s' % child_id)
+                # Validar el tamaño usando el contenido del archivo, no attachment.read()
+                max_size = 10 * 1024 * 1024  # 10MB
+                if len(file_content) > max_size:
+                    return json.dumps({'error_message': 'El archivo es demasiado grande. El tamaño máximo permitido es de 10MB.'})
 
-    # Add linea parameter
-    def _create_attachment(self, attachment, child, document_name, linea=None):
-        file_content = attachment.read()
+                if not attachment.filename.lower().endswith(('.pdf')):
+                    return json.dumps({'error_message': 'Solo se permiten archivos PDF.'})
+
+                # Validar si el archivo está vacío
+                if not file_content:
+                    return json.dumps({'error_message': 'No se ha seleccionado ningún archivo o el archivo está vacío.'})
+
+                linea = request.env['lineas.documentos'].browse(int(linea_id))
+                vals = {}
+                
+                # Pasar file_content a _create_attachment
+                attachment_id = self._create_attachment(file_content, attachment.filename, child, linea.documento_id.name, linea=linea).id
+
+                vals['attachment_id'] = attachment_id
+                vals['entregado'] = True
+                linea.write(vals)
+
+                return json.dumps({'attachment_id': attachment_id})
+
+        except Exception as e:
+            return json.dumps({'error': str(e) or "Error al subir el archivo."})
+
+
+    def _create_attachment(self, file_content, filename, child, document_name, linea=None): # Agregar file_content como argumento
+        # file_content = attachment.read() # Eliminar esta línea, ya que file_content se recibe como argumento
         vals = {
-            'name': f"{document_name}_{attachment.filename}",
+            'name': f"{document_name}_{filename}", # Usar filename del argumento
             'datas': base64.b64encode(file_content),
             'res_model': 'lineas.documentos',  # Modelo al que se vincula
-            'res_id': linea.id if linea else child.id,  # Vincular la linea si existe
+            'res_id': linea.id if linea else 0,  # Vincular la linea si existe, si no a child
         }
+        
         if linea and linea.attachment_id:  # Update if linea and attachment exists.
             linea.attachment_id.write(vals)
             return linea.attachment_id

@@ -7,7 +7,7 @@
         <field name="arch" type="xml">
             <xpath expr="//page[@name='grafico']/div" position="replace">
                 <div class="d-flex flex-col w-full flex-wrap">
-                    <field name="plotly_chart" widget="plotly_chart" nolabel="1" class="w-full"  style="height: 500px; max-width: 700px;" />
+                    <field name="plotly_chart_html" widget="plotly_chart" nolabel="1" class="w-full"  style="height: 500px; max-width: 700px;" />
                     <widget name="accordion_item"  />
                 </div>
             </xpath>
