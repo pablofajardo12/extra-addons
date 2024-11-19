@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend" name="add_javascript assets" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <link rel="stylesheet" type="text/scss" href="/conectu_ninos_portal/static/src/css/accordion_item.css"/>
+            <script type="text/javascript" src="/conectu_ninos_portal/static/src/js/accordion_item.js"></script>
+            <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+        </xpath>
+    </template>
+</odoo>

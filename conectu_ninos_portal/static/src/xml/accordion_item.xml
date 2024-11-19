@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="AccordionItem">
+        <div class="ratings-container">  <!-- Mover ratings-container fuera del t-if -->
+            <t t-foreach="widget.dimensions" t-as="item">
+                <div class="dimension">
+                    <h3 class="dimension-header bold"><t t-esc="item.dimension" /></h3>
+                    <div class="dimension-content">
+                        <table t-if="item.ratings" class="w-full"> 
+                            <thead>
+                                <tr class="border-b transition-colors">  
+                                    <th class="h-12 px-4 text-left align-middle font-medium rating-item text-muted">
+                                        Aspecto
+                                    </th>
+                                    <th class="h-12 px-4 text-left align-middle font-medium text-muted bold">Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="item.ratings" t-as="rating">
+                                    <tr class="rating-item">
+                                        <td class="bold"><t t-esc="rating.indicador" /></td>
+                                        <td><t t-esc="rating.valor" /></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

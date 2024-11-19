@@ -7,6 +7,7 @@ from operator import itemgetter
 from odoo.tools import groupby as groupbyelem
 from odoo.exceptions import AccessError, MissingError
 import base64
+import traceback
 
 class CustomerPortal(CustomerPortal):
 
@@ -139,30 +140,51 @@ class CustomerPortal(CustomerPortal):
             children_sudo, access_token, **kw)
         return request.render("conectu_ninos_portal.portal_my_children_details", values)
 
-
     @http.route(['/my/children/upload_document'], type='http', auth='user', website=True, methods=['POST'])
     def upload_document(self, child_id, linea_id=None, attachment=None, **kw):
         child = request.env['conectu_ninos.children'].browse(int(child_id))
         if attachment and linea_id:
             linea = request.env['lineas.documentos'].browse(int(linea_id))
             vals = {}
-            vals['attachment_id'] = self._create_attachment(attachment, child, linea.documento_id.name, linea=linea).id
+            vals['attachment_id'] = self._create_attachment(
+                attachment, child, linea.documento_id.name, linea=linea).id
             vals['entregado'] = True  # Marcar como entregado
             linea.write(vals)
 
         return request.redirect('/my/children/%s' % child_id)
 
-    def _create_attachment(self, attachment, child, document_name, linea=None): #Add linea parameter
+    # Add linea parameter
+    def _create_attachment(self, attachment, child, document_name, linea=None):
         file_content = attachment.read()
         vals = {
             'name': f"{document_name}_{attachment.filename}",
             'datas': base64.b64encode(file_content),
             'res_model': 'lineas.documentos',  # Modelo al que se vincula
-            'res_id': linea.id if linea else child.id, # Vincular la linea si existe
+            'res_id': linea.id if linea else child.id,  # Vincular la linea si existe
         }
-        if linea and linea.attachment_id: #Update if linea and attachment exists.
+        if linea and linea.attachment_id:  # Update if linea and attachment exists.
             linea.attachment_id.write(vals)
             return linea.attachment_id
         else:
             attachment_id = request.env['ir.attachment'].create(vals)
             return attachment_id
+
+
+class ChildReportController(http.Controller):
+
+    @http.route(['/my/children/<int:child_id>/download_report/<string:model_name>/<int:informe_id>'], type='http', auth="user", website=True)
+    def download_report(self, child_id, model_name, informe_id, **kw):
+        try:
+            informe_model = request.env[model_name]
+            informe = informe_model.sudo().browse(informe_id)
+            report_name = informe._get_report_name()
+
+            pdf, _ = report_name._render_qweb_pdf([informe_id])
+            pdfhttpheaders = [('Content-Type', 'application/pdf'),
+                              ('Content-Length', len(pdf))]
+            return request.make_response(pdf, headers=pdfhttpheaders)
+
+        except (KeyError, AttributeError) as e:
+            traceback.print_exc()
+
+            return request.not_found()
