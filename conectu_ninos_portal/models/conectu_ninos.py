@@ -2,6 +2,19 @@
 # Copyright 2024 Nimbutech
 
 from odoo import models, fields, api, _
+from markupsafe import Markup
+import plotly.graph_objs as go
+import plotly.offline
+import pandas as pd
+
+layout = go.Layout(
+    xaxis=dict(title='Indicadores'),
+    yaxis=dict(title='Valor'),
+    margin=dict(l=40, r=40, t=40, b=40),
+    showlegend=False,
+    width=400,
+    height=400,
+)
 
 
 class ConectuNinos(models.Model):
@@ -150,3 +163,361 @@ class ConectuNinos(models.Model):
             'url': self.get_portal_url(),
             'target': 'self',
         }
+
+    def get_diagnostico_nino(self, res_model=None, res_id=None):
+
+        model_data = {
+            'conectu_ninos.seg_sonadores0': {'cognitiva': (1, 4), 'comunicativa': (5, 8), 'afectiva': (9, 14), 'corporal': (15, 25), 'creativa': (26, 27)},
+            'conectu_ninos.seg_sonadores4': {'cognitiva': (1, 7), 'comunicativa': (8, 9), 'afectiva': (10, 11), 'corporal': (12, 25), 'creativa': (26, 28)},
+            'conectu_ninos.seg_sonadores7': {'cognitiva': (1, 3), 'comunicativa': (4, 10), 'afectiva': (11, 16), 'corporal': (17, 28), 'creativa': (29, 30)},
+            'conectu_ninos.seg_exploradores': {'cognitiva': (1, 4), 'comunicativa': (5, 11), 'afectiva': (12, 16), 'corporal': (17, 37), 'creativa': (38, 41)},
+            'conectu_ninos.seg_caminadores': {'cognitiva': (1, 4), 'comunicativa': (5, 9), 'afectiva': (10, 13), 'corporal': (14, 19), 'creativa': (20, 23)},
+            'conectu_ninos.seg_aventureros': {'cognitiva': (1, 9), 'comunicativa': (10, 14), 'afectiva': (15, 20), 'corporal': (21, 37), 'creativa': (38, 41)},
+            'conectu_ninos.seg_investigadores': {'cognitiva': (1, 6), 'comunicativa': (7, 11), 'afectiva': (12, 15), 'corporal': (16, 27), 'creativa': (28, 30)},
+        }
+
+        dimensiones = {
+            'cognitiva': {'string': 'Dimensión Cognitiva', 'indicadores': []},
+            'comunicativa': {'string': 'Dimensión Comunicativa', 'indicadores': []},
+            'afectiva': {'string': 'Socio-Afectiva', 'indicadores': []},
+            'corporal': {'string': 'Dimensión Corporal', 'indicadores': []},
+            'creativa': {'string': 'Dimensión Creativa', 'indicadores': []},
+        }
+
+        if not res_model or not res_id:
+            return dimensiones
+
+        diagnostico = self.env[res_model].browse(res_id)
+        ranges = model_data.get(res_model)
+
+        for field in diagnostico._fields:
+            if 'indicador_proc' in field:
+                try:  # Manejar posibles errores de conversión
+                    num = int(field.split('indicador_proc')[-1])
+                except ValueError:
+                    continue  # si no es el formato correcto se salta el campo
+
+                string = diagnostico.fields_get(allfields=[field])[
+                    field]['string']
+
+                if diagnostico._fields[field].type == 'selection':
+                    valor = dict(diagnostico._fields[field].selection).get(
+                        diagnostico[field])
+                else:
+                    valor = diagnostico[field]
+                if valor:
+                    for dimension, rango in ranges.items():
+                        if rango and rango[0] <= num <= rango[1]:
+                            dimensiones[dimension]['indicadores'].append({
+                                'indicador': string,
+                                'valor': valor,
+                                'num': num,
+                                'modelo': res_model
+                            })
+
+        return dimensiones
+
+    def get_informes(self):
+        informes_obj = []
+        for child in self:
+            modelos_informes = [
+                'conectu_ninos.seg_sonadores0',
+                'conectu_ninos.seg_sonadores4',
+                'conectu_ninos.seg_sonadores7',
+                'conectu_ninos.seg_exploradores',
+                'conectu_ninos.seg_caminadores',
+                'conectu_ninos.seg_aventureros',
+                'conectu_ninos.seg_investigadores',
+            ]
+            for informe_modelo in modelos_informes:
+                informes = self.env[informe_modelo].search(
+                    [('nino_seg_id', '=', child.id)])
+                for informe in informes:
+                    informes_obj.append(informe)
+
+        return informes_obj
+
+
+class segSonadores0(models.Model):
+    _inherit = 'conectu_ninos.seg_sonadores0'
+
+    plotly_chart_html = fields.Html(
+        compute='_compute_plotly_chart_html', string='Plotly Chart HTML',
+        sanitize=False,
+        sanitize_tags=False,
+        sanitize_attributes=False
+    )
+
+    def _compute_plotly_chart_html(self):
+        for record in self:
+            df = pd.DataFrame(dict(
+                r=[
+                    record.prom_cognitiva, record.prom_comunicativa, record.prom_socioafectiva, record.prom_corporal,
+                    record.prom_creativa
+                ],
+                theta=['Cognitiva', 'Comunicativa', 'Socio-afectiva',
+                       'Corporal', 'Creativa']))
+            # Generar el HTML del gráfico
+            plot_html = plotly.offline.plot({
+                'data': [go.Scatterpolar(
+                    r=df['r'],
+                    theta=df['theta'],
+                    fill='toself'
+                )],
+                'layout': layout
+            }, output_type='div', include_plotlyjs='cdn')
+
+            record.plotly_chart_html = plot_html
+
+    def _get_report_name(self):
+        return self.env.ref('conectu_ninos.action_form_sonadores0')
+
+    def _get_report_action(self):
+        return self.env.ref('conectu_ninos.action_form_sonadores0').report_action(self)
+
+    def get_report_url(self):
+        return self._get_report_action().get('url')
+
+
+class segSonadores4(models.Model):
+    _inherit = 'conectu_ninos.seg_sonadores4'
+
+    plotly_chart_html = fields.Html(
+        compute='_compute_plotly_chart_html', string='Plotly Chart HTML',
+        sanitize=False,
+        sanitize_tags=False,
+        sanitize_attributes=False
+    )
+
+    def _compute_plotly_chart_html(self):
+        for record in self:
+            df = pd.DataFrame(dict(
+                r=[
+                    record.prom_cognitiva, record.prom_comunicativa, record.prom_socioafectiva, record.prom_corporal,
+                    record.prom_creativa
+                ],
+                theta=['Cognitiva', 'Comunicativa', 'Socio-afectiva',
+                       'Corporal', 'Creativa']))
+            # Generar el HTML del gráfico
+            plot_html = plotly.offline.plot({
+                'data': [go.Scatterpolar(
+                    r=df['r'],
+                    theta=df['theta'],
+                    fill='toself',
+                )],
+                'layout': layout
+            }, output_type='div', include_plotlyjs='cdn')
+
+            record.plotly_chart_html = plot_html
+
+    def _get_report_name(self):
+        return self.env.ref('conectu_ninos.action_form_sonadores4')
+
+    def _get_report_action(self):
+        return self.env.ref('conectu_ninos.action_form_sonadores4').report_action(self)
+
+    def get_report_url(self):
+        return self._get_report_action().get('url')
+
+class segSonadores7(models.Model):
+    _inherit = 'conectu_ninos.seg_sonadores7'
+
+    plotly_chart_html = fields.Html(
+        compute='_compute_plotly_chart_html', string='Plotly Chart HTML',
+        sanitize=False,
+        sanitize_tags=False,
+        sanitize_attributes=False
+    )
+
+    def _compute_plotly_chart_html(self):
+        for record in self:
+            df = pd.DataFrame(dict(
+                r=[
+                    record.prom_cognitiva, record.prom_comunicativa, record.prom_socioafectiva, record.prom_corporal,
+                    record.prom_creativa
+                ],
+                theta=['Cognitiva', 'Comunicativa', 'Socio-afectiva',
+                       'Corporal', 'Creativa']))
+            # Generar el HTML del gráfico
+            plot_html = plotly.offline.plot({
+                'data': [go.Scatterpolar(
+                    r=df['r'],
+                    theta=df['theta'],
+                    fill='toself'
+                )],
+                'layout': layout
+            }, output_type='div', include_plotlyjs='cdn')
+
+            record.plotly_chart_html = plot_html
+
+    def _get_report_name(self):
+        return self.env.ref('conectu_ninos.action_form_sonadores7')
+
+    def _get_report_action(self):
+        return self.env.ref('conectu_ninos.action_form_sonadores7').report_action(self)
+
+    def get_report_url(self):
+        return self._get_report_action().get('url')
+
+class segAventureros(models.Model):
+    _inherit = 'conectu_ninos.seg_aventureros'
+
+    plotly_chart_html = fields.Html(
+        compute='_compute_plotly_chart_html', string='Plotly Chart HTML',
+        sanitize=False,
+        sanitize_tags=False,
+        sanitize_attributes=False
+    )
+
+    def _compute_plotly_chart_html(self):
+        for record in self:
+            df = pd.DataFrame(dict(
+                r=[
+                    record.prom_cognitiva, record.prom_comunicativa, record.prom_socioafectiva, record.prom_corporal,
+                    record.prom_creativa
+                ],
+                theta=['Cognitiva', 'Comunicativa', 'Socio-afectiva',
+                       'Corporal', 'Creativa']))
+            # Generar el HTML del gráfico
+            plot_html = plotly.offline.plot({
+                'data': [go.Scatterpolar(
+                    r=df['r'],
+                    theta=df['theta'],
+                    fill='toself'
+                )],
+                'layout': layout
+            }, output_type='div', include_plotlyjs='cdn')
+
+            record.plotly_chart_html = plot_html
+    
+    def _get_report_name(self):
+        return self.env.ref('conectu_ninos.action_form_aventureros')
+    
+    def _get_report_action(self):
+        return self.env.ref('conectu_ninos.action_form_aventureros').report_action(self)
+
+    def get_report_url(self):
+        return self._get_report_action().get('url')
+
+class segExploradores(models.Model):
+    _inherit = 'conectu_ninos.seg_exploradores'
+
+    plotly_chart_html = fields.Html(
+        compute='_compute_plotly_chart_html', string='Plotly Chart HTML',
+        sanitize=False,
+        sanitize_tags=False,
+        sanitize_attributes=False
+    )
+
+    def _compute_plotly_chart_html(self):
+        for record in self:
+            df = pd.DataFrame(dict(
+                r=[
+                    record.prom_cognitiva, record.prom_comunicativa, record.prom_socioafectiva, record.prom_corporal,
+                    record.prom_creativa
+                ],
+                theta=['Cognitiva', 'Comunicativa', 'Socio-afectiva',
+                       'Corporal', 'Creativa']))
+            # Generar el HTML del gráfico
+            plot_html = plotly.offline.plot({
+                'data': [go.Scatterpolar(
+                    r=df['r'],
+                    theta=df['theta'],
+                    fill='toself'
+                )],
+                'layout': layout
+            }, output_type='div', include_plotlyjs='cdn')
+
+            record.plotly_chart_html = plot_html
+
+    def _get_report_name(self):
+        return self.env.ref('conectu_ninos.action_form_exploradores')
+
+    def _get_report_action(self):
+        return self.env.ref('conectu_ninos.action_form_exploradores').report_action(self)
+
+    def get_report_url(self):
+        return self._get_report_action().get('url')
+
+
+class segCaminadores(models.Model):
+    _inherit = 'conectu_ninos.seg_caminadores'
+
+    plotly_chart_html = fields.Html(
+        compute='_compute_plotly_chart_html', string='Plotly Chart HTML',
+        sanitize=False,
+        sanitize_tags=False,
+        sanitize_attributes=False
+    )
+
+    def _compute_plotly_chart_html(self):
+        for record in self:
+            df = pd.DataFrame(dict(
+                r=[
+                    record.prom_cognitiva, record.prom_comunicativa, record.prom_socioafectiva, record.prom_corporal,
+                    record.prom_creativa
+                ],
+                theta=['Cognitiva', 'Comunicativa', 'Socio-afectiva',
+                       'Corporal', 'Creativa']))
+            # Generar el HTML del gráfico
+            plot_html = plotly.offline.plot({
+                'data': [go.Scatterpolar(
+                    r=df['r'],
+                    theta=df['theta'],
+                    fill='toself'
+                )],
+                'layout': layout
+            }, output_type='div', include_plotlyjs='cdn')
+
+            record.plotly_chart_html = plot_html
+
+    def _get_report_name(self):
+        return self.env.ref('conectu_ninos.action_form_caminadores')
+
+    def _get_report_action(self):
+        return self.env.ref('conectu_ninos.action_form_caminadores').report_action(self)
+
+    def get_report_url(self):
+        print(self._get_report_action())
+        return self._get_report_action().get('url')
+
+
+class segInvestigadores(models.Model):
+    _inherit = 'conectu_ninos.seg_investigadores'
+
+    plotly_chart_html = fields.Html(
+        compute='_compute_plotly_chart_html', string='Plotly Chart HTML',
+        sanitize=False,
+        sanitize_tags=False,
+        sanitize_attributes=False
+    )
+
+    def _compute_plotly_chart_html(self):
+        for record in self:
+            df = pd.DataFrame(dict(
+                r=[
+                    record.prom_cognitiva, record.prom_comunicativa, record.prom_socioafectiva, record.prom_corporal,
+                    record.prom_creativa
+                ],
+                theta=['Cognitiva', 'Comunicativa', 'Socio-afectiva',
+                       'Corporal', 'Creativa']))
+            # Generar el HTML del gráfico
+            plot_html = plotly.offline.plot({
+                'data': [go.Scatterpolar(
+                    r=df['r'],
+                    theta=df['theta'],
+                    fill='toself'
+                )],
+                'layout': layout
+            }, output_type='div', include_plotlyjs='cdn')
+
+            record.plotly_chart_html = plot_html
+    
+    def _get_report_name(self):
+        return self.env.ref('conectu_ninos.action_form_investigadores')
+
+    def _get_report_action(self):
+        return self.env.ref('conectu_ninos.action_form_investigadores').report_action(self)
+
+    def get_report_url(self):
+        return self._get_report_action().get('url')

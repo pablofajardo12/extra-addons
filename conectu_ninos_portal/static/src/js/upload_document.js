@@ -14,4 +14,8 @@ $(document).ready(function() {
             }
         });
     });
+
+    $('.dimension-header').click(function() {
+        $(this).next().toggle();
+    })
 });
