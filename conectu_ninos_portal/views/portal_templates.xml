@@ -160,7 +160,15 @@
                 }
 
             </style>
+            <div aria-live="polite" aria-atomic="true" class="">
+                <div id="toast-container"
+                    class="toast-container position-fixed bottom-0 end-0 p-3"
+                    style="z-index: 10000">
+                    <!-- Aquí se agregarán los toasts-->
+                </div>
+            </div>
             <div class="container py-5">
+
                 <h1 class="text-center mb-5 text-primary">Detalles del Niño</h1>
 
                 <t t-if="child">
@@ -283,6 +291,7 @@
                                         aria-selected="false">Informe Diagnóstico</a>
                                 </li>
                             </ul>
+
                             <div class="tab-content" id="childDetailsTabsContent">
                                 <div class="tab-pane fade show active" id="documents"
                                     role="tabpanel" aria-labelledby="documents-tab">
@@ -304,7 +313,8 @@
                                                         </td>
                                                         <td>
                                                             <t t-if="linea.attachment_id">
-                                                                <a
+                                                                <a class="btn-download-file"
+                                                                    target="_blank"
                                                                     t-attf-href="/web/content/#{linea.attachment_id.id}?download=true">
                                                                     <i
                                                                         class="bi bi-file-earmark-arrow-down"></i>
@@ -318,7 +328,7 @@
                                                             <form
                                                                 action="/my/children/upload_document"
                                                                 class="document-upload"
-                                                                method="post"
+                                                                method="POST"
                                                                 enctype="multipart/form-data">
                                                                 <input type="hidden"
                                                                     name="csrf_token"
@@ -327,12 +337,24 @@
                                                                     t-att-value="child.id" />
                                                                 <input type="hidden" name="linea_id"
                                                                     t-att-value="linea.id" />
-                                                                <input type="file"
-                                                                    class="form-control-file"
-                                                                    name="attachment" />
-                                                                <button type="submit"
-                                                                    class="btn btn-sm btn-primary mt-2">
-                                                                    Subir</button>
+
+                                                                <div class="upload-container">
+                                                                    <span
+                                                                        class="spinner-border spinner-border-sm ml-2 d-none uploading-spinner"
+                                                                        role="status"
+                                                                        aria-hidden="true"></span>
+
+                                                                    <input class="file-upload"
+                                                                        type="file"
+                                                                        name="attachment"
+                                                                        accept="application/pdf"
+                                                                        required="true" />
+
+                                                                    <button type="submit"
+                                                                        class="file-selector-button btn btn-sm btn-primary mt-2 upload-button">
+                                                                        Subir
+                                                                    </button>
+                                                                </div>
                                                             </form>
                                                         </td>
                                                     </tr>

@@ -27,9 +27,10 @@
         background-color: transparent;
         background-image: none;
         text-transform: none;
-        position: relative; /* Asegura que ::after funcione bien */
+        position: relative;
+        /* Asegura que ::after funcione bien */
     }
-    
+
     .dimension-header::after {
         content: '▼';
         display: inline-block;
@@ -107,47 +108,85 @@
         font-weight: 500;
     }
 
-    .w-full{
+    .w-full {
         width: 100%;
     }
 
-    .text-muted{
+    .text-muted {
         color: #777;
     }
 
-    .bold{
+    .bold {
         font-weight: bold;
     }
 
-    .semi-bold{
+    .semi-bold {
         font-weight: 500;
     }
 
-    .pointer{
+    .pointer {
         cursor: pointer;
     }
 }
 
-div[name="plotly_chart"]{
+div[name="plotly_chart"] {
     display: flex;
     justify-content: center;
     flex-grow: 1;
 }
 
-div[name="plotly_chart"] .svg-container{
+div[name="plotly_chart"] .svg-container {
     flex-grow: 1;
     min-width: 500px;
 }
 
 
-.plot-container{
+.plot-container {
     width: 500px;
 }
 
-.card-title.bold{
+.card-title.bold {
     font-weight: bold;
 }
 
-.gap-2{
+.gap-2 {
     gap: 0.5rem;
+}
+
+/* UPLOAD BUTTON */
+.upload-container {
+    input[type=file] {
+        width: 350px;
+        max-width: 100%;
+        color: #444;
+        padding: 5px;
+        background: #fff;
+        border-radius: 10px;
+        border: 1px solid #555;
+    }
+
+    input[type=file]::file-selector-button {
+        margin-right: 20px;
+        border: none;
+        background: #084cdf;
+        padding: 10px 20px;
+        border-radius: 10px;
+        color: #fff;
+        cursor: pointer;
+        transition: background .2s ease-in-out;
+    }
+
+    input[type=file]::file-selector-button:hover {
+        background: #0d45a5;
+    }
+
+    .file-selector-button {
+        margin-right: 20px;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        color: #fff;
+        cursor: pointer;
+        transition: background .2s ease-in-out;
+    }
 }

@@ -12,7 +12,7 @@ layout = go.Layout(
     yaxis=dict(title='Valor'),
     margin=dict(l=40, r=40, t=40, b=40),
     showlegend=False,
-    width=400,
+    width=500,
     height=400,
 )
 
@@ -229,11 +229,24 @@ class ConectuNinos(models.Model):
                 'conectu_ninos.seg_aventureros',
                 'conectu_ninos.seg_investigadores',
             ]
-            for informe_modelo in modelos_informes:
-                informes = self.env[informe_modelo].search(
-                    [('nino_seg_id', '=', child.id)])
-                for informe in informes:
-                    informes_obj.append(informe)
+
+            grupos = {
+                'Soñadores 0-3': 'conectu_ninos.seg_sonadores0',
+                'Soñadores 4-6': 'conectu_ninos.seg_sonadores4',
+                'Soñadores 7-12': 'conectu_ninos.seg_sonadores7',
+                'Exploradores': 'conectu_ninos.seg_exploradores',
+                'Caminadores': 'conectu_ninos.seg_caminadores',
+                'Aventureros': 'conectu_ninos.seg_aventureros',
+                'Investigadores': 'conectu_ninos.seg_investigadores',
+            }
+
+            # Solo traer los informes del grupo actual del niño
+            grupo = child.formato_nivel
+            informe_modelo = grupos.get(grupo, False)
+            informes = self.env[informe_modelo].search(
+                [('nino_seg_id', '=', child.id)])
+            for informe in informes:
+                informes_obj.append(informe)
 
         return informes_obj
 
