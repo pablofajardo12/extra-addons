@@ -250,6 +250,48 @@ class ConectuNinos(models.Model):
 
         return informes_obj
 
+    def _get_alertas(self):
+        self.ensure_one()
+        alertas = self.env['conectu_ninos.alertas'].search(
+            [('nino_alerta_id', '=', self.id)])
+            
+        return alertas
+    
+    def _get_avances(self):
+        self.ensure_one()
+        avances = self.env['conectu_ninos.avances'].search(
+                [('nino_avan_id', '=', self.id)])
+        return avances
+
+class ConectuNinosAlertas(models.Model):
+    _inherit = 'conectu_ninos.alertas'
+
+    def _get_report_name(self):
+        return self.env.ref('conectu_ninos.action_form_card1')
+
+class ConectuNinosAvances(models.Model):
+    _inherit = 'conectu_ninos.avances'
+
+    def _get_report_name(self):
+        return self.env.ref('conectu_ninos.action_form_card2')
+
+class ConectuNinosAvances(models.Model):
+    _inherit = 'conectu_ninos.avances'
+
+    def _get_as_html(self):
+        self.ensure_one()
+        result = self.env.ref('conectu_ninos.action_form_card2')._render_qweb_html([self.id])
+        html = result[0] # Acceder al HTML
+        return html
+
+class ConectuNinosAlertas(models.Model):
+    _inherit = 'conectu_ninos.alertas'
+
+    def _get_as_html(self):
+        self.ensure_one()
+        report_action = self.env.ref('conectu_ninos.action_form_card1')._render_qweb_html([self.id])
+
+        return Markup(report_action)
 
 class segSonadores0(models.Model):
     _inherit = 'conectu_ninos.seg_sonadores0'
@@ -534,3 +576,4 @@ class segInvestigadores(models.Model):
 
     def get_report_url(self):
         return self._get_report_action().get('url')
+
