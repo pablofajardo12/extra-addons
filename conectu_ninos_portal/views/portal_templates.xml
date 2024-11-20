@@ -641,7 +641,7 @@
                                                     style="display: flex; justify-content: center; padding: 40px;">
                                                     <a
                                                         target="_blank"
-                                                        t-attf-href="/my/children/#{child.id}/download_avance/#{d.id}"
+                                                        t-attf-href="/my/children/#{child.id}/download_report/#{d._name}/#{d.id}"
                                                         class="btn btn-primary" role="button">Descargar
                                                         Avance</a>
                                                 </div>
