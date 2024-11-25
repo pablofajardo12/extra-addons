@@ -448,6 +448,14 @@
                     <h2 align="center" attrs="{'invisible': [('estado_alerta','!=','Abierto')]}">Alerta</h2>
                     <h2 align="center" attrs="{'invisible': [('estado_alerta','!=','Cerrado')]}">Cierre de alerta</h2>
                     <sheet>
+                      <div class="oe_button_box" name="button_box" position="inside">
+                            <button name="cerrar_alerta" type="object" class="oe_stat_button" icon="fa-times-circle"
+                                    attrs="{'invisible':[('estado_alerta','=','Cerrado')]}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_text">Cerrar alerta</span>
+                                </div>
+                            </button>
+                        </div>
                         <field name="creado" invisible="1"/>
                         <field name="nino_company_id" invisible="1"/>
                         <div class="o_horizontal_separator">Información del niño</div>
