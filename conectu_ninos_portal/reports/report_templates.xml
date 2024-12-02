@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_assets_conectu_ninos">
+        <script defer="true" type="text/javascript"
+            src="/web_widget_plotly_chart/static/src/lib/plotly/plotly-2.7.0.min.js" />
+    </template>
+
+    <template id="conectu_ninos_portal.report_layout" inherit_id="web.report_layout">
+        <xpath expr="//head" position="inside">
+            <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+        </xpath>
+    </template>
+
+    <template id="conectu_ninos_portal.html_container">
+        <t t-set="body_classname" t-value="'container'" />
+        <t t-call="conectu_ninos_portal.report_layout">
+            <t t-raw="0" />
+        </t>
+    </template>
+
+    <template id="report_aventureros" inherit_id="conectu_ninos.report_aventureros">
+        <xpath expr="//div[@class='page']" position="inside">
+            <t t-out="d.plotly_chart_html" />
+        </xpath>
+    </template>
+
+    <template id="report_caminadores" inherit_id="conectu_ninos.report_caminadores">
+        <xpath expr="//div[@class='page']" position="inside">
+            <t t-out="d.plotly_chart_html" />
+        </xpath>
+    </template>
+
+    <template id="report_exploradores" inherit_id="conectu_ninos.report_exploradores">
+        <xpath expr="//t[@t-call='web.html_container']" position="attributes">
+            <attribute name="t-call">conectu_ninos_portal.html_container</attribute>
+        </xpath>
+        <xpath expr="//div[@class='page']" position="after">
+            <div style="text-align: center; padding: 0px;">
+                <img  style="width: 80%; height: auto; object-fit: cover;" t-attf-src="data:image/png;base64,{{graph}}"/>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="report_investigadores" inherit_id="conectu_ninos.report_investigadores">
+        <xpath expr="//div[@class='page']" position="inside">
+            <t t-out="d.plotly_chart_html" />
+        </xpath>
+    </template>
+
+    <template id="report_sonadores0" inherit_id="conectu_ninos.report_sonadores0">
+        <xpath expr="//div[@class='page']" position="inside">
+            <t t-out="d.plotly_chart_html" />
+        </xpath>
+    </template>
+
+    <template id="report_sonadores4" inherit_id="conectu_ninos.report_sonadores4">
+        <xpath expr="//div[@class='page']" position="inside">
+            <t t-out="d.plotly_chart_html" />
+        </xpath>
+    </template>
+
+    <template id="report_sonadores7" inherit_id="conectu_ninos.report_sonadores7">
+        <xpath expr="//div[@class='page']" position="inside">
+            <t t-out="d.plotly_chart_html" />
+        </xpath>
+    </template>
+
+</odoo>

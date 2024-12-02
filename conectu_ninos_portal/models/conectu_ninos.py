@@ -300,7 +300,7 @@ class segSonadores0(models.Model):
         compute='_compute_plotly_chart_html', string='Plotly Chart HTML',
         sanitize=False,
         sanitize_tags=False,
-        sanitize_attributes=False
+        sanitize_attributes=False,
     )
 
     def _compute_plotly_chart_html(self):

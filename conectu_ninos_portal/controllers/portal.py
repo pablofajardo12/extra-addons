@@ -9,6 +9,10 @@ from odoo.exceptions import AccessError, MissingError
 import base64
 import traceback
 import json
+import pandas as pd
+import matplotlib.pyplot as plt
+from math import pi
+from io import BytesIO
 
 
 class CustomerPortal(CustomerPortal):
@@ -147,7 +151,7 @@ class CustomerPortal(CustomerPortal):
         try:
             child = request.env['conectu_ninos.children'].browse(int(child_id))
             if attachment and linea_id:
-                
+
                 # Leer el archivo UNA SOLA VEZ
                 try:
                     file_content = attachment.stream.read()
@@ -168,9 +172,10 @@ class CustomerPortal(CustomerPortal):
 
                 linea = request.env['lineas.documentos'].browse(int(linea_id))
                 vals = {}
-                
+
                 # Pasar file_content a _create_attachment
-                attachment_id = self._create_attachment(file_content, attachment.filename, child, linea.documento_id.name, linea=linea).id
+                attachment_id = self._create_attachment(
+                    file_content, attachment.filename, child, linea.documento_id.name, linea=linea).id
 
                 vals['attachment_id'] = attachment_id
                 vals['entregado'] = True
@@ -181,16 +186,17 @@ class CustomerPortal(CustomerPortal):
         except Exception as e:
             return json.dumps({'error': str(e) or "Error al subir el archivo."})
 
-
-    def _create_attachment(self, file_content, filename, child, document_name, linea=None): # Agregar file_content como argumento
+    # Agregar file_content como argumento
+    def _create_attachment(self, file_content, filename, child, document_name, linea=None):
         # file_content = attachment.read() # Eliminar esta línea, ya que file_content se recibe como argumento
         vals = {
-            'name': f"{document_name}_{filename}", # Usar filename del argumento
+            # Usar filename del argumento
+            'name': f"{document_name}_{filename}",
             'datas': base64.b64encode(file_content),
             'res_model': 'lineas.documentos',  # Modelo al que se vincula
             'res_id': linea.id if linea else 0,  # Vincular la linea si existe, si no a child
         }
-        
+
         if linea and linea.attachment_id:  # Update if linea and attachment exists.
             linea.attachment_id.write(vals)
             return linea.attachment_id
@@ -208,12 +214,57 @@ class ChildReportController(http.Controller):
             informe = informe_model.sudo().browse(informe_id)
             report_name = informe._get_report_name()
 
-            pdf, _ = report_name._render_qweb_pdf([informe_id])
+            # Datos del informe
+            df = pd.DataFrame(dict(
+                r=[
+                    informe.prom_cognitiva, informe.prom_comunicativa, informe.prom_socioafectiva, informe.prom_corporal,
+                    informe.prom_creativa
+                ],
+                theta=['Cognitiva', 'Comunicativa',
+                       'Socio-afectiva', 'Corporal', 'Creativa']
+            ))
+
+            categories = ['Cognitiva', 'Comunicativa',
+                          'Socio-afectiva', 'Corporal', 'Creativa']
+
+            N = len(categories)
+            values = df['r'].values.tolist()
+            # Cerrar el gráfico al agregar el primer valor al final
+            values += values[:1]
+
+            angles = [n / float(N) * 2 * pi for n in range(N)]
+            # Cerrar el gráfico al agregar el primer ángulo al final
+            angles += angles[:1]
+
+            # Inicializar el gráfico polar
+            fig, ax = plt.subplots(figsize=(6, 6), subplot_kw=dict(polar=True))
+
+            plt.xticks(angles[:-1], categories, color='grey', size=14)
+            ax.set_rlabel_position(0)
+            plt.yticks([10, 20, 30], ["10", "20", "30"], color="grey", size=14)
+            plt.ylim(0, 40)
+
+            # Graficar los datos
+            ax.plot(angles, values, linewidth=1, linestyle='solid')
+            ax.fill(angles, values, 'b', alpha=0.2)
+
+            # Convertir el gráfico en Base64
+            buffer = BytesIO()
+            plt.savefig(buffer, format='png')
+            plt.close(fig)  # Cerrar el gráfico para liberar memoria
+            buffer.seek(0)
+            img_base64 = base64.b64encode(buffer.read()).decode('utf-8')
+            buffer.close()
+
+            # Renderizar el PDF
+            pdf, _ = report_name._render_qweb_pdf([informe_id], data={
+                'graph': img_base64
+            })
+
             pdfhttpheaders = [('Content-Type', 'application/pdf'),
                               ('Content-Length', len(pdf))]
             return request.make_response(pdf, headers=pdfhttpheaders)
-
-        except (KeyError, AttributeError) as e:
+        except (KeyError, AttributeError, ValueError) as e:
+            import traceback
             traceback.print_exc()
-
             return request.not_found()

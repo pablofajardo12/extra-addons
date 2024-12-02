@@ -26,6 +26,7 @@
         "views/conectu_ninos_seg_sonadores.xml",
         "views/conectu_ninos_seg_sonadores4.xml",
         "views/conectu_ninos_seg_sonadores7.xml",
+        "reports/report_templates.xml",
     ],
     'demo': [
     ],
