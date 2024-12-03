@@ -200,7 +200,7 @@
                                         t-esc="child.nombre_completo" />
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
-                                        <p>
+                                            <p>
                                                 <i class="bi bi-book me-2"></i>
                                                 <strong>Sede:</strong>
                                                 <span t-esc="child.school_id.name" />
@@ -299,6 +299,11 @@
                                     <a class="nav-link" id="alertas-tab" data-toggle="tab"
                                         href="#alertas" role="tab" aria-controls="alertas"
                                         aria-selected="false">Alertas</a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="tamizaje-tab" data-toggle="tab"
+                                        href="#tamizaje" role="tab" aria-controls="tamizaje"
+                                        aria-selected="false">Tamizaje</a>
                                 </li>
                             </ul>
 
@@ -466,6 +471,9 @@
                                     <t t-set="avances" t-value="child._get_avances()" />
 
                                     <div class="ratings-container">
+                                        <div t-if="not avances" class="text-center">
+                                            <p>No hay avances configurados para este niño.</p>
+                                        </div>
                                         <t t-foreach="avances" t-as="d">
                                             <h3
                                                 class="dimension-header semi-bold pointer">
@@ -667,11 +675,15 @@
                                     <t t-set="alertas" t-value="child._get_alertas()" />
 
                                     <div class="ratings-container">
+                                        <div t-if="not alertas" class="text-center">
+                                            <p>No hay alertas configuradas para este niño.</p>
+                                        </div>
                                         <t t-foreach="alertas" t-as="d">
                                             <h3
                                                 class="dimension-header semi-bold pointer">
                                                 <t t-esc="'Alerta' + ' - ' + d.estado_alerta" />
-                                                <t t-esc="d.fecha_alerta if d.estado_alerta == 'Abierto' else d.fecha_cierre" />
+                                                <t
+                                                    t-esc="d.fecha_alerta if d.estado_alerta == 'Abierto' else d.fecha_cierre" />
                                             </h3>
 
 
@@ -1051,6 +1063,51 @@
                                             </div>
                                         </t>
                                     </div>
+                                </div>
+
+                                <div class="tab-pane fade" id="tamizaje" role="tabpanel"
+                                    aria-labelledby="tamizaje-tab">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Fecha</th>
+                                                <th>Edad</th>
+                                                <th>Peso</th>
+                                                <th>Talla</th>
+                                                <th>Resultado</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-if="child.estado_nutricional">
+                                                <t t-foreach="child.estado_nutricional" t-as="line">
+                                                    <tr>
+                                                        <td>
+                                                            <span t-field="line.fecha" />
+                                                        </td>
+                                                        <td>
+                                                            <span t-field="line.edad" />
+                                                        </td>
+                                                        <td>
+                                                            <span t-field="line.peso" />
+                                                        </td>
+                                                        <td>
+                                                            <span t-field="line.talla" />
+                                                        </td>
+                                                        <td>
+                                                            <span t-field="line.resultado" />
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </t>
+                                            <t t-else="">
+                                                <tr>
+                                                    <td colspan="5" class="text-center">
+                                                        No hay registros de tamizaje.
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
                         </div>
