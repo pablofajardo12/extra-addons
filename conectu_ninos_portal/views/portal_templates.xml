@@ -469,7 +469,7 @@
                                         <t t-foreach="avances" t-as="d">
                                             <h3
                                                 class="dimension-header semi-bold pointer">
-                                                <t t-esc="d.mes + ' - ' + d.nivel" />
+                                                <t t-esc="d.mes or '' + ' - ' + d.nivel or ''" />
                                             </h3>
                                             <div
                                                 class="dimension-content"

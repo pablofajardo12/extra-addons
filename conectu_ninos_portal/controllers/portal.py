@@ -237,7 +237,7 @@ class ChildReportController(http.Controller):
             angles += angles[:1]
 
             # Inicializar el gráfico polar
-            fig, ax = plt.subplots(figsize=(6, 6), subplot_kw=dict(polar=True))
+            fig, ax = plt.subplots(figsize=(7, 7), subplot_kw=dict(polar=True))
 
             plt.xticks(angles[:-1], categories, color='grey', size=14)
             ax.set_rlabel_position(0)
