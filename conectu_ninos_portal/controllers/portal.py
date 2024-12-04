@@ -214,52 +214,68 @@ class ChildReportController(http.Controller):
             informe = informe_model.sudo().browse(informe_id)
             report_name = informe._get_report_name()
 
-            # Datos del informe
-            df = pd.DataFrame(dict(
-                r=[
-                    informe.prom_cognitiva, informe.prom_comunicativa, informe.prom_socioafectiva, informe.prom_corporal,
-                    informe.prom_creativa
-                ],
-                theta=['Cognitiva', 'Comunicativa',
-                       'Socio-afectiva', 'Corporal', 'Creativa']
-            ))
+            if model_name in [
+                'conectu_ninos.seg_sonadores0',
+                'conectu_ninos.seg_sonadores4',
+                'conectu_ninos.seg_sonadores7',
+                'conectu_ninos.seg_exploradores',
+                'conectu_ninos.seg_caminadores',
+                'conectu_ninos.seg_aventureros',
+                'conectu_ninos.seg_investigadores'
+            ]:
 
-            categories = ['Cognitiva', 'Comunicativa',
-                          'Socio-afectiva', 'Corporal', 'Creativa']
+                # Datos del informe
+                df = pd.DataFrame(dict(
+                    r=[
+                        informe.prom_cognitiva, informe.prom_comunicativa, informe.prom_socioafectiva, informe.prom_corporal,
+                        informe.prom_creativa
+                    ],
+                    theta=['Cognitiva', 'Comunicativa',
+                        'Socio-afectiva', 'Corporal', 'Creativa']
+                ))
 
-            N = len(categories)
-            values = df['r'].values.tolist()
-            # Cerrar el gráfico al agregar el primer valor al final
-            values += values[:1]
+                categories = ['Cognitiva', 'Comunicativa',
+                            'Socio-afectiva', 'Corporal', 'Creativa']
 
-            angles = [n / float(N) * 2 * pi for n in range(N)]
-            # Cerrar el gráfico al agregar el primer ángulo al final
-            angles += angles[:1]
+                N = len(categories)
+                values = df['r'].values.tolist()
+                # Cerrar el gráfico al agregar el primer valor al final
+                values += values[:1]
 
-            # Inicializar el gráfico polar
-            fig, ax = plt.subplots(figsize=(7, 7), subplot_kw=dict(polar=True))
+                angles = [n / float(N) * 2 * pi for n in range(N)]
+                # Cerrar el gráfico al agregar el primer ángulo al final
+                angles += angles[:1]
 
-            plt.xticks(angles[:-1], categories, color='grey', size=14)
-            ax.set_rlabel_position(0)
-            plt.yticks([10, 20, 30], ["10", "20", "30"], color="grey", size=14)
-            plt.ylim(0, 40)
+                # Inicializar el gráfico polar
+                fig, ax = plt.subplots(figsize=(7, 7), subplot_kw=dict(polar=True))
 
-            # Graficar los datos
-            ax.plot(angles, values, linewidth=1, linestyle='solid')
-            ax.fill(angles, values, 'b', alpha=0.2)
+                plt.xticks(angles[:-1], categories, color='grey', size=14)
+                ax.set_rlabel_position(0)
+                plt.yticks([10, 20, 30], ["10", "20", "30"], color="grey", size=14)
+                plt.ylim(0, 40)
 
-            # Convertir el gráfico en Base64
-            buffer = BytesIO()
-            plt.savefig(buffer, format='png')
-            plt.close(fig)  # Cerrar el gráfico para liberar memoria
-            buffer.seek(0)
-            img_base64 = base64.b64encode(buffer.read()).decode('utf-8')
-            buffer.close()
+                # Graficar los datos
+                ax.plot(angles, values, linewidth=1, linestyle='solid')
+                ax.fill(angles, values, 'b', alpha=0.2)
+
+                # Convertir el gráfico en Base64
+                buffer = BytesIO()
+                plt.savefig(buffer, format='png')
+                plt.close(fig)  # Cerrar el gráfico para liberar memoria
+                buffer.seek(0)
+                img_base64 = base64.b64encode(buffer.read()).decode('utf-8')
+                buffer.close()
+
+                # Renderizar el PDF
+                pdf, _ = report_name._render_qweb_pdf([informe_id], data={
+                    'graph': img_base64
+                })
+                pdfhttpheaders = [('Content-Type', 'application/pdf'),
+                              ('Content-Length', len(pdf))]
+                return request.make_response(pdf, headers=pdfhttpheaders)
 
             # Renderizar el PDF
-            pdf, _ = report_name._render_qweb_pdf([informe_id], data={
-                'graph': img_base64
-            })
+            pdf, _ = report_name._render_qweb_pdf([informe_id])
 
             pdfhttpheaders = [('Content-Type', 'application/pdf'),
                               ('Content-Length', len(pdf))]
