@@ -5,9 +5,8 @@
             <field name="model">conectu_ninos.seg_caminadores</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">conectu_ninos.report_caminadores</field>
-            <field name="print_report_name">'Informe %s Caminadores (1 a 2 años) - %s' %
-                ('Periódico' if object.periodo != 'Diagnostico' else
-                'Diagnóstico',object.nino_seg_id.nombre_completo)
+            <field name="print_report_name">'Informe %s Caminadores (1 a 2 años) - %s' % (('Periódico' if object.periodo != 'Diagnostico' else
+                'Diagnóstico'),object.nino_seg_id.nombre_completo)
             </field>
             <field name="binding_model_id" ref="model_conectu_ninos_seg_caminadores" />
         </record>

@@ -5,9 +5,9 @@
             <field name="model">conectu_ninos.seg_sonadores7</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">conectu_ninos.report_sonadores7</field>
-            <field name="print_report_name">'Informe %s Soñadores (7-12 meses) - %s' % ('Periódico'
+            <field name="print_report_name">'Informe %s Soñadores (7-12 meses) - %s' % (('Periódico'
                 if object.periodo != 'Diagnostico' else
-                'Diagnóstico',object.nino_seg_id.nombre_completo)
+                'Diagnóstico'),object.nino_seg_id.nombre_completo)
             </field>
             <field name="binding_model_id" ref="model_conectu_ninos_seg_sonadores7" />
         </record>
