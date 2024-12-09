@@ -263,6 +263,18 @@ class ConectuNinos(models.Model):
                 [('nino_avan_id', '=', self.id)])
         return avances
 
+    def get_asistencias(self):
+        asistencias = self.env['asistencia.diaria'].search([('nino_id', '=', self.id)])
+        result = []
+        for asistencia in asistencias:
+            result.append({
+                'title': 'Asistencia' if asistencia.presente else 'No Asistió', 
+                'start': asistencia.date,
+                'backgroundColor': '#cr180a' if asistencia.presente else '#C6C6C6',
+                'borderColor': '#cr180a' if asistencia.presente else '#C6C6C6',
+            })
+        return result
+        
 class ConectuNinosAlertas(models.Model):
     _inherit = 'conectu_ninos.alertas'
 

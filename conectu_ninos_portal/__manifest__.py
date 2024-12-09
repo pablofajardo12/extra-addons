@@ -14,7 +14,7 @@
     'installable': True,
     'application': True,
     'license': 'LGPL-3',
-    'depends': ['web', 'portal', 'conectu_ninos', 'l10n_co_dian_data', 'web_widget_plotly_chart'],
+    'depends': ['web', 'portal', 'conectu_ninos', 'l10n_co_dian_data', 'web_widget_plotly_chart','base', 'hr'],
     "data": [
         'views/assets.xml',
         "views/conectu_ninos_children_views.xml",
@@ -32,10 +32,10 @@
     ],
     'assets': {
         'web.assets_frontend': [
-            '/conectu_ninos_portal/static/src/js/upload_document.js', 
+            '/conectu_ninos_portal/static/src/js/upload_document.js',
         ],
     },
     'qweb': [
-        "static/src/xml/accordion_item.xml",
+        "static/src/xml/accordion_item.xml"
     ]
 }
