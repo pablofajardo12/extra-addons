@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- breadcrumbs -->
+    <template id="portal_layout" name="Portal layout: project menu entry"
+        inherit_id="portal.portal_breadcrumbs" priority="40">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'teacher' or teacher"
+                t-attf-class="breadcrumb-item #{'active ' if not teacher else ''}">
+                <a t-if="teacher" t-attf-href="/my/children?{{ keep_query() }}">Maestros</a>
+                <t t-else="">Maestros</t>
+            </li>
+            <li t-if="teacher" class="breadcrumb-item active col-8 col-lg-10 text-truncate">
+                <span t-field="teacher.name" />
+            </li>
+        </xpath>
+    </template>
+
+
+    <template id="portal_my_home_teachers" name="Show Teachers" customize_show="True"
+        inherit_id="portal.portal_my_home" priority="40">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Maestros</t>
+                <t t-set="url" t-value="'/my/teachers'" />
+                <t t-set="placeholder_count" t-value="'teachers_count'" />
+            </t>
+        </xpath>
+    </template>
+
+
+    <template id="portal_my_teachers" name="My Teachers">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="{'step': 1}" />
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Mis Maestros</t>
+                <t t-set="search_in">name</t>
+                <t t-set="sortby">name</t>
+                <t t-set="filters" t-value="searchbar_filters" />
+                <t t-set="sortings" t-value="searchbar_sortings" />
+            </t>
+
+            <div class="container">
+                <h1>Mis Maestros</h1>
+                <t t-if="not teachers">
+                    <p>No se encontraron maestros asociados a tu cuenta.</p>
+                </t>
+                <t t-else="">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Nombre Completo</th>
+                                <th>Centro</th>
+                                <th>Grupo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="teachers" t-as="teacher">
+                                <tr>
+                                    <td>
+                                        <a t-attf-href="/my/teachers/#{teacher.id}">
+                                            <t t-esc="teacher.name" />
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <t t-esc="teacher.company_id.name" />
+                                    </td>
+                                    <td>
+                                        <t t-esc="teacher.company_id.name" />
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </t>
+                <t t-call="portal.pager" />
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_teachers_details" name="Detalles del Maestro">
+        <t t-call="portal.portal_layout">
+            <div aria-live="polite" aria-atomic="true" class="">
+                <div id="toast-container"
+                    class="toast-container position-fixed bottom-0 end-0 p-3"
+                    style="z-index: 10000">
+                    <!-- Aquí se agregarán los toasts-->
+                </div>
+            </div>
+            <div class="container py-5">
+                <h1 class="text-center mb-5 text-primary">Detalles del Maestro</h1>
+
+                <t t-if="teacher">
+                    <!-- Detalles del niño -->
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4 mb-4 mb-md-0">
+                                    <div class="card">
+                                        <t t-if="teacher.image_1920" t-set="avatar_source"
+                                            t-value="image_data_uri(teacher.image_1920)" />
+                                        <t
+                                            t-elif="not teacher.image_1920 and teacher.gender == 'Masculino'"
+                                            t-set="avatar_source"
+                                            t-value="'/conectu_ninos_portal/static/src/img/nino.png'" />
+                                        <t
+                                            t-elif="not teacher.image_1920 and teacher.gender == 'Femenino'"
+                                            t-set="avatar_source"
+                                            t-value="'/conectu_ninos_portal/static/src/img/nina.png'" />
+                                        <t t-else="" t-set="avatar_source"
+                                            t-value="'/base/static/img/avatar_grey.png'" />
+                                        <img t-att-src="avatar_source"
+                                            class="card-img-top img-fluid rounded"
+                                            alt="Foto del Niño" />
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <h2 class="card-title mb-4 text-primary"
+                                        t-esc="teacher.name" />
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <p>
+                                                <i class="bi bi-book me-2"></i>
+                                                <strong>Teléfono:</strong>
+                                                <span t-esc="teacher.mobile_phone" />
+                                            </p>
+                                            <p>
+                                                <i class="bi bi-book me-2"></i>
+                                                <strong>Correo Electrónico:</strong>
+                                                <span t-esc="teacher.work_email" />
+                                            </p>
+                                            <p t-if="teacher.job_id">
+                                                <i class="bi bi-book me-2"></i>
+                                                <strong>Cargo:</strong>
+                                                <span
+                                                    t-esc="teacher.job_id.name if teacher.job_id else ''" />
+                                            </p>
+                                            <p>
+                                                <i class="bi bi-book me-2"></i>
+                                                <strong>Centro:</strong>
+                                                <span t-esc="teacher.company_id.name" />
+                                            </p>
+
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

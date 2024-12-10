@@ -14,7 +14,7 @@
     'installable': True,
     'application': True,
     'license': 'LGPL-3',
-    'depends': ['web', 'portal', 'conectu_ninos', 'l10n_co_dian_data', 'web_widget_plotly_chart','base', 'hr'],
+    'depends': ['web', 'website', 'portal', 'conectu_ninos', 'l10n_co_dian_data', 'web_widget_plotly_chart', 'base', 'hr', 'nbt_website_calendar', 'conectu_centros'],
     "data": [
         'views/assets.xml',
         "views/conectu_ninos_children_views.xml",
@@ -27,6 +27,8 @@
         "views/conectu_ninos_seg_sonadores4.xml",
         "views/conectu_ninos_seg_sonadores7.xml",
         "reports/report_templates.xml",
+        "views/portal_events.xml",
+        "views/portal_teachers.xml",
     ],
     'demo': [
     ],

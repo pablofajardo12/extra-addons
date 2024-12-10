@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <template id="portal_my_home_events" name="Show Children" customize_show="True"
+        inherit_id="portal.portal_my_home" priority="40">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Eventos</t>
+                <t t-set="url" t-value="'/events'" />
+                <t t-set="placeholder_count" t-value="'events_count'" />
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_events">
+        <t t-call="portal.portal_layout">
+            <style>
+                main {
+                background-color: #fff;
+                }
+            </style>
+            <div class="container s_nbt_calendar">
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div id="fcalendar_portal"></div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

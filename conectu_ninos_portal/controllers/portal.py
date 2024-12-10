@@ -96,11 +96,8 @@ class CustomerPortal(CustomerPortal):
 
         domain += self._children_domain()
 
-        print("**************** domain ***************")
-        print(domain)
-
         # children count
-        children_count = Children.search_count(domain)
+        children_count = Children.sudo().search_count(domain)
         # pager
         pager = portal_pager(
             url="/my/children",
@@ -112,7 +109,7 @@ class CustomerPortal(CustomerPortal):
         )
 
         # content according to pager and archive selected
-        children = Children.search(
+        children = Children.sudo().search(
             domain, order=order, limit=self._items_per_page, offset=pager['offset'])
         request.session['my_children_history'] = children.ids[:100]
 
