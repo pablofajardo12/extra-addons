@@ -22,7 +22,9 @@ class CustomerPortalExtended(CustomerPortal):
         maestros = ninos.mapped('maestro1') | ninos.mapped('maestro2')
 
         return [
+            '|',
             ('id', 'in', maestros.ids),
+            ('active', 'in', [True, False]),
         ]
 
     def _prepare_home_portal_values(self, counters):

@@ -140,6 +140,12 @@
                                                 <strong>Centro:</strong>
                                                 <span t-esc="teacher.company_id.name" />
                                             </p>
+                                            <p>
+                                                <i class="bi bi-book me-2"></i>
+                                                <strong>Estado:</strong>
+                                                <span t-esc="'Activo' if teacher.active else 'Inactivo'" />
+                                            </p>
+
 
                                         </div>
                                         <div class="col-md-6 mb-3">
