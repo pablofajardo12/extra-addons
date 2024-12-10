@@ -13,7 +13,9 @@ class CustomerPortalExtended(CustomerPortal):
         """
         ninos_domain = [
             '|',
+            '|',
             ('familiar1', '=', request.env.user.partner_id.id),
+            ('familiar2', '=', request.env.user.partner_id.id),
             ('message_partner_ids', 'child_of',
              [request.env.user.partner_id.id]),
         ]
@@ -22,7 +24,6 @@ class CustomerPortalExtended(CustomerPortal):
         maestros = ninos.mapped('maestro1') | ninos.mapped('maestro2')
 
         return [
-            '|',
             ('id', 'in', maestros.ids),
             ('active', 'in', [True, False]),
         ]
