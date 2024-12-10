@@ -81,6 +81,8 @@
     <template id="portal_my_children_details" name="Detalles del Niño">
         <link rel="stylesheet"
             href="/conectu_ninos_portal/static/src/css/accordion_item.css" />
+        <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
+        <script src='fullcalendar/core/locales/es.global.js'></script>
 
         <t t-call="portal.portal_layout">
             <style>
@@ -304,6 +306,11 @@
                                     <a class="nav-link" id="tamizaje-tab" data-toggle="tab"
                                         href="#tamizaje" role="tab" aria-controls="tamizaje"
                                         aria-selected="false">Tamizaje</a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="historial-tab" data-toggle="tab"
+                                        href="#historial" role="tab" aria-controls="historial"
+                                        aria-selected="false">Historial</a>
                                 </li>
                             </ul>
 
@@ -1108,6 +1115,14 @@
                                             </t>
                                         </tbody>
                                     </table>
+                                </div>
+                                <div class="tab-pane fade" id="historial" role="tabpanel"
+                                    aria-labelledby="historial-tab">
+                                    <div class="js_calendar" t-att-data-child="child">
+
+                                        <div id="calendar"></div>
+                                    </div>
+
                                 </div>
                             </div>
                         </div>
