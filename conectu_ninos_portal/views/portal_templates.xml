@@ -1144,7 +1144,7 @@
 
                     <!-- chatter -->
                     <div id="child_communication" class="mt-4">
-                        <h2>History</h2>
+                        <h2>Historial de Mensajes</h2>
                         <t t-call="portal.message_thread">
                             <t t-set="object" t-value="child" />
                         </t>
