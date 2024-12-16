@@ -1,0 +1,3 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_conectu_ninos_children_portal,conectu_ninos.children.portal,model_conectu_ninos_children,base.group_portal,1,1,0,0
+access_asistencia_diaria,asistencia.diaria,conectu_ninos.model_asistencia_diaria,base.group_portal,1,0,0,0

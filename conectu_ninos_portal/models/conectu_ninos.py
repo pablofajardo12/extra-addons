@@ -2,6 +2,7 @@
 # Copyright 2024 Nimbutech
 
 from odoo import models, fields, api, _
+from odoo.exceptions import UserError
 from markupsafe import Markup
 import plotly.graph_objs as go
 import plotly.offline
@@ -27,6 +28,10 @@ class ConectuNinos(models.Model):
 
     # Familiar 2
     familiar2 = fields.Many2one('res.partner', string='Familiar 2')
+
+    # Se usará un solo usuario portal para el niño
+    user_id = fields.Many2one('res.users', string='Usuario Portal', readonly=True, copy=False)
+    
     #Se usa para mostrar en el portal el educador que está configurado con el puesto de coordinador
     def get_coordinator(self):
         coordinador_name = ''
@@ -274,6 +279,45 @@ class ConectuNinos(models.Model):
                 'borderColor': '#cr180a' if asistencia.presente else '#C6C6C6',
             })
         return result
+
+    def action_create_portal_user(self):
+        self.ensure_one()
+        if self.user_id:
+            raise UserError(_("Este niño ya tiene un usuario de portal asignado."))
+        if not self.familiar1 and not self.familiar2:
+            raise UserError(_("El niño debe tener al menos un familiar asignado para crear un usuario de portal."))
+            
+        # Crear el usuario de portal
+        user_vals = {
+            'name': "Familiar de %s" % self.nombre,
+            'login': self.correo_fam1 or self.correo_fam2 or f'nino_{self.id}',
+            'email': self.correo_fam1 or self.correo_fam2,
+            'partner_id': self.familiar1.id if self.familiar1 else False,
+            'company_id': self.company_id.id if self.company_id else False,
+            'groups_id': [(6, 0, [self.env.ref('base.group_portal').id])],
+        }
+
+        # Crear el usuario
+        new_user = self.env['res.users'].create(user_vals)
+
+        # Asignar el usuario al niño
+        self.user_id = new_user.id
+
+        # Generar un token de acceso si utilizas portal.mixin
+        self._compute_access_url()
+
+        # Opcional: Enviar una notificación o correo electrónico
+        notification = {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': _('Éxito'),
+                'type': 'success',
+                'message': _('Usuario de portal creado exitosamente.'),
+                'sticky': False,
+            }
+        }
+        return notification
         
 class ConectuNinosAlertas(models.Model):
     _inherit = 'conectu_ninos.alertas'

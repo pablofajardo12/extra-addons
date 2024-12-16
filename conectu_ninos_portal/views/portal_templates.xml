@@ -391,13 +391,20 @@
                                         </table>
                                     </t>
                                     <t t-else="">
-                                        <p>No hay documentos configurados para este niño.</p>
+                                        <div class="text-center mt-4">
+                                            <p>No hay documentos configurados para este niño.</p>
+                                        </div>
                                     </t>
                                 </div>
 
                                 <div class="tab-pane fade" id="diagnostico" role="tabpanel"
                                     aria-labelledby="diagnostico-tab">
                                     <t t-set="informes" t-value="child.get_informes()" />
+                                    <t t-if="not informes">
+                                        <div class="text-center mt-4">
+                                            <p>No hay informes configurados para este niño.</p>
+                                        </div>
+                                    </t>
                                     <t t-foreach="informes" t-as="informe">
                                         <div class="card shadow mt-3">
                                             <div class="card-body">
@@ -1132,6 +1139,15 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+
+
+                    <!-- chatter -->
+                    <div id="child_communication" class="mt-4">
+                        <h2>History</h2>
+                        <t t-call="portal.message_thread">
+                            <t t-set="object" t-value="child" />
+                        </t>
                     </div>
                 </t>
                 <t t-else="">
