@@ -95,7 +95,7 @@
                             <div class="card-body">
                                 <div class="d-flex align-items-center mb-3 sender-info">
                                     <img
-                                        t-attf-src="/web/image/res.partner/{{message.author_id.id}}/image/128"
+                                        t-attf-src="/web/image/res.partner/{{message.author_id.id}}/image_128"
                                         alt="Avatar del Remitente"
                                         class="rounded-circle me-3 sender-avatar" />
                                     <div class="card-title-container">
