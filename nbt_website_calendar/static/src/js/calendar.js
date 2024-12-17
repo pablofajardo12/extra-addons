@@ -50,6 +50,20 @@ odoo.define('nbt_website_calendar.s_calendar', function (require) {
                 eventBackgroundColor: '#fec21b',
                 eventTextColor: '#000000',
                 eventBorderColor: '#fec21b',
+                eventClick: function (info) {
+                    console.log(info.event)
+                    Swal.fire({
+                        title: info.event.title || 'Evento',
+                        html: `
+                                <b>Fecha:</b> ${info.event.start.toLocaleDateString()}<br><br>
+                                <b>Descripción:</b> ${info.event.extendedProps.description || "Sin descripción"}<br><br>
+                                <b>Responsable:</b> ${info.event.extendedProps.responsable || "No asignado"}<br><br>
+                                <b>Participantes:</b> ${info.event.extendedProps.participantes || "No especificados"}
+                            `,
+                        /*icon: 'info',*/
+                        confirmButtonText: 'Cerrar'
+                    });
+                }
             });
             calendar.render();
             this.render();

@@ -43,6 +43,8 @@ class NbtWebsiteCalendar(http.Controller):
                 'description': event.description or '',  # Descripción del evento
                 'displayEventTime': True,  # Mostrar la hora de inicio del evento
                 'displayEventEnd': True,  # Mostrar la hora de finalización del evento
+                'responsable': event.user_id.name, #Nombre del responsable
+                'participantes': ', '.join(event.partner_ids.mapped('name'))
             } for event in events]
 
             # Devolver una respuesta JSON con el encabezado adecuado
