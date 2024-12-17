@@ -14,11 +14,13 @@
     'installable': True,
     'application': False,
     'license': 'LGPL-3',
-    'depends': ['conectu_ninos'],
+    'depends': ['mail', 'conectu_ninos', 'conectu_ninos_portal'],
     "data": [
         "security/ir.model.access.csv",
+        "views/assets.xml",
         "wizard/conectu_ninos_mass_mail_views.xml",
         "views/conectu_ninos_menus.xml",
+        "views/portal_messages.xml",
     ],
     'demo': [
     ],

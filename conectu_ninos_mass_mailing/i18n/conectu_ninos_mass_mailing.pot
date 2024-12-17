@@ -1,0 +1,200 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* conectu_ninos_mass_mailing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-12-17 03:17+0000\n"
+"PO-Revision-Date: 2024-12-17 03:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: conectu_ninos_mass_mailing
+#: model_terms:ir.ui.view,arch_db:conectu_ninos_mass_mailing.portal_my_messages
+msgid "<span>Mensaje masivo</span>"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: code:addons/conectu_ninos_mass_mailing/controllers/messages.py:0
+#, python-format
+msgid "All"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model_terms:ir.ui.view,arch_db:conectu_ninos_mass_mailing.portal_my_messages
+msgid "Asunto"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model_terms:ir.ui.view,arch_db:conectu_ninos_mass_mailing.portal_my_message_details
+msgid "Avatar del Remitente"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model:ir.model.fields,field_description:conectu_ninos_mass_mailing.field_conectu_ninos_mass_mail__body
+#: model_terms:ir.ui.view,arch_db:conectu_ninos_mass_mailing.mail_message_view_form_children
+msgid "Body"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model_terms:ir.ui.view,arch_db:conectu_ninos_mass_mailing.mail_message_view_form_children
+msgid "Cancel"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model:ir.model.fields,field_description:conectu_ninos_mass_mailing.field_mail_mail__centros
+#: model:ir.model.fields,field_description:conectu_ninos_mass_mailing.field_mail_message__centros
+msgid "Centros"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model:ir.model,name:conectu_ninos_mass_mailing.model_conectu_ninos_mass_mail
+msgid "Conectu Ninos Mass Mail"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model:ir.ui.menu,name:conectu_ninos_mass_mailing.menu_mass_mailing_compose
+msgid "Correos Masivos"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model:ir.model.fields,field_description:conectu_ninos_mass_mailing.field_conectu_ninos_mass_mail__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model:ir.model.fields,field_description:conectu_ninos_mass_mailing.field_conectu_ninos_mass_mail__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: code:addons/conectu_ninos_mass_mailing/controllers/messages.py:0
+#, python-format
+msgid "Date"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model_terms:ir.ui.view,arch_db:conectu_ninos_mass_mailing.portal_my_message_details
+msgid "Detalles del Mesaje"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model:ir.model.fields,field_description:conectu_ninos_mass_mailing.field_conectu_ninos_mass_mail__display_name
+#: model:ir.model.fields,field_description:conectu_ninos_mass_mailing.field_mail_message__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model_terms:ir.ui.view,arch_db:conectu_ninos_mass_mailing.mail_message_view_form_children
+msgid ""
+"Este mensaje será visible para todos los padres\n"
+"                                siempre que cumplan\n"
+"                                alguna de las condiciones especificadas en los siguientes campos.\n"
+"                                Si no se especifica ninguna condición, el mensaje\n"
+"                                será visible para\n"
+"                                todos los padres."
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model:ir.model.fields,field_description:conectu_ninos_mass_mailing.field_mail_mail__grupos
+#: model:ir.model.fields,field_description:conectu_ninos_mass_mailing.field_mail_message__grupos
+msgid "Grupos"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model:ir.model.fields,field_description:conectu_ninos_mass_mailing.field_conectu_ninos_mass_mail__id
+#: model:ir.model.fields,field_description:conectu_ninos_mass_mailing.field_mail_message__id
+msgid "ID"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model:ir.model.fields,field_description:conectu_ninos_mass_mailing.field_mail_mail__is_children_mass_mailing
+#: model:ir.model.fields,field_description:conectu_ninos_mass_mailing.field_mail_message__is_children_mass_mailing
+msgid "Is Children Mass Mailing"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model:ir.model.fields,field_description:conectu_ninos_mass_mailing.field_conectu_ninos_mass_mail____last_update
+#: model:ir.model.fields,field_description:conectu_ninos_mass_mailing.field_mail_message____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model:ir.model.fields,field_description:conectu_ninos_mass_mailing.field_conectu_ninos_mass_mail__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model:ir.model.fields,field_description:conectu_ninos_mass_mailing.field_conectu_ninos_mass_mail__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model:ir.actions.act_window,name:conectu_ninos_mass_mailing.action_mail_message_compose
+msgid "Mail Message"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model_terms:ir.ui.view,arch_db:conectu_ninos_mass_mailing.portal_layout
+#: model_terms:ir.ui.view,arch_db:conectu_ninos_mass_mailing.portal_my_home_messages
+msgid "Mensajes"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model:ir.model,name:conectu_ninos_mass_mailing.model_mail_message
+#: model_terms:ir.ui.view,arch_db:conectu_ninos_mass_mailing.mail_message_view_form_children
+msgid "Message"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model_terms:ir.ui.view,arch_db:conectu_ninos_mass_mailing.view_message_tree_children
+msgid "Messages"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model_terms:ir.ui.view,arch_db:conectu_ninos_mass_mailing.portal_my_messages
+msgid "Mis Mensajes"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model_terms:ir.ui.view,arch_db:conectu_ninos_mass_mailing.portal_my_messages
+msgid "No se encontraron mensajes."
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model_terms:ir.ui.view,arch_db:conectu_ninos_mass_mailing.mail_message_view_form_children
+msgid "Options"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model_terms:ir.ui.view,arch_db:conectu_ninos_mass_mailing.portal_my_messages
+msgid "Origen"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: code:addons/conectu_ninos_mass_mailing/controllers/messages.py:0
+#: model:ir.model.fields,field_description:conectu_ninos_mass_mailing.field_conectu_ninos_mass_mail__subject
+#, python-format
+msgid "Subject"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model_terms:ir.actions.act_window,help:conectu_ninos_mass_mailing.action_mail_message_compose
+msgid "There is no examples click here to add new Mail Message."
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model_terms:ir.ui.view,arch_db:conectu_ninos_mass_mailing.portal_my_messages
+msgid "Ver documento"
+msgstr ""
+
+#. module: conectu_ninos_mass_mailing
+#: model_terms:ir.ui.view,arch_db:conectu_ninos_mass_mailing.portal_my_messages
+msgid "subject"
+msgstr ""

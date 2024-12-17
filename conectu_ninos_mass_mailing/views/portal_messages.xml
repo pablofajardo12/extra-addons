@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- breadcrumbs -->
+    <template id="portal_layout" name="Portal layout: project menu entry"
+        inherit_id="portal.portal_breadcrumbs" priority="40">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'message' or message"
+                t-attf-class="breadcrumb-item #{'active ' if not message else ''}">
+                <a t-if="message" t-attf-href="/my/messages?{{ keep_query() }}">Mensajes</a>
+                <t t-else="">Mensajes</t>
+            </li>
+            <li t-if="message" class="breadcrumb-item active col-8 col-lg-10 text-truncate">
+                <span t-field="message.subject" />
+            </li>
+        </xpath>
+    </template>
+
+
+    <template id="portal_my_home_messages" name="Show Messages" customize_show="True"
+        inherit_id="portal.portal_my_home" priority="40">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="conectu_ninos_portal.portal_docs_entry_children">
+                <t t-set="app_image"
+                    t-value="'/mail/static/description/icon.png'" />
+                <t t-set="title">Mensajes</t>
+                <t t-set="url" t-value="'/my/messages'" />
+                <t t-set="placeholder_count" t-value="'messages_count'" />
+            </t>
+        </xpath>
+    </template>
+
+
+    <template id="portal_my_messages" name="My Messages">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="{'step': 1}" />
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Mis Mensajes</t>
+                <t t-set="search_in">subject</t>
+                <!-- <t t-set="sortby">subject</t>
+                <t t-set="filters" t-value="searchbar_filters" />
+                <t t-set="sortings" t-value="searchbar_sortings" /> -->
+            </t>
+
+            <div class="container">
+                <h1>Mis Mensajes</h1>
+                <t t-if="not messages">
+                    <p>No se encontraron mensajes.</p>
+                </t>
+                <t t-else="">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Asunto</th>
+                                <th>Origen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="messages" t-as="message">
+                                <tr>
+                                    <td>
+                                        <a t-attf-href="/my/messages/#{message.id}">
+                                            <t t-esc="message.subject or 'Sin Asunto'" />
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <t t-if="message.model and message.res_id">
+                                            <a t-attf-href="/my/children/#{message.res_id}">
+                                                Ver documento
+                                            </a>
+                                        </t>
+                                        <t t-else="">
+                                            <span>Mensaje masivo</span>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </t>
+                <t t-call="portal.pager" />
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_message_details" name="Detalles del Mensaje">
+        <link rel="stylesheet"
+            href="/conectu_ninos_mass_mailing/static/src/css/styles.css" />
+        <t t-call="portal.portal_layout">
+            <div class="container py-5">
+                <h1 class="text-center mb-3 text-primary">Detalles del Mensaje</h1>
+                <t t-if="message">
+                    <div class="container">
+                        <div class="card email-card">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3 sender-info">
+                                    <img
+                                        t-attf-src="/web/image/res.partner/{{message.author_id.id}}/image/128"
+                                        alt="Avatar del Remitente"
+                                        class="rounded-circle me-3 sender-avatar" />
+                                    <div class="card-title-container">
+                                        <h5 class="card-title mb-0" t-esc="message.author_id.name" />
+                                        <small class="text-muted" t-esc="message.email_from" />
+                                    </div>
+                                    <div class="ms-auto">
+                                        <small class="text-muted" t-esc="message.date" />
+                                    </div>
+                                </div>
+                                <h4 class="email-subject mb-3" t-esc="message.subject" />
+                                <div class="email-content" t-raw="message.body" />
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>
