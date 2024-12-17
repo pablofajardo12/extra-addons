@@ -32,8 +32,7 @@ class CustomerPortalExtended(CustomerPortal):
         values = super()._prepare_home_portal_values(counters)
 
         if 'teachers_count' in counters:
-            values['teachers_count'] = request.env['hr.employee'].sudo().search_count(self._teachers_domain()) \
-                if request.env['hr.employee'].check_access_rights('read', raise_exception=False) else 0
+            values['teachers_count'] = request.env['hr.employee'].sudo().search_count(self._teachers_domain())
         return values
 
     @http.route(['/my/teachers', '/my/teachers/page/<int:page>'], type='http', auth="user", website=True)

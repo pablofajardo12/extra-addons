@@ -14,8 +14,20 @@
     'installable': True,
     'application': True,
     'license': 'LGPL-3',
-    'depends': ['web', 'website', 'portal', 'conectu_ninos', 'l10n_co_dian_data', 'web_widget_plotly_chart', 'base', 'hr', 'nbt_website_calendar', 'conectu_centros'],
+    'depends': [
+        'web',
+        'website',
+        'portal',
+        'conectu_ninos',
+        'l10n_co_dian_data',
+        'web_widget_plotly_chart',
+        'base',
+        'hr',
+        'nbt_website_calendar',
+        'conectu_centros'
+    ],
     "data": [
+        "security/ir.model.access.csv",
         'views/assets.xml',
         "views/conectu_ninos_children_views.xml",
         "views/portal_templates.xml",

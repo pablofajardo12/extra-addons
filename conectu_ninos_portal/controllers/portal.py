@@ -30,7 +30,7 @@ class CustomerPortal(CustomerPortal):
         values = super()._prepare_home_portal_values(counters)
 
         if 'children_count' in counters:
-            values['children_count'] = request.env['conectu_ninos.children'].search_count(self._children_domain()) \
+            values['children_count'] = request.env['conectu_ninos.children'].sudo().search_count(self._children_domain()) \
                 if request.env['conectu_ninos.children'].check_access_rights('read', raise_exception=False) else 0
         return values
 

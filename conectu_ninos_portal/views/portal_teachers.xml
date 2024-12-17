@@ -6,7 +6,7 @@
         <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
             <li t-if="page_name == 'teacher' or teacher"
                 t-attf-class="breadcrumb-item #{'active ' if not teacher else ''}">
-                <a t-if="teacher" t-attf-href="/my/children?{{ keep_query() }}">Maestros</a>
+                <a t-if="teacher" t-attf-href="/my/teachers?{{ keep_query() }}">Maestros</a>
                 <t t-else="">Maestros</t>
             </li>
             <li t-if="teacher" class="breadcrumb-item active col-8 col-lg-10 text-truncate">
@@ -157,10 +157,17 @@
                                                 <strong>Centro:</strong>
                                                 <span t-esc="teacher.company_id.name" />
                                             </p>
+                                            <p t-if="teacher.grupos_asignados">
+                                                <i class="bi bi-book me-2"></i>
+                                                <strong>Grupos:</strong>
+                                                <span
+                                                    t-esc="', '.join([grupo.name for grupo in teacher.grupos_asignados])" />
+                                            </p>
                                             <p>
                                                 <i class="bi bi-book me-2"></i>
                                                 <strong>Estado:</strong>
-                                                <span t-esc="'Activo' if teacher.active else 'Inactivo'" />
+                                                <span
+                                                    t-esc="'Activo' if teacher.active else 'Inactivo'" />
                                             </p>
 
 

@@ -9,6 +9,7 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='correo_fam1']" position="after">
                 <field name="familiar1" domain="[('name', '!=', False)]" />
+                <field name="user_id" readonly="1"/>
             </xpath>
 
             <xpath expr="//notebook//page[2]//group[1]//group[1]" position="inside">
@@ -40,4 +41,13 @@
         </field>
     </record>
 
+
+    <!-- Accion de servidor para acceso portal -->
+    <record id="action_view_portal" model="ir.actions.server">
+        <field name="name">Dar acceso al portal</field>
+        <field name="model_id" ref="model_conectu_ninos_children" />
+        <field name="state">code</field>
+        <field name="code">action = record.action_create_portal_user()</field>
+        <field name="binding_model_id" ref="model_conectu_ninos_children" />
+    </record>
 </odoo>

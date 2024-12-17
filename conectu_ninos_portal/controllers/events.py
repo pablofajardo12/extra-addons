@@ -5,6 +5,14 @@ from odoo.addons.portal.controllers.portal import CustomerPortal, pager as porta
 
 class EventsController(CustomerPortal):
 
+    def _prepare_home_portal_values(self, counters):
+        values = super()._prepare_home_portal_values(counters)
+
+        if 'events_count' in counters:
+            values['events_count'] = request.env['calendar.event'].sudo().search_count([])
+        
+        return values
+
     @http.route(['/events', '/my/events/page/<int:page>'], type='http', auth="user", website=True)
     def portal_evennts(self, page=1, **kw):
         values = self._prepare_portal_layout_values()
