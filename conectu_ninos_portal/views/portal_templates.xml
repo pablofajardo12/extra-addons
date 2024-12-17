@@ -272,10 +272,15 @@
                                                 <strong>Sexo:</strong>
                                                 <span t-esc="child.sexo" />
                                             </p>
-                                            <p>
+                                            <p t-if="child.nacionalidad">
                                                 <i class="bi bi-globe me-2"></i>
                                                 <strong>Nacionalidad:</strong>
                                                 <span t-esc="child.nacionalidad.name" />
+                                            </p>
+                                            <p t-if="child.grupo_id">
+                                                <i class="bi bi-globe me-2"></i>
+                                                <strong>Grupo:</strong>
+                                                <span t-esc="child.grupo_id.name" />
                                             </p>
                                         </div>
                                     </div>
