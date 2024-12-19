@@ -58,6 +58,7 @@ class children(models.Model):
     foto = fields.Binary('Foto', default=_default_image, help='Adjunte Fotografia')
     nombre = fields.Char(string='Nombres', required=True)
     apellido = fields.Char(string='Apellidos', required=True)
+    apellido2 = fields.Char(string='Apellidos prueba texto', required=False, default="prueba")
     nombre_completo = fields.Char('Nombre completo', compute="_compute_name")
     madre_gestante = fields.Boolean('¿Es madre gestante?', help='Habilita los campos para madre gestante')
     control_prenatal = fields.Selection([('Si', 'Si'), ('No', 'No')], string='¿Ha iniciado Control Prenatal?')
