@@ -59,6 +59,7 @@ class children(models.Model):
     nombre = fields.Char(string='Nombres', required=True)
     apellido = fields.Char(string='Apellidos', required=True)
     apellido2 = fields.Char(string='Apellidos prueba texto', required=False, default="prueba")
+    nombre_con_apellidos = fields.Char(string='campo computado prueba', compute='_compute_nombre_completo')
     nombre_completo = fields.Char('Nombre completo', compute="_compute_name")
     madre_gestante = fields.Boolean('¿Es madre gestante?', help='Habilita los campos para madre gestante')
     control_prenatal = fields.Selection([('Si', 'Si'), ('No', 'No')], string='¿Ha iniciado Control Prenatal?')
@@ -79,6 +80,7 @@ class children(models.Model):
     ciudad_nacimiento = fields.Many2one('res.city', string='Ciudad')
     edad_string = fields.Char(compute='_compute_student_age', string='Edad',
                               readonly=True, help='Enter student age')
+
 
     edad = fields.Integer(compute='_compute_student_age', string='Edad (Años)',
                           readonly=True, help='Enter student age')
@@ -423,6 +425,11 @@ class children(models.Model):
                 edad = current_dt - fecha_nacimiento
                 rec.edad = edad.days / 365
                 rec.edad_string = rec.calcularEdad(current_dt)
+
+    def _compute_nombre_completo(self):
+        for rec in self:
+            apellido2 = rec.apellido2 if rec.apellido2 else ''
+            rec.nombre_con_apellidos = rec.nombre + ' ' + rec.apellido + ' ' + apellido2
 
     @api.depends('fnacimiento_fam1')
     def _compute_family_age(self):
