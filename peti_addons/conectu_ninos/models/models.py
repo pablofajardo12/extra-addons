@@ -59,7 +59,7 @@ class children(models.Model):
     nombre = fields.Char(string='Nombres', required=True)
     apellido = fields.Char(string='Apellidos', required=True)
     apellido2 = fields.Char(string='Apellidos prueba texto', required=False, default="prueba")
-    nombre_con_apellidos = fields.Char(string='campo computado prueba', compute='_compute_nombre_completo')
+    nombre_con_apellidos = fields.Char(string='campo computado prueba', compute='_compute_nombre_completo' store='True')
     nombre_completo = fields.Char('Nombre completo', compute="_compute_name")
     madre_gestante = fields.Boolean('¿Es madre gestante?', help='Habilita los campos para madre gestante')
     control_prenatal = fields.Selection([('Si', 'Si'), ('No', 'No')], string='¿Ha iniciado Control Prenatal?')
