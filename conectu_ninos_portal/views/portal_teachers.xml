@@ -63,37 +63,49 @@
                     <p>No se encontraron maestros asociados a tu cuenta.</p>
                 </t>
                 <t t-else="">
-                    <table class="table table-striped">
-                        <thead>
-                            <tr>
-                                <th>Nombre Completo</th>
-                                <th>Centro</th>
-                                <th>Grupo</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <t t-foreach="teachers" t-as="teacher">
-                                <tr>
-                                    <td>
-                                        <a t-attf-href="/my/teachers/#{teacher.id}">
-                                            <t t-esc="teacher.name" />
-                                        </a>
-                                    </td>
-                                    <td>
-                                        <t t-esc="teacher.company_id.name" />
-                                    </td>
-                                    <td>
-                                        <t t-esc="teacher.company_id.name" />
-                                    </td>
-                                </tr>
-                            </t>
-                        </tbody>
-                    </table>
+                    <div class="row row-cols-1 row-cols-md-3 g-4">
+                        <t t-foreach="teachers" t-as="teacher">
+                            <div class="col">
+                                <div class="card h-100">
+                                    <!-- Imagen del maestro -->
+                                    <t t-if="teacher.image_1920" t-set="avatar_source"
+                                            t-value="image_data_uri(teacher.image_1920)" />
+                                        <t
+                                            t-elif="not teacher.image_1920 and teacher.gender == 'Masculino'"
+                                            t-set="avatar_source"
+                                            t-value="'/conectu_ninos_portal/static/src/img/nino.png'" />
+                                        <t
+                                            t-elif="not teacher.image_1920 and teacher.gender == 'Femenino'"
+                                            t-set="avatar_source"
+                                            t-value="'/conectu_ninos_portal/static/src/img/nina.png'" />
+                                        <t t-else="" t-set="avatar_source"
+                                            t-value="'/base/static/img/avatar_grey.png'" />
+                                        <img t-att-src="avatar_source"
+                                            class="card-img-top img-fluid rounded"
+                                            alt="Foto del Maestro" />
+
+                                    <!-- Contenido de la tarjeta -->
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <a t-attf-href="/my/teachers/#{teacher.id}">
+                                                <t t-esc="teacher.name" />
+                                            </a>
+                                        </h5>
+                                        <p class="card-text">
+                                            <strong>Centro:</strong> <t t-esc="teacher.company_id.name" /><br/>
+                                            <strong>Grupo:</strong> <t t-esc="teacher.company_id.name" />
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
                 </t>
                 <t t-call="portal.pager" />
             </div>
         </t>
     </template>
+
 
     <template id="portal_my_teachers_details" name="Detalles del Maestro">
         <t t-call="portal.portal_layout">

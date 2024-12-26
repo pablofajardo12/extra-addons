@@ -39,6 +39,7 @@
         "views/conectu_ninos_seg_sonadores4.xml",
         "views/conectu_ninos_seg_sonadores7.xml",
         "reports/report_templates.xml",
+        "views/portal_children.xml",
         "views/portal_events.xml",
         "views/portal_teachers.xml",
     ],
