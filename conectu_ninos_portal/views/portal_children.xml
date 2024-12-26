@@ -122,11 +122,11 @@
                         <p t-esc="child.grupo_id.name" />
                     </div>
                     <div class="profile-actions">
-                        <button class="profile-button">
+                        <button class="profile-button d-none">
                             <i class="fas fa-file-alt"></i>
                             Ver Documentos
                         </button>
-                        <button class="profile-button">
+                        <button class="profile-button d-none">
                             <i class="fas fa-chart-line"></i>
                             Ver Progreso
                         </button>
@@ -196,7 +196,7 @@
             </div>
 
             <!-- FIN NUVEO DISEÑO -->
-            <div class="container py-5 d-none">
+            <div class="container py-5">
                 <t t-if="child">
                     <!-- Detalles del niño -->
                     <div class="card shadow">
