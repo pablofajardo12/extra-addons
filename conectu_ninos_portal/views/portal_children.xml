@@ -1,0 +1,1168 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+     <template id="portal_my_children_details" name="Detalles del Niño">
+        <link rel="stylesheet"
+            href="/conectu_ninos_portal/static/src/css/accordion_item.css" />
+        <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
+        <script src='fullcalendar/core/locales/es.global.js'></script>
+
+        <t t-call="portal.portal_layout">
+            <style>
+                .upload_table {
+                width: 100%;
+                border-collapse: separate;
+                border-spacing: 0;
+
+                th, td {
+                padding: 16px;
+                text-align: left;
+                border-bottom: 1px solid #e0e0e0;
+                }
+
+                th {
+                background-color: #f8f9fa;
+                font-weight: 600;
+                text-transform: uppercase;
+                font-size: 0.85em;
+                color: #5a5a5a;
+                }
+                tr:last-child td {
+                border-bottom: none;
+                }
+                tr:hover {
+                background-color: #f5f5f5;
+                }
+                input[type="file"] {
+                padding: 8px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                font-size: 0.9em;
+                width: calc(100% - 16px);
+                }
+                input[type="file"]::-webkit-file-upload-button {
+                visibility: hidden;
+                display: none;
+                }
+                input[type="file"]::before {
+                content: 'Seleccionar archivo';
+                display: inline-block;
+                background: linear-gradient(top, #f9f9f9, #e3e3e3);
+                border: 1px solid #999;
+                border-radius: 3px;
+                padding: 5px 8px;
+                outline: none;
+                white-space: nowrap;
+                cursor: pointer;
+                text-shadow: 1px 1px #fff;
+                font-weight: 700;
+                font-size: 10pt;
+                }
+                input[type="file"]:hover::before {
+                border-color: black;
+                }
+                input[type="file"]:active::before {
+                background: -webkit-linear-gradient(top, #e3e3e3, #f9f9f9);
+                }
+                .actions {
+                display: flex;
+                gap: 10px;
+                }
+                button[type="submit"]{
+                display: none;
+                padding: 8px 16px;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                transition: background-color 0.3s;
+                font-size: 0.9em;
+                }
+
+                button[type="submit"].active{
+                display: block !important;
+                }
+                }
+
+            </style>
+            <div aria-live="polite" aria-atomic="true" class="">
+                <div id="toast-container"
+                    class="toast-container position-fixed bottom-0 end-0 p-3"
+                    style="z-index: 10000">
+                    <!-- Aquí se agregarán los toasts-->
+                </div>
+            </div>
+
+            <!-- VARIABLES -->
+            <t t-set="informes" t-value="child.get_informes()" />
+            <t t-set="avances" t-value="child._get_avances()" />
+            <t t-set="alertas" t-value="child._get_alertas()" />
+
+            <!-- INICIO NUVEO DISEÑO -->
+            <div class="container">
+                <!-- Perfil -->
+                <div class="profile">
+                    <t t-if="child.foto" t-set="avatar_source"
+                                            t-value="image_data_uri(child.foto)" />
+                    <t
+                        t-elif="not child.foto and child.sexo == 'Masculino'"
+                        t-set="avatar_source"
+                        t-value="'/conectu_ninos_portal/static/src/img/nino.png'" />
+                    <t
+                        t-elif="not child.foto and child.sexo == 'Femenino'"
+                        t-set="avatar_source"
+                        t-value="'/conectu_ninos_portal/static/src/img/nina.png'" />
+                    <t t-else="" t-set="avatar_source"
+                        t-value="'/base/static/img/avatar_grey.png'" />
+                    <img t-att-src="avatar_source"
+                        class="profile-image"
+                        alt="Foto del Niño" />
+                    
+                    <div class="profile-info">
+                        <h2 t-esc="child.nombre_completo"/>
+                        <p t-esc="child.grupo_id.name" />
+                    </div>
+                    <div class="profile-actions">
+                        <button class="profile-button">
+                            <i class="fas fa-file-alt"></i>
+                            Ver Documentos
+                        </button>
+                        <button class="profile-button">
+                            <i class="fas fa-chart-line"></i>
+                            Ver Progreso
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Estadísticas -->
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-label">Documentos</div>
+                        <div class="stat-value">
+                            <t t-esc="len(child.checklist_documentos_ids)"/>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Reportes</div>
+                        <div class="stat-value">
+                            <t t-esc="len(informes)"/>
+                        </div>
+                    </div>
+                    <!-- <div class="stat-item progress-stat">
+                        <div class="stat-label">Progreso</div>
+                        <div class="stat-value">85%</div>
+                    </div> -->
+                    <div class="stat-item">
+                        <div class="stat-label">Alertas</div>
+                        <div class="stat-value">
+                            <t t-esc="len(alertas)"/>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Avances</div>
+                        <div class="stat-value">
+                            <t t-esc="len(avances)"/>
+                        </div>
+                    </div>
+                    <!-- <div class="stat-item">
+                        <div class="stat-label">Registros</div>
+                        <div class="stat-value">24</div>
+                    </div> -->
+                </div>
+
+                <!-- Actividad Reciente -->
+                <section class="activity-section">
+                    <h3>Actividad Reciente</h3>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4 class="activity-title">Nuevo Documento Agregado</h4>
+                            <p class="activity-subtitle">Reporte de Progreso - Marzo 2025</p>
+                        </div>
+                        <span class="activity-time">Hace 2h</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4 class="activity-title">Nueva Alerta</h4>
+                            <p class="activity-subtitle">Recordatorio: Entrega de Proyecto</p>
+                        </div>
+                        <span class="activity-time">Hace 5h</span>
+                    </div>
+                </section>
+            </div>
+
+            <!-- FIN NUVEO DISEÑO -->
+            <div class="container py-5 d-none">
+                <t t-if="child">
+                    <!-- Detalles del niño -->
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <div class="row">
+                          
+                                <div class="col-md-8">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <p>
+                                                <i class="bi bi-book me-2"></i>
+                                                <strong>Sede:</strong>
+                                                <span t-esc="child.school_id.name" />
+                                            </p>
+                                            <p>
+                                                <i class="bi bi-book me-2"></i>
+                                                <strong>Programa:</strong>
+                                                <span t-esc="child.formato_nivel" />
+                                            </p>
+                                            <p t-if="child.get_coordinator()">
+                                                <i class="bi bi-person-badge me-2"></i>
+                                                <strong>Coordinador (a):</strong>
+                                                <span t-esc="child.get_coordinator()" />
+                                            </p>
+                                            <p t-if="child.maestro1">
+                                                <i class="bi bi-person-badge me-2"></i>
+                                                <strong>Maestro:</strong>
+                                                <a
+                                                    t-attf-href="/my/teachers/#{child.maestro1.id}">
+                                                    <span t-esc="child.maestro1.name" />
+                                                </a>
+                                            </p>
+                                            <p t-if="child.maestro2">
+                                                <i class="bi bi-person-badge me-2"></i>
+                                                <strong>Maestro Asignado 2:</strong>
+                                                <a
+                                                    t-attf-href="/my/teachers/#{child.maestro1.id}">
+                                                    <span t-esc="child.maestro2.name" />
+                                                </a>
+                                            </p>
+                                            <p>
+                                                <i class="bi bi-card-text me-2"></i>
+                                                <strong>Tipo de Documento:</strong>
+                                                <span t-esc="child.tipo_documento" />
+                                            </p>
+                                            <p>
+                                                <i class="bi bi-hash me-2"></i>
+                                                <strong>Número de Documento:</strong>
+                                                <span t-esc="child.num_documento" />
+                                            </p>
+                                            <p>
+                                                <i class="bi bi-hourglass-split me-2"></i>
+                                                <strong>Edad:</strong>
+                                                <span t-esc="child.edad_string" />
+                                            </p>
+                                            <p>
+                                                <i class="bi bi-droplet me-2"></i>
+                                                <strong>Tipo de Sangre:</strong>
+                                                <span t-esc="child.rh" />
+                                            </p>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <p>
+                                                <i class="bi bi-calendar-event me-2"></i>
+                                                <strong>Fecha de Nacimiento:</strong>
+                                                <span t-esc="child.nacimiento_fecha"
+                                                    t-options="{'widget': 'date'}" />
+                                            </p>
+
+                                            <p>
+                                                <i class="bi bi-people me-2"></i>
+                                                <strong>Número de Hermanos:</strong>
+                                                <span t-esc="child.nhermanos" />
+                                            </p>
+                                            <p>
+                                                <i class="bi bi-gender-ambiguous me-2"></i>
+                                                <strong>Sexo:</strong>
+                                                <span t-esc="child.sexo" />
+                                            </p>
+                                            <p t-if="child.nacionalidad">
+                                                <i class="bi bi-globe me-2"></i>
+                                                <strong>Nacionalidad:</strong>
+                                                <span t-esc="child.nacionalidad.name" />
+                                            </p>
+                                          
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Documentos -->
+                    <div class="card shadow mt-5">
+                        <div class="card-body">
+                            <ul class="nav nav-tabs" id="childDetailsTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link active" id="documents-tab" data-toggle="tab"
+                                        href="#documents" role="tab" aria-controls="documents"
+                                        aria-selected="true">Documentos</a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="diagnostico-tab" data-toggle="tab"
+                                        href="#diagnostico" role="tab" aria-controls="diagnostico"
+                                        aria-selected="false">Informe Diagnóstico</a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="avances-tab" data-toggle="tab"
+                                        href="#avances" role="tab" aria-controls="avances"
+                                        aria-selected="false">Avances</a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="alertas-tab" data-toggle="tab"
+                                        href="#alertas" role="tab" aria-controls="alertas"
+                                        aria-selected="false">Alertas</a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="tamizaje-tab" data-toggle="tab"
+                                        href="#tamizaje" role="tab" aria-controls="tamizaje"
+                                        aria-selected="false">Tamizaje</a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="historial-tab" data-toggle="tab"
+                                        href="#historial" role="tab" aria-controls="historial"
+                                        aria-selected="false">Historial</a>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content" id="childDetailsTabsContent">
+                                <div class="tab-pane fade show active" id="documents"
+                                    role="tabpanel" aria-labelledby="documents-tab">
+                                    <t t-if="child.checklist_documentos_ids">
+                                        <table class="table table-striped upload_table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Documento</th>
+                                                    <th>Archivo</th>
+                                                    <th>Acciones</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-foreach="child.checklist_documentos_ids"
+                                                    t-as="linea">
+                                                    <tr>
+                                                        <td>
+                                                            <t t-esc="linea.documento_id.name" />
+                                                        </td>
+                                                        <td>
+                                                            <t t-if="linea.attachment_id">
+                                                                <a class="btn-download-file"
+                                                                    target="_blank"
+                                                                    t-attf-href="/web/content/#{linea.attachment_id.id}?download=true">
+                                                                    <i
+                                                                        class="bi bi-file-earmark-arrow-down"></i>
+                                                                    Descargar </a>
+                                                            </t>
+                                                            <t t-else="">
+                                                                No subido
+                                                            </t>
+                                                        </td>
+                                                        <td>
+                                                            <form
+                                                                action="/my/children/upload_document"
+                                                                class="document-upload"
+                                                                method="POST"
+                                                                enctype="multipart/form-data">
+                                                                <input type="hidden"
+                                                                    name="csrf_token"
+                                                                    t-att-value="request.csrf_token()" />
+                                                                <input type="hidden" name="child_id"
+                                                                    t-att-value="child.id" />
+                                                                <input type="hidden" name="linea_id"
+                                                                    t-att-value="linea.id" />
+
+                                                                <div class="upload-container">
+                                                                    <span
+                                                                        class="spinner-border spinner-border-sm ml-2 d-none uploading-spinner"
+                                                                        role="status"
+                                                                        aria-hidden="true"></span>
+
+                                                                    <input class="file-upload"
+                                                                        type="file"
+                                                                        name="attachment"
+                                                                        accept="application/pdf"
+                                                                        required="true" />
+
+                                                                    <button type="submit"
+                                                                        class="file-selector-button btn btn-sm btn-primary mt-2 upload-button">
+                                                                        Subir
+                                                                    </button>
+                                                                </div>
+                                                            </form>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="text-center mt-4">
+                                            <p>No hay documentos configurados para este niño.</p>
+                                        </div>
+                                    </t>
+                                </div>
+
+                                <div class="tab-pane fade" id="diagnostico" role="tabpanel"
+                                    aria-labelledby="diagnostico-tab">
+                                    <t t-if="not informes">
+                                        <div class="text-center mt-4">
+                                            <p>No hay informes configurados para este niño.</p>
+                                        </div>
+                                    </t>
+                                    <t t-foreach="informes" t-as="informe">
+                                        <div class="card shadow mt-3">
+                                            <div class="card-body">
+                                                <h3 class="card-title bold">
+                                                    <t t-esc="informe._description" />
+                                                    <t t-esc="informe.name" />
+                                                </h3>
+                                                <div class="d-flex flex-col w-full flex-wrap gap-2">
+                                                    <!-- <span t-field="informe.plotly_chart_html"
+                                                    t-options="{'widget': 'plotly_chart'}" /> -->
+                                                    <t t-raw="informe.plotly_chart_html" />
+
+                                                    <t t-set="dimensiones"
+                                                        t-value="child.get_diagnostico_nino(res_model=informe._name, res_id=informe.id)" />
+
+                                                    <div class="ratings-container">  <!-- Mover
+                                                    ratings-container fuera del t-if -->
+                                                        <t t-foreach="dimensiones.items()"
+                                                            t-as="item">
+                                                            <t t-set="key" t-value="item[0]" />
+                                                            <t t-set="value" t-value="item[1]" />
+
+                                                            <div class="dimension">
+                                                                <h3
+                                                                    class="dimension-header semi-bold pointer">
+                                                                    <t t-esc="value.get('string')" />
+                                                                </h3>
+                                                                <div class="dimension-content">
+                                                                    <table
+                                                                        t-if="value.get('indicadores')"
+                                                                        class="w-full">
+                                                                        <thead>
+                                                                            <tr
+                                                                                class="border-b transition-colors">
+                                                                                <th
+                                                                                    class="h-12 px-4 text-left align-middle font-medium rating-item text-muted bold">
+                                                                                    Aspecto
+                                                                                </th>
+                                                                                <th
+                                                                                    class="h-12 px-4 text-left align-middle font-medium rating-item text-muted bold">
+                                                                                    Descripción</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <t
+                                                                                t-foreach="value['indicadores']"
+                                                                                t-as="rating">
+                                                                                <tr
+                                                                                    class="rating-item">
+                                                                                    <td class="bold">
+                                                                                        <t
+                                                                                            t-esc="rating['indicador']" />
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <t
+                                                                                            t-esc="rating['valor']" />
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </t>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                        </t>
+                                                    </div>
+                                                </div>
+
+                                                <div class="actions"
+                                                    style="display: flex; justify-content: center; padding: 40px;">
+                                                    <a
+                                                        target="_blank"
+                                                        t-attf-href="/my/children/#{child.id}/download_report/#{informe._name}/#{informe.id}"
+                                                        class="btn btn-primary" role="button">Descargar
+                                                        Informe</a>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+
+                                <div class="tab-pane fade" id="avances" role="tabpanel"
+                                    aria-labelledby="avances-tab">
+
+                                    <div class="ratings-container">
+                                        <div t-if="not avances" class="text-center">
+                                            <p>No hay avances configurados para este niño.</p>
+                                        </div>
+                                        <t t-foreach="avances" t-as="d">
+                                            <h3
+                                                class="dimension-header semi-bold pointer">
+                                                <t t-esc="d.mes or '' + ' - ' + d.nivel or ''" />
+                                            </h3>
+                                            <div
+                                                class="dimension-content"
+                                                style=" font-family:
+                                                sans-serif; text-align: center; font-size: 14px;
+                                                align:center ">
+                                                <div align="left">
+                                                    <img
+                                                        src='/conectu_ninos/static/src/img/header_avance.png'
+                                                        width="100%" />
+                                                </div>
+                                                <br />
+                                                <table
+                                                    style="width:100%; margin: 5px;">
+                                                    <tr style="text-align: left">
+                                                        <td width="20%">
+                                                            <p>
+                                                                <strong>Centro aeioTU:</strong>
+                                                                <br />
+                                                            </p>
+                                                        </td>
+                                                        <td width="30%">
+                                                            <p>
+                                                                <span t-field="d.centro_id" />
+                                                                <br />
+                                                            </p>
+                                                        </td>
+                                                        <td width="20%">
+                                                            <p>
+                                                                <strong>Nombre del Niño:</strong>
+                                                                <br />
+                                                            </p>
+                                                        </td>
+                                                        <td width="30%">
+                                                            <p>
+                                                                <span t-field="d.nino_avan_id" />
+                                                                <br />
+                                                            </p>
+                                                        </td>
+                                                    </tr>
+                                                    <tr style="text-align: left">
+                                                        <td width="20%">
+                                                            <p>
+                                                                <strong>Mes:</strong>
+                                                                <br />
+                                                            </p>
+                                                        </td>
+                                                        <td width="30%">
+                                                            <p>
+                                                                <span t-field="d.mes" />
+                                                                <br />
+                                                            </p>
+                                                        </td>
+                                                        <td width="20%">
+                                                            <p>
+                                                                <strong>Nivel:</strong>
+                                                                <br />
+                                                            </p>
+                                                        </td>
+                                                        <td width="30%">
+                                                            <p>
+                                                                <span t-field="d.nivel" />
+                                                                <br />
+                                                            </p>
+                                                        </td>
+                                                    </tr>
+                                                    <tr style="text-align: left">
+                                                        <td width="20%">
+                                                            <p>
+                                                                <strong>Maestros:</strong>
+                                                            </p>
+                                                        </td>
+                                                        <td colspan="3" width="80%">
+                                                            <p><span t-field="d.maestro1" /> - <span
+                                                                    t-field="d.maestro2" /></p>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                                <br />
+                                                <br />
+                                                <p
+                                                    style="text-align: justify">Realice una
+                                                    reflexión
+                                                    pedagógica sobre el desarrollo del niño,
+                                                    realizando
+                                                    una
+                                                    especificación del proceso en cada dimensión.
+                                                </p>
+                                                <br />
+                                                <div
+                                                    style="margin: 0 0 4% 0;">
+                                                    <p
+                                                        style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 14px">
+                                                        DIMENSIÓN COGNITIVA
+                                                    </p>
+                                                    <table
+                                                        style="width:100%; border: 1pt solid #ea5b0b; border-collapse:separate; border-radius:13pt;">
+                                                        <tr>
+                                                            <td>
+                                                                <p class="text-justify m-3">
+                                                                    <span t-field="d.dim_cognitiva" />
+                                                                </p>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                                <div
+                                                    style="margin: 0 0 4% 0;">
+                                                    <p
+                                                        style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 14px">
+                                                        DIMENSIÓN COMUNICATIVA
+                                                    </p>
+                                                    <table
+                                                        style="width:100%; border: 1pt solid #ea5b0b; border-collapse:separate; border-radius:15pt;">
+                                                        <tr>
+                                                            <td>
+                                                                <p class="text-justify m-3">
+                                                                    <span
+                                                                        t-field="d.dim_comunicativa" />
+                                                                </p>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                                <div
+                                                    style="margin: 0 0 4% 0;">
+                                                    <p
+                                                        style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 14px">
+                                                        DIMENSIÓN SOCIO AFECTIVA
+                                                    </p>
+                                                    <table
+                                                        style="width:100%; border: 1pt solid #ea5b0b; border-collapse:separate; border-radius:15pt;">
+                                                        <tr>
+                                                            <td>
+                                                                <p class="text-justify m-3">
+                                                                    <span
+                                                                        t-field="d.dim_socio_afectiva" />
+                                                                </p>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                                <div
+                                                    style="margin: 0 0 4% 0;">
+                                                    <p
+                                                        style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 14px">
+                                                        DIMENSIÓN CREATIVA
+                                                    </p>
+                                                    <table
+                                                        style="width:100%; border: 1pt solid #ea5b0b; border-collapse:separate; border-radius:15pt;">
+                                                        <tr>
+                                                            <td>
+                                                                <p class="text-justify m-3">
+                                                                    <span t-field="d.dim_creativa" />
+                                                                </p>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                                <div
+                                                    style="margin: 0 0 4% 0;">
+                                                    <p
+                                                        style="color: #ea5b0b; font-family: sans-serif; font-weight: bold; text-align: center; font-size: 14px">
+                                                        DIMENSIÓN CORPORAL
+                                                    </p>
+                                                    <table
+                                                        style="width:100%; border: 1pt solid #ea5b0b; border-collapse:separate; border-radius:15pt;">
+                                                        <tr>
+                                                            <td>
+                                                                <p class="text-justify m-3">
+                                                                    <span t-field="d.dim_corporal" />
+                                                                </p>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                                <div
+                                                    class="actions"
+                                                    style="display: flex; justify-content: center; padding: 40px;">
+                                                    <a
+                                                        target="_blank"
+                                                        t-attf-href="/my/children/#{child.id}/download_report/#{d._name}/#{d.id}"
+                                                        class="btn btn-primary" role="button">Descargar
+                                                        Avance</a>
+                                                </div>
+                                            </div>
+
+
+                                        </t>
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane fade" id="alertas" role="tabpanel"
+                                    aria-labelledby="alertas-tab">
+
+                                    <div class="ratings-container">
+                                        <div t-if="not alertas" class="text-center">
+                                            <p>No hay alertas configuradas para este niño.</p>
+                                        </div>
+                                        <t t-foreach="alertas" t-as="d">
+                                            <h3
+                                                class="dimension-header semi-bold pointer">
+                                                <t t-esc="'Alerta' + ' - ' + d.estado_alerta" />
+                                                <t
+                                                    t-esc="d.fecha_alerta if d.estado_alerta == 'Abierto' else d.fecha_cierre" />
+                                            </h3>
+
+
+                                            <div class="dimension-content">
+                                                <header>
+                                                    <style>
+                                                        .alerta{
+                                                        table, th, td { border: 1px solid black;
+                                                        border-collapse: collapse;
+                                                        margin: 5px;
+                                                        padding: 5px
+                                                        }
+                                                        th { text-align: center; border-collapse:
+                                                        collapse;
+                                                        color: #ea5b0b;
+                                                        font-family:
+                                                        sans-serif; font-weight: bold;
+                                                        font-size: 14px
+                                                        }
+                                                        td { text-align: center; border-collapse:
+                                                        collapse;
+                                                        font-family:
+                                                        sans-serif; font-size: 14px
+                                                        }
+                                                        p{ text-align: justify ; font-size: 14px
+                                                        }
+                                                        p1 { color: #ec5c0c; font-family:'cambria';
+                                                        font-weight: bold;
+                                                        text-align: center
+                                                        }
+                                                        }
+                                                    </style>
+                                                </header>
+                                                <div class="alerta">
+                                                    <t t-if="d.estado_alerta == 'Abierto'">
+                                                        <div align="left">
+                                                            <img
+                                                                src='/conectu_ninos/static/src/img/header_alertas.png'
+                                                                width="100%" />
+                                                        </div>
+                                                        <br />
+                                                        <p>Para detectar una alerta en el desarrollo
+                                                            tenga
+                                                            en cuenta la edad
+                                                            del niño, su
+                                                            situación
+                                                            contextual e historia familiar, además
+                                                            tenga
+                                                            presente el proceso
+                                                            del niño en
+                                                            relación
+                                                            con los objetivos de aprendizaje.
+                                                        </p>
+                                                        <br />
+                                                        <p>
+                                                            <p1>Centro aeioTU:</p1>
+                                                            <span
+                                                                t-field="d.nino_alerta_id.school_id" />
+                                                        </p>
+                                                        <p>
+                                                            <p1>Fecha:</p1>
+                                                            <span t-field="d.fecha_alerta" />
+                                                        </p>
+                                                        <p>
+                                                            <p1>Maestros:</p1>
+                                                    <span
+                                                                t-field="d.nino_alerta_id.maestro1" />
+                                                            - <span
+                                                                t-field="d.nino_alerta_id.maestro2" />
+                                                        </p>
+                                                        <p>
+                                                            <p1>Profesional Equipo Psicosocial:</p1>
+                                                            <span t-field="d.profesional" />
+                                                        </p>
+
+                                                        <br />
+                                                        <table style="width:100%" class="mb-0">
+                                                            <tr>
+                                                                <td>
+                                                                    <p>
+                                                                        <b>Nivel:</b>
+                                                                        <span
+                                                                            t-field="d.nino_alerta_id.formato_nivel" />
+                                                                    </p>
+                                                                </td>
+                                                                <td colspan="3">
+                                                                    <p>
+                                                                        <b>Nombres y Apellidos:</b>
+                                                                        <span
+                                                                            t-field="d.nino_alerta_id" />
+                                                                    </p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>
+                                                                        <b>Edad:</b>
+                                                                        <span
+                                                                            t-field="d.nino_alerta_id.edad_string" />
+                                                                    </p>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <p>
+                                                                    <th colspan="5">Alerta en el
+                                                                        desarrollo</th>
+                                                                </p>
+                                                            </tr>
+                                                            <tr>
+                                                                <td align="center" width="20%">
+                                                                    Comunicativa</td>
+                                                                <td align="center" width="20%">
+                                                                    Corporal</td>
+                                                                <td align="center" width="20%">
+                                                                    Socio-afectiva</td>
+                                                                <td align="center" width="20%">
+                                                                    Cognitiva</td>
+                                                                <td align="center" width="20%">
+                                                                    Creativa</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td align="center" height="20px">
+                                                                    <span
+                                                                        t-if="d.alerta_comunicativa">
+                                                                        <svg
+                                                                            xmlns="http://www.w3.org/2000/svg"
+                                                                            width="16"
+                                                                            height="16"
+                                                                            fill="currentColor"
+                                                                            class="bi bi-check"
+                                                                            viewBox="0 0 16 16">
+                                                                            <path
+                                                                                d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z" />
+                                                                        </svg>
+                                                                    </span>
+                                                                </td>
+                                                                <td align="center" height="20px">
+                                                                    <span t-if="d.alerta_corporal">
+                                                                        <svg
+                                                                            xmlns="http://www.w3.org/2000/svg"
+                                                                            width="16"
+                                                                            height="16"
+                                                                            fill="currentColor"
+                                                                            class="bi bi-check"
+                                                                            viewBox="0 0 16 16">
+                                                                            <path
+                                                                                d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z" />
+                                                                        </svg>
+                                                                    </span>
+                                                                </td>
+                                                                <td align="center" height="20px">
+                                                                    <span
+                                                                        t-if="d.alerta_socioafectiva">
+                                                                        <svg
+                                                                            xmlns="http://www.w3.org/2000/svg"
+                                                                            width="16"
+                                                                            height="16"
+                                                                            fill="currentColor"
+                                                                            class="bi bi-check"
+                                                                            viewBox="0 0 16 16">
+                                                                            <path
+                                                                                d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z" />
+                                                                        </svg>
+                                                                    </span>
+                                                                </td>
+                                                                <td align="center" height="20px">
+                                                                    <span t-if="d.alerta_cognitiva">
+                                                                        <svg
+                                                                            xmlns="http://www.w3.org/2000/svg"
+                                                                            width="16"
+                                                                            height="16"
+                                                                            fill="currentColor"
+                                                                            class="bi bi-check"
+                                                                            viewBox="0 0 16 16">
+                                                                            <path
+                                                                                d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z" />
+                                                                        </svg>
+                                                                    </span>
+                                                                </td>
+                                                                <td align="center" height="20px">
+                                                                    <span t-if="d.alerta_creativa">
+                                                                        <svg
+                                                                            xmlns="http://www.w3.org/2000/svg"
+                                                                            width="16"
+                                                                            height="16"
+                                                                            fill="currentColor"
+                                                                            class="bi bi-check"
+                                                                            viewBox="0 0 16 16">
+                                                                            <path
+                                                                                d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z" />
+                                                                        </svg>
+                                                                    </span>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                        <table class="my-0" width="100%">
+                                                            <tr>
+                                                                <th>Descripcion Alerta en el
+                                                                    desarrollo</th>
+                                                                <th>Estrategias de Apoyo pedagógico</th>
+                                                            </tr>
+                                                            <div style="page-break-before: avoid;" />
+                                                            <tr>
+                                                                <td width="50%">
+                                                                    <p>
+                                                                        <span
+                                                                            t-field="d.descripcion" />
+                                                                    </p>
+                                                                </td>
+                                                                <td width="50%">
+                                                                    <p>
+                                                                        <span t-field="d.estrategia" />
+                                                                    </p>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                        <p>*Las experiencias deben estar pensadas
+                                                            desde
+                                                            el
+                                                            reconocimiento de
+                                                            la diversidad de
+                                                            caracteristicas de los niños de su
+                                                            grupo, en
+                                                            donde TODOS
+                                                            participen en la
+                                                            construcción
+                                                            de aprendizajes.
+                                                        </p>
+                                                    </t>
+
+                                                    <t t-if="d.estado_alerta == 'Cerrado'">
+                                                        <div align="left">
+                                                            <img
+                                                                src='/conectu_ninos/static/src/img/header_cierre_alerta.png'
+                                                                width="100%" />
+                                                        </div>
+                                                        <br />
+                                                        <br />
+                                                        <table style="width:100%">
+                                                            <tr>
+                                                                <td>
+                                                                    <p>
+                                                                        <b>Centro aeioTU:</b>
+                                                                        <span
+                                                                            t-field="d.nino_alerta_id.school_id" />
+                                                                    </p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>
+                                                                        <b>Fecha:</b>
+                                                                        <span
+                                                                            t-field="d.fecha_cierre" />
+                                                                    </p>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    <p>
+                                                                        <b>Nombre del niño:</b>
+                                                                        <span
+                                                                            t-field="d.nino_alerta_id" />
+                                                                    </p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>
+                                                                        <b>Grupo:</b>
+                                                                        <span
+                                                                            t-field="d.nino_alerta_id.grupo_id" />
+                                                                    </p>
+                                                                </td>
+                                                            </tr>
+                                                            <tr height="70">
+                                                                <td>
+                                                                    <p>
+                                                                        <b>Nombre de la persona que
+                                                                            asiste a
+                                                                            la sesión de
+                                                                            cierre:</b>
+                                                                        <br />
+                                                                        <span
+                                                                            t-field="d.quien_asistio" />
+                                                                    </p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>
+                                                                        <b>Parentesco:</b>
+                                                                        <span
+                                                                            t-field="d.parentesco_asistente" />
+                                                                    </p>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                        <br />
+                                                        <br />
+                                                        <table style="width:100%">
+                                                            <tr>
+                                                                <td width="30%">N° de seguimientos</td>
+                                                                <td width="4%">
+                                                                    <span t-field="d.n_seguimientos" />
+                                                                </td>
+                                                                <td width="30%">N° de inasistencias</td>
+                                                                <td width="3%">
+                                                                    <span t-field="d.n_inasistencia" />
+                                                                </td>
+                                                                <td width="30%">N° de sesiones
+                                                                    realizadas</td>
+                                                                <td width="3%">
+                                                                    <span t-field="d.n_sesiones" />
+                                                                </td>
+                                                            </tr>
+                                                            <tr style="height: 8px">
+                                                                <th
+                                                                    style="background-color: #f49444;"
+                                                                    align="center"
+                                                                    colspan="6">
+                                                                    <p
+                                                                        style="text-align: center; color: black;">RESUMEN
+                                                                        DEL
+                                                                        PROCESO</p>
+                                                                </th>
+                                                            </tr>
+                                                            <tr>
+                                                                <td colspan="6" height="100"
+                                                                    valign="top">
+                                                                    <p>
+                                                                        <span t-field="d.resumen" />
+                                                                    </p>
+                                                                </td>
+                                                            </tr>
+                                                            <tr height="8px">
+                                                                <th
+                                                                    style="background-color: #f49444"
+                                                                    align="center"
+                                                                    colspan="6">
+                                                                    <p
+                                                                        style="text-align: center; color: black;">EVALUACIÓN
+                                                                        DE LOS RESULTADO DEL PROCESO</p>
+                                                                </th>
+                                                            </tr>
+                                                            <tr>
+                                                                <td colspan="6" height="100"
+                                                                    valign="top">
+                                                                    <p>
+                                                                        <span t-field="d.evaluacion" />
+                                                                    </p>
+                                                                </td>
+                                                            </tr>
+                                                            <tr height="8px">
+                                                                <th
+                                                                    style="background-color: #f49444"
+                                                                    align="center"
+                                                                    colspan="6">
+                                                                    <p
+                                                                        style="text-align: center; color: black;">MOTIVO
+                                                                        DEL
+                                                                        CIERRE DEL PROCESO</p>
+                                                                </th>
+                                                            </tr>
+                                                            <tr>
+                                                                <td colspan="6" height="100"
+                                                                    valign="top">
+                                                                    <p>
+                                                                        <span t-field="d.motivo" />
+                                                                    </p>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                    </t>
+                                                    <div style="page-break-before: always;" />
+                                                </div>
+                                                <div class="actions"
+                                                    style="display: flex; justify-content: center; padding: 40px;">
+                                                    <a
+                                                        target="_blank"
+                                                        t-attf-href="/my/children/#{child.id}/download_report/#{d._name}/#{d.id}"
+                                                        class="btn btn-primary" role="button">Descargar
+                                                        Informe</a>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane fade" id="tamizaje" role="tabpanel"
+                                    aria-labelledby="tamizaje-tab">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Fecha</th>
+                                                <th>Edad</th>
+                                                <th>Peso</th>
+                                                <th>Talla</th>
+                                                <th>Resultado</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-if="child.estado_nutricional">
+                                                <t t-foreach="child.estado_nutricional" t-as="line">
+                                                    <tr>
+                                                        <td>
+                                                            <span t-field="line.fecha" />
+                                                        </td>
+                                                        <td>
+                                                            <span t-field="line.edad" />
+                                                        </td>
+                                                        <td>
+                                                            <span t-field="line.peso" />
+                                                        </td>
+                                                        <td>
+                                                            <span t-field="line.talla" />
+                                                        </td>
+                                                        <td>
+                                                            <span t-field="line.resultado" />
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </t>
+                                            <t t-else="">
+                                                <tr>
+                                                    <td colspan="5" class="text-center">
+                                                        No hay registros de tamizaje.
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="tab-pane fade" id="historial" role="tabpanel"
+                                    aria-labelledby="historial-tab">
+                                    <div class="js_calendar" t-att-data-child="child">
+
+                                        <div id="calendar"></div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- chatter -->
+                    <div id="child_communication" class="mt-4">
+                        <h2>Historial de Mensajes</h2>
+                        <t t-call="portal.message_thread">
+                            <t t-set="object" t-value="child" />
+                        </t>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="alert alert-info" role="alert">
+                        <i class="bi bi-info-circle me-2"></i> No se encontró el niño. </div>
+                </t>
+            </div>
+        </t>
+        <script type="text/javascript" src="/web/static/lib/jquery/jquery.js"></script>
+        <script defer="true" type="text/javascript"
+            src="/conectu_ninos_portal/static/src/js/upload_document.js" />
+        <script defer="true" type="text/javascript"
+            src="/web_widget_plotly_chart/static/src/lib/plotly/plotly-2.7.0.min.js" />
+
+    </template>
+</odoo>

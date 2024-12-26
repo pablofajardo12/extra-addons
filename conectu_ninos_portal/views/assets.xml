@@ -11,6 +11,9 @@
     <template id="assets_frontend" name="add_javascript assets" inherit_id="web.assets_frontend">
         <xpath expr="." position="inside">
             <script type="text/javascript" src="/conectu_ninos_portal/static/src/js/asistencia.js"/>
+            <link rel="stylesheet" type="text/scss" href="/conectu_ninos_portal/static/src/css/portal_layout.css"/>
+            <link rel="stylesheet" type="text/scss" href="/conectu_ninos_portal/static/src/css/ninos_portal.css"/>
+            <script type="text/javascript" src="/conectu_ninos_portal/static/src/js/ninos_portal.js"/>
         </xpath>
     </template>
 </odoo>
