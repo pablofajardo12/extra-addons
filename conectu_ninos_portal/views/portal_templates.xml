@@ -199,7 +199,8 @@
                             <div class="card col-3">
                                 <!-- Imagen de la galería, verificando si tiene imagen -->
                                 <t t-if="item['image']">
-                                    <img  class="" t-attf-src="data:image/png;base64,{{item['image']}}"
+                                    <img class=""
+                                        t-attf-src="data:image/png;base64,{{item['image']}}"
                                         alt="Gallery Image" />
                                 </t>
                                 <div class="card__content">
@@ -229,6 +230,7 @@
     </template>
 
     <template id="portal_my_children" name="My Children">
+        <script src="https://cdn.tailwindcss.com"></script>
         <t t-call="portal.portal_layout">
             <t t-set="breadcrumbs_searchbar" t-value="{'step': 1}" />
 
@@ -241,48 +243,52 @@
             </t>
 
             <div class="container">
-                <h1>Mis Niños</h1>
                 <t t-if="not children">
                     <p>No se encontraron niños asociados a tu cuenta.</p>
                 </t>
                 <t t-else="">
-                    <div class="list-group">
+                    <div class="grid gap-4 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
                         <t t-foreach="children" t-as="child">
+                            <t t-if="child.foto" t-set="avatar_source"
+                                t-value="image_data_uri(child.foto)" />
+                            <t t-elif="not child.foto and child.sexo == 'Masculino'"
+                                t-set="avatar_source"
+                                t-value="'/conectu_ninos_portal/static/src/img/nino.png'" />
+                            <t t-elif="not child.foto and child.sexo == 'Femenino'"
+                                t-set="avatar_source"
+                                t-value="'/conectu_ninos_portal/static/src/img/nina.png'" />
+                            <t t-else="" t-set="avatar_source"
+                                t-value="'/base/static/img/avatar_grey.png'" />
+
+                            <!-- Imagen del niño -->
 
 
-                            <div class="list-card-ninos d-flex align-items-center mb-3">
-                                <!-- Determinar la fuente de la imagen -->
-                                <t t-if="child.foto" t-set="avatar_source"
-                                    t-value="image_data_uri(child.foto)" />
-                                <t t-elif="not child.foto and child.sexo == 'Masculino'"
-                                    t-set="avatar_source"
-                                    t-value="'/conectu_ninos_portal/static/src/img/nino.png'" />
-                                <t t-elif="not child.foto and child.sexo == 'Femenino'"
-                                    t-set="avatar_source"
-                                    t-value="'/conectu_ninos_portal/static/src/img/nina.png'" />
-                                <t t-else="" t-set="avatar_source"
-                                    t-value="'/base/static/img/avatar_grey.png'" />
+                            <div
+                                class="rounded-xl border bg-card text-card-foreground shadow p-6 hover:shadow-lg transition-shadow">
+                                <a t-attf-href="/my/children/#{child.id}" class="block">
+                                    <div class="flex items-center gap-4">
+                                        <img t-att-src="avatar_source"
+                                            class="card-img-top card-img-nino img-fluid rounded-circle me-3"
+                                            alt="Foto del Niño" />
 
-                                <!-- Imagen del niño -->
-                                <img t-att-src="avatar_source"
-                                    class="card-img-top card-img-nino img-fluid rounded-circle me-3"
-                                    alt="Foto del Niño" />
+                                        <div>
+                                            <h3 class="font-semibold text-lg text-gray-900"
+                                                t-esc="child.nombre_completo" />
 
-                                <!-- Información del niño -->
-                                <div>
-                                    <h5>
-                                        <a t-attf-href="/my/children/#{child.id}">
-                                            <t t-esc="child.nombre_completo" />
-                                        </a>
-                                    </h5>
-                                    <p class="mb-0">
-                                        <strong>Centro:</strong>
-                                        <t t-esc="child.school_id.name" />
-                                        <br />
-                                        <strong>Grupo:</strong>
-                                        <t t-esc="child.grupo_id.name" />
-                                    </p>
-                                </div>
+                                            <div class="flex gap-2 mt-1 flex-wrap">
+                                                <div
+                                                    class="inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80"
+                                                    t-esc="child.grupo_id.name" />
+
+                                                <div
+                                                    class="inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-foreground">
+                                                    Sede: <t
+                                                        t-esc="child.school_id.name" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
                             </div>
                         </t>
                     </div>
