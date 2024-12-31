@@ -1,23 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo> 
+<odoo>
 
-  
-    <template id="sidebar_menu_portal" >
-        
-            <style>
-                /* ocultamos footer y header */
-                header, footer {
-                    display:none;
-                }
-                
-            </style>
-            <aside class="sidebar active">
-                <div class="sidebar-header">
-                    <img src="/conectu_ninos_portal/static/src/img/CONECTU.png" />
-                </div>
-                <nav>
-                    <ul class="nav-list">
-                        <!--<li class="has-submenu">
+
+    <template id="sidebar_menu_portal">
+
+        <style>
+            /* ocultamos footer y header */
+            header, footer {
+            display:none;
+            }
+
+        </style>
+        <aside class="sidebar active">
+            <div class="sidebar-header">
+                <img src="/conectu_ninos_portal/static/src/img/CONECTU.png" />
+            </div>
+            <nav>
+                <ul class="nav-list">
+                    <!--<li
+                    class="has-submenu">
                             <a href="/my/children" class="menu-toggle">Hijos</a>
                                 En caso de que se agreguen mas categorias
                             <ul class="submenu">
@@ -29,56 +30,83 @@
                                 <li><a href="/my/children/categoria6">Categoría 6</a></li>
                             </ul>
                         </li>-->
-                        <li t-attf-class="nav-item {{'active' if page_name == 'home' else ''}}">
-                            <a href="/my">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M4 21V9l8-6l8 6v12h-6v-7h-4v7z"/></svg>
-                                Inicio
-                            </a>
-                        </li>
+                    <li t-attf-class="nav-item {{'active' if page_name == 'home' else ''}}">
+                        <a href="/my">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"
+                                viewBox="0 0 24 24">
+                                <path fill="currentColor" d="M4 21V9l8-6l8 6v12h-6v-7h-4v7z" />
+                            </svg>
+                            Inicio </a>
+                    </li>
 
-                        <li t-attf-class="nav-item {{'active' if page_name == 'children' else ''}}">
-                            <a href="/my/children">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 48 48"><g fill="currentColor"><path d="M17.8 13.734a3.734 3.734 0 1 1-7.466 0a3.734 3.734 0 0 1 7.467 0"/><path fill-rule="evenodd" d="M9.696 25.995a2 2 0 0 1-3.392-2.12l.004-.006l.007-.011l.024-.038a20 20 0 0 1 .391-.593a25 25 0 0 1 1.022-1.4c.399-.504.889-1.073 1.407-1.535c.259-.231.571-.477.924-.675c.332-.186.851-.416 1.486-.416h4.996c.635 0 1.154.23 1.487.416c.352.198.665.444.923.675c.518.462 1.009 1.031 1.407 1.536a25 25 0 0 1 1.413 1.992l.025.038l.007.01l.003.006s-.035-.054 0 0a2 2 0 0 1-3.391 2.121l-.003-.004l-.016-.025l-.152-.235v2.484l.723 7.595a2 2 0 0 1-3.97.473L14 29.143l-1.02 7.14a2 2 0 0 1-3.971-.473l.84-8.81h.018v-1.27l-.153.236l-.015.025z" clip-rule="evenodd"/><path d="M37.8 13.733a3.733 3.733 0 1 1-7.467 0a3.733 3.733 0 0 1 7.467 0"/><path fill-rule="evenodd" d="M29.701 25.785a2 2 0 0 1-3.402-2.103l.003-.006l.008-.011l.023-.038l.085-.134a26 26 0 0 1 1.313-1.858c.394-.504.88-1.074 1.392-1.537c.257-.231.567-.479.918-.677c.33-.188.85-.421 1.488-.421h4.942c.638 0 1.158.233 1.489.42c.35.2.66.447.917.678c.513.463.998 1.033 1.392 1.537a25 25 0 0 1 1.398 1.991l.024.039l.01.017a2 2 0 0 1-3.402 2.104l-.003-.005l-.015-.025l-.066-.103a22 22 0 0 0-.399-.6c.468 2.331 1.39 5.526 1.872 7.143a.99.99 0 0 1-.738 1.26c-3.537.737-6.013.718-9.854-.014a1 1 0 0 1-.76-1.28c.505-1.624 1.444-4.786 1.889-7.168a24 24 0 0 0-.506.762l-.015.025zm-.101 9.367V36.5a1.5 1.5 0 0 0 2.948.39l.395-1.464a36 36 0 0 1-3.343-.274m5.655.27l.397 1.469A1.5 1.5 0 0 0 38.6 36.5v-1.362a38 38 0 0 1-3.345.283" clip-rule="evenodd"/></g></svg>
-                                Hijos
-                            </a>
-                        </li>
-                        <li t-attf-class="nav-item {{'active' if page_name == 'events' else ''}}">
-                            <a href="/events">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M5 22q-.825 0-1.412-.587T3 20V6q0-.825.588-1.412T5 4h1V2h2v2h8V2h2v2h1q.825 0 1.413.588T21 6v14q0 .825-.587 1.413T19 22zm0-2h14V10H5z"/></svg>
-                                Eventos
-                            </a>
-                        </li>
-                        <li t-attf-class="nav-item {{'active' if page_name == 'teachers' else ''}}">
-                            <a href="/my/teachers">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 256 256"><path fill="currentColor" d="M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h13.39a8 8 0 0 0 7.23-4.57a48 48 0 0 1 86.76 0a8 8 0 0 0 7.23 4.57H216a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16M104 168a32 32 0 1 1 32-32a32 32 0 0 1-32 32m112 32h-56.57a64 64 0 0 0-13.16-16H192a8 8 0 0 0 8-8V80a8 8 0 0 0-8-8H64a8 8 0 0 0-8 8v96a8 8 0 0 0 6 7.75A63.7 63.7 0 0 0 48.57 200H40V56h176Z"/></svg>
-                                Profesores
-                            </a>
-                        </li>
-                        <li t-attf-class="nav-item {{'active' if page_name == 'messages' else ''}}">
-                            <a href="/my/messages">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M11.953 2.25c-2.317 0-4.118 0-5.52.15c-1.418.153-2.541.47-3.437 1.186c-.92.736-1.35 1.693-1.553 2.9c-.193 1.152-.193 2.618-.193 4.446v.183c0 1.782 0 3.015.2 3.934c.108.495.278.925.545 1.323c.264.392.6.722 1.001 1.042c.631.505 1.375.81 2.254 1V21a.75.75 0 0 0 1.123.65c.586-.335 1.105-.7 1.58-1.044l.304-.221a22 22 0 0 1 1.036-.73c.844-.548 1.65-.905 2.707-.905h.047c2.317 0 4.118 0 5.52-.15c1.418-.153 2.541-.47 3.437-1.186c.4-.32.737-.65 1-1.042c.268-.398.438-.828.546-1.323c.2-.919.2-2.152.2-3.934v-.183c0-1.828 0-3.294-.193-4.445c-.203-1.208-.633-2.165-1.553-2.901c-.896-.717-2.019-1.033-3.437-1.185c-1.402-.151-3.203-.151-5.52-.151z"/></svg>
-                                Mensajes
-                            </a>
-                        </li>
-                        <li t-attf-class="nav-item {{'active' if page_name == 'invoice' else ''}}">
-                            <a href="/my/invoices">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 512 512"><path fill="currentColor" fill-rule="evenodd" d="M256 42.667c117.61 0 213.334 95.723 213.334 213.333S373.61 469.334 256 469.334S42.667 373.61 42.667 256S138.39 42.667 256 42.667m0 42.667c-94.458 0-170.666 76.208-170.666 170.666c0 94.46 76.208 170.667 170.666 170.667c94.46 0 170.667-76.208 170.667-170.667c0-94.458-76.208-170.666-170.667-170.666m0 229.376c15.238 0 26.667 11.264 26.667 26.624S271.238 367.958 256 367.958c-15.584 0-26.666-11.264-26.666-26.966c0-15.018 11.428-26.282 26.666-26.282M277.334 128v149.334h-42.667V128z"/></svg>
-                                Facturas
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
-                
-            </aside>
-        
+                    <li t-attf-class="nav-item {{'active' if page_name == 'children' else ''}}">
+                        <a href="/my/children">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"
+                                viewBox="0 0 48 48">
+                                <g fill="currentColor">
+                                    <path
+                                        d="M17.8 13.734a3.734 3.734 0 1 1-7.466 0a3.734 3.734 0 0 1 7.467 0" />
+                                    <path fill-rule="evenodd"
+                                        d="M9.696 25.995a2 2 0 0 1-3.392-2.12l.004-.006l.007-.011l.024-.038a20 20 0 0 1 .391-.593a25 25 0 0 1 1.022-1.4c.399-.504.889-1.073 1.407-1.535c.259-.231.571-.477.924-.675c.332-.186.851-.416 1.486-.416h4.996c.635 0 1.154.23 1.487.416c.352.198.665.444.923.675c.518.462 1.009 1.031 1.407 1.536a25 25 0 0 1 1.413 1.992l.025.038l.007.01l.003.006s-.035-.054 0 0a2 2 0 0 1-3.391 2.121l-.003-.004l-.016-.025l-.152-.235v2.484l.723 7.595a2 2 0 0 1-3.97.473L14 29.143l-1.02 7.14a2 2 0 0 1-3.971-.473l.84-8.81h.018v-1.27l-.153.236l-.015.025z"
+                                        clip-rule="evenodd" />
+                                    <path
+                                        d="M37.8 13.733a3.733 3.733 0 1 1-7.467 0a3.733 3.733 0 0 1 7.467 0" />
+                                    <path fill-rule="evenodd"
+                                        d="M29.701 25.785a2 2 0 0 1-3.402-2.103l.003-.006l.008-.011l.023-.038l.085-.134a26 26 0 0 1 1.313-1.858c.394-.504.88-1.074 1.392-1.537c.257-.231.567-.479.918-.677c.33-.188.85-.421 1.488-.421h4.942c.638 0 1.158.233 1.489.42c.35.2.66.447.917.678c.513.463.998 1.033 1.392 1.537a25 25 0 0 1 1.398 1.991l.024.039l.01.017a2 2 0 0 1-3.402 2.104l-.003-.005l-.015-.025l-.066-.103a22 22 0 0 0-.399-.6c.468 2.331 1.39 5.526 1.872 7.143a.99.99 0 0 1-.738 1.26c-3.537.737-6.013.718-9.854-.014a1 1 0 0 1-.76-1.28c.505-1.624 1.444-4.786 1.889-7.168a24 24 0 0 0-.506.762l-.015.025zm-.101 9.367V36.5a1.5 1.5 0 0 0 2.948.39l.395-1.464a36 36 0 0 1-3.343-.274m5.655.27l.397 1.469A1.5 1.5 0 0 0 38.6 36.5v-1.362a38 38 0 0 1-3.345.283"
+                                        clip-rule="evenodd" />
+                                </g>
+                            </svg>
+                            Hijos </a>
+                    </li>
+                    <li t-attf-class="nav-item {{'active' if page_name == 'events' else ''}}">
+                        <a href="/events">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"
+                                viewBox="0 0 24 24">
+                                <path fill="currentColor"
+                                    d="M5 22q-.825 0-1.412-.587T3 20V6q0-.825.588-1.412T5 4h1V2h2v2h8V2h2v2h1q.825 0 1.413.588T21 6v14q0 .825-.587 1.413T19 22zm0-2h14V10H5z" />
+                            </svg>
+                            Eventos </a>
+                    </li>
+                    <li t-attf-class="nav-item {{'active' if page_name == 'teachers' else ''}}">
+                        <a href="/my/teachers">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"
+                                viewBox="0 0 256 256">
+                                <path fill="currentColor"
+                                    d="M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h13.39a8 8 0 0 0 7.23-4.57a48 48 0 0 1 86.76 0a8 8 0 0 0 7.23 4.57H216a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16M104 168a32 32 0 1 1 32-32a32 32 0 0 1-32 32m112 32h-56.57a64 64 0 0 0-13.16-16H192a8 8 0 0 0 8-8V80a8 8 0 0 0-8-8H64a8 8 0 0 0-8 8v96a8 8 0 0 0 6 7.75A63.7 63.7 0 0 0 48.57 200H40V56h176Z" />
+                            </svg>
+                            Profesores </a>
+                    </li>
+                    <li t-attf-class="nav-item {{'active' if page_name == 'messages' else ''}}">
+                        <a href="/my/messages">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"
+                                viewBox="0 0 24 24">
+                                <path fill="currentColor"
+                                    d="M11.953 2.25c-2.317 0-4.118 0-5.52.15c-1.418.153-2.541.47-3.437 1.186c-.92.736-1.35 1.693-1.553 2.9c-.193 1.152-.193 2.618-.193 4.446v.183c0 1.782 0 3.015.2 3.934c.108.495.278.925.545 1.323c.264.392.6.722 1.001 1.042c.631.505 1.375.81 2.254 1V21a.75.75 0 0 0 1.123.65c.586-.335 1.105-.7 1.58-1.044l.304-.221a22 22 0 0 1 1.036-.73c.844-.548 1.65-.905 2.707-.905h.047c2.317 0 4.118 0 5.52-.15c1.418-.153 2.541-.47 3.437-1.186c.4-.32.737-.65 1-1.042c.268-.398.438-.828.546-1.323c.2-.919.2-2.152.2-3.934v-.183c0-1.828 0-3.294-.193-4.445c-.203-1.208-.633-2.165-1.553-2.901c-.896-.717-2.019-1.033-3.437-1.185c-1.402-.151-3.203-.151-5.52-.151z" />
+                            </svg>
+                            Mensajes </a>
+                    </li>
+                    <li t-attf-class="nav-item {{'active' if page_name == 'invoice' else ''}}">
+                        <a href="/my/invoices">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"
+                                viewBox="0 0 512 512">
+                                <path fill="currentColor" fill-rule="evenodd"
+                                    d="M256 42.667c117.61 0 213.334 95.723 213.334 213.333S373.61 469.334 256 469.334S42.667 373.61 42.667 256S138.39 42.667 256 42.667m0 42.667c-94.458 0-170.666 76.208-170.666 170.666c0 94.46 76.208 170.667 170.666 170.667c94.46 0 170.667-76.208 170.667-170.667c0-94.458-76.208-170.666-170.667-170.666m0 229.376c15.238 0 26.667 11.264 26.667 26.624S271.238 367.958 256 367.958c-15.584 0-26.666-11.264-26.666-26.966c0-15.018 11.428-26.282 26.666-26.282M277.334 128v149.334h-42.667V128z" />
+                            </svg>
+                            Facturas </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </aside>
+
     </template>
-      
+
     <template id="conectu_portal_layout" inherit_id="portal.portal_layout">
         <xpath expr="//t[@t-call='portal.frontend_layout']" position="replace">
-            <t t-set="is_portal" t-value="True"/>
-            <t t-set="no_header" t-value="True"/>
+            <t t-set="is_portal" t-value="True" />
+            <t t-set="no_header" t-value="True" />
             <t t-call="web.frontend_layout">
-                <t t-call="conectu_ninos_portal.sidebar_menu_portal"/>
+                <t t-call="conectu_ninos_portal.sidebar_menu_portal" />
                 <div class="container-fluid py-4">
                     <button id="hamburger_menu" class="btn_menu">
                         <span class="icon">
@@ -90,8 +118,8 @@
                         </span>
                         <span class="text">MENU</span>
                     </button>
-                    
-                    <t t-raw="0"/>
+
+                    <t t-raw="0" />
                 </div>
             </t>
         </xpath>
@@ -100,11 +128,13 @@
     <template id="portal_searchbar" inherit_id="portal.portal_searchbar">
         <xpath expr="//button[@class='navbar-toggler']//span" position="replace">
             <span class="navbar-toggler-icon small">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 512 512"><path fill="currentColor" fill-rule="evenodd" d="M256 85.333c94.256 0 170.666 76.41 170.666 170.667c0 94.256-76.41 170.666-170.666 170.666c-94.257 0-170.667-76.41-170.667-170.666c0-94.257 76.41-170.667 170.667-170.667m21.333 85.333h-42.667v64h-64v42.667h64v64h42.667v-64h64v-42.667h-64z"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 512 512">
+                    <path fill="currentColor" fill-rule="evenodd"
+                        d="M256 85.333c94.256 0 170.666 76.41 170.666 170.667c0 94.256-76.41 170.666-170.666 170.666c-94.257 0-170.667-76.41-170.667-170.666c0-94.257 76.41-170.667 170.667-170.667m21.333 85.333h-42.667v64h-64v42.667h64v64h42.667v-64h64v-42.667h-64z" />
+                </svg>
             </span>
         </xpath>
     </template>
-
 
 
     <template id="portal_layout" name="Portal layout: project menu entry"
@@ -148,18 +178,54 @@
         inherit_id="portal.portal_my_home" priority="40">
         <xpath expr="//t[@t-call='portal.portal_layout']" position="replace">
             <t t-call="conectu_ninos_portal.conectu_portal_layout">
-                <div class="o_portal_docs">
-                
+                <div class="o_portal_docs" style="display:none;"></div>
+
+                <!-- Establecer el valor de la página -->
+                <t t-set="page" t-value="request.httprequest.args.get('page', 1)" />
+
+                <!-- Contenedor de la galería de imágenes -->
+                <div class="image-gallery">
+                    <div class="container container_title">
+                        <p class="title">GALERIA</p>
+                    </div>
+                    <div class="row container_images">
+                        <!-- Llamada al método get_filtered_gallery con la página y la cantidad por
+                        página -->
+                        <t t-set="gallery_info"
+                            t-value="request.env['gallery.form'].get_filtered_gallery(page=page, per_page=10)" />
+
+                        <!-- Mostrar las imágenes de la galería -->
+                        <t t-foreach="gallery_info['gallery_data']" t-as="item">
+                            <div class="card col-3">
+                                <!-- Imagen de la galería, verificando si tiene imagen -->
+                                <t t-if="item['image']">
+                                    <img  class="" t-attf-src="data:image/png;base64,{{item['image']}}"
+                                        alt="Gallery Image" />
+                                </t>
+                                <div class="card__content">
+                                    <p class="card__title" t-esc="item['name']" />
+                                    <p class="card__description" t-esc="item['description']" />
+                                </div>
+                            </div>
+                        </t>
+
+                        <!-- Paginación -->
+                        <div class="pagination col-12">
+                            <t t-if="gallery_info['current_page'] &gt; 1">
+                                <a t-att-href="'/my?page=' + str(gallery_info['current_page'] - 1)"
+                                    class="previous">Anterior</a>
+                            </t>
+                            <span>Página <t t-esc="gallery_info['current_page']" /> de <t
+                                    t-esc="gallery_info['total_pages']" /></span>
+                            <t t-if="gallery_info['current_page'] &lt; gallery_info['total_pages']">
+                                <a t-att-href="'/my?page=' + str(gallery_info['current_page'] + 1)"
+                                    class="next">Siguiente</a>
+                            </t>
+                        </div>
+                    </div>
                 </div>
             </t>
         </xpath>
-        <!-- <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
-            <t t-call="conectu_ninos_portal.portal_docs_entry_children">
-                <t t-set="title">Niños</t>
-                <t t-set="url" t-value="'/my/children'" />
-                <t t-set="placeholder_count" t-value="'children_count'" />
-            </t>
-        </xpath> -->
     </template>
 
     <template id="portal_my_children" name="My Children">
@@ -182,19 +248,24 @@
                 <t t-else="">
                     <div class="list-group">
                         <t t-foreach="children" t-as="child">
-                        
-                        
+
+
                             <div class="list-card-ninos d-flex align-items-center mb-3">
                                 <!-- Determinar la fuente de la imagen -->
-                                <t t-if="child.foto" t-set="avatar_source" t-value="image_data_uri(child.foto)" />
-                                <t t-elif="not child.foto and child.sexo == 'Masculino'" t-set="avatar_source" 
+                                <t t-if="child.foto" t-set="avatar_source"
+                                    t-value="image_data_uri(child.foto)" />
+                                <t t-elif="not child.foto and child.sexo == 'Masculino'"
+                                    t-set="avatar_source"
                                     t-value="'/conectu_ninos_portal/static/src/img/nino.png'" />
-                                <t t-elif="not child.foto and child.sexo == 'Femenino'" t-set="avatar_source" 
+                                <t t-elif="not child.foto and child.sexo == 'Femenino'"
+                                    t-set="avatar_source"
                                     t-value="'/conectu_ninos_portal/static/src/img/nina.png'" />
-                                <t t-else="" t-set="avatar_source" t-value="'/base/static/img/avatar_grey.png'" />
+                                <t t-else="" t-set="avatar_source"
+                                    t-value="'/base/static/img/avatar_grey.png'" />
 
                                 <!-- Imagen del niño -->
-                                <img t-att-src="avatar_source" class="card-img-top card-img-nino img-fluid rounded-circle me-3" 
+                                <img t-att-src="avatar_source"
+                                    class="card-img-top card-img-nino img-fluid rounded-circle me-3"
                                     alt="Foto del Niño" />
 
                                 <!-- Información del niño -->
@@ -205,8 +276,11 @@
                                         </a>
                                     </h5>
                                     <p class="mb-0">
-                                        <strong>Centro:</strong> <t t-esc="child.school_id.name" /><br/>
-                                        <strong>Grupo:</strong> <t t-esc="child.grupo_id.name" />
+                                        <strong>Centro:</strong>
+                                        <t t-esc="child.school_id.name" />
+                                        <br />
+                                        <strong>Grupo:</strong>
+                                        <t t-esc="child.grupo_id.name" />
                                     </p>
                                 </div>
                             </div>
@@ -219,6 +293,4 @@
     </template>
 
 
-
-   
 </odoo>

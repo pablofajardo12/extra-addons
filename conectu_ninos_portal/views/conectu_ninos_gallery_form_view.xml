@@ -1,0 +1,58 @@
+<odoo>
+    <data>
+        <!-- Vista de formulario para el modelo 'gallery.form' -->
+        <record id="view_gallery_form" model="ir.ui.view">
+            <field name="name">gallery.form.view</field>
+            <field name="model">gallery.form</field>
+            <field name="arch" type="xml">
+                <form string="Formulario Galería" class="gallery_form_view"> <!-- Clase personalizada -->
+                    <group>
+                        <field name="name" placeholder="Nombre" required="1" />
+                        <field name="description" placeholder="Descripción" />
+                        <field name="groups" widget="many2many_tags" options="{'no_create': True}" />
+                        <field name="image" widget="image" class="oe_avatar" />
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vista de formulario para el modelo 'gallery.form' tipo de vista kanban -->
+        <record id="view_gallery_kanban" model="ir.ui.view">
+            <field name="name">gallery.form.view.kanban</field>
+            <field name="model">gallery.form</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile"> <!-- Clase personalizada -->
+                    <field name="name" placeholder="Nombre" required="1" />
+                    <field name="description" placeholder="Descripción" />
+                    <field name="groups" widget="many2many_tags" options="{'no_create': True}" />
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_details">
+                                <span t-esc="record.name.value" style="font-weight:700px;" />
+                                <p t-esc="record.description.value" />
+                                <field name="image" widget="image" class="oe_avatar" />
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Acción de ventana para abrir el formulario -->
+        <record id="gallery_form" model="ir.actions.act_window">
+            <field name="name">Formulario Galería</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">gallery.form</field>
+            <field name="view_mode">kanban,form</field>
+            <field name="target">current</field>
+            <field name="context">{'page': 1}</field>
+        </record>
+
+        <!-- Menú para acceder al formulario -->
+        <menuitem id="menu_gallery"
+            name="Galeria"
+            sequence="80"
+            parent="conectu_ninos.menu_conectu_ninos_root"
+            action="gallery_form" />
+    </data>
+</odoo>

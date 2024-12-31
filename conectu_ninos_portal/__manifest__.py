@@ -10,7 +10,7 @@
     'author': 'Nimbutech',
     'website': 'https://www.nimbutech.com',
     'category': 'productivity',
-    'version': '17.0.0.1',
+    'version': '14.0.0.2',
     'installable': True,
     'application': True,
     'license': 'LGPL-3',
@@ -42,6 +42,7 @@
         "views/portal_children.xml",
         "views/portal_events.xml",
         "views/portal_teachers.xml",
+        "views/conectu_ninos_gallery_form_view.xml"
     ],
     'demo': [
     ],
