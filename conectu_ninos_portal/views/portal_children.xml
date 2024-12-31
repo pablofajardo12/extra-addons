@@ -121,6 +121,27 @@
         </div>
     </template>
 
+
+    <template id="portal_my_children_breadcrumbs" name="Portal layout : sales menu entries"
+        inherit_id="portal.portal_breadcrumbs" priority="20">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'children' or children"
+                t-attf-class="breadcrumb-item #{'active ' if not sale_order else ''}">
+                <a t-if="child" t-attf-href="/my/quotes?{{ keep_query() }}">Niños</a>
+                <t t-else="">Niños</t>
+            </li>
+            <li
+                t-if="page_name == 'child' or child"
+                t-attf-class="breadcrumb-item #{'active ' if not child else ''}">
+                <a t-if="child" t-attf-href="/my/children?{{ keep_query() }}">Niños</a>
+                <t t-else="">Niños</t>
+            </li>
+            <li t-if="child" class="breadcrumb-item active">
+                <span t-field="child.nombre_completo" />
+            </li>
+        </xpath>
+    </template>
+
     <template id="portal_my_children_details" name="Detalles del Niño">
         <link rel="stylesheet"
             href="/conectu_ninos_portal/static/src/css/accordion_item.css" />
@@ -225,8 +246,10 @@
             <!-- INICIO NUVEO DISEÑO -->
             <div class="container">
                 <!-- Perfil -->
-                <div class="rounded-xl border text-card-foreground p-6 md:p-8 bg-white">
-                    <div class="flex flex-col md:flex-row gap-6 items-start md:items-center">
+                <div class="rounded-xl border text-card-foreground py-4 px-6 md:p-8 bg-white">
+                    <t t-call="portal.portal_breadcrumbs" />
+
+                    <div class="flex flex-col md:flex-row mt-4 gap-6 items-start md:items-center">
 
                         <t t-if="child.foto" t-set="avatar_source"
                             t-value="image_data_uri(child.foto)" />
