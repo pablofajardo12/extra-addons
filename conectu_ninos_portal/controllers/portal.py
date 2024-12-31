@@ -13,7 +13,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from math import pi
 from io import BytesIO
+import logging
 
+_logger = logging.getLogger(__name__)
 
 class CustomerPortal(CustomerPortal):
 
@@ -153,18 +155,17 @@ class CustomerPortal(CustomerPortal):
         return request.render("conectu_ninos_portal.portal_my_children_details", values)
 
     @http.route('/my/children/upload_document', type='http', auth="user", website=True, methods=['POST'], csrf=False)
-    def upload_document(self, child_id, linea_id, attachment, **kw):
+    def upload_document(self, linea_id, attachment, **kw):
+        print("************** linea_id", linea_id)
         try:
-            child = request.env['conectu_ninos.children'].browse(int(child_id))
             if attachment and linea_id:
-
                 # Leer el archivo UNA SOLA VEZ
                 try:
                     file_content = attachment.stream.read()
                 except AttributeError:
                     file_content = attachment.read()
 
-                # Validar el tamaño usando el contenido del archivo, no attachment.read()
+                # Validar el tamaño usando el contenido del archivo
                 max_size = 10 * 1024 * 1024  # 10MB
                 if len(file_content) > max_size:
                     return json.dumps({'error_message': 'El archivo es demasiado grande. El tamaño máximo permitido es de 10MB.'})
@@ -176,12 +177,26 @@ class CustomerPortal(CustomerPortal):
                 if not file_content:
                     return json.dumps({'error_message': 'No se ha seleccionado ningún archivo o el archivo está vacío.'})
 
+                # Buscar la línea de documento
                 linea = request.env['lineas.documentos'].browse(int(linea_id))
+                
+                # Validar que el usuario tiene acceso a esta línea
+                if not linea.exists():
+                    return json.dumps({'error_message': 'Documento no encontrado.'})
+                
+                # Verificar que el usuario tiene acceso al niño asociado a esta línea
+                if not self._children_domain():
+                    return json.dumps({'error_message': 'No tiene permiso para subir este documento.'})
+
                 vals = {}
 
-                # Pasar file_content a _create_attachment
+                # Crear el attachment usando el contenido del archivo
                 attachment_id = self._create_attachment(
-                    file_content, attachment.filename, child, linea.documento_id.name, linea=linea).id
+                    file_content, 
+                    attachment.filename, 
+                    linea.documento_id.name, 
+                    linea=linea
+                ).id
 
                 vals['attachment_id'] = attachment_id
                 vals['entregado'] = True
@@ -190,10 +205,13 @@ class CustomerPortal(CustomerPortal):
                 return json.dumps({'attachment_id': attachment_id})
 
         except Exception as e:
+            # Log el error para debugging
+            _logger.error("Error al subir documento: %s", str(e))
+            traceback.print_exc()
             return json.dumps({'error': str(e) or "Error al subir el archivo."})
 
     # Agregar file_content como argumento
-    def _create_attachment(self, file_content, filename, child, document_name, linea=None):
+    def _create_attachment(self, file_content, filename, document_name, linea=None):
         # file_content = attachment.read() # Eliminar esta línea, ya que file_content se recibe como argumento
         vals = {
             # Usar filename del argumento

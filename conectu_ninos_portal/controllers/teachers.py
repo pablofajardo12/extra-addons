@@ -25,7 +25,7 @@ class CustomerPortalExtended(CustomerPortal):
 
         return [
             ('id', 'in', maestros.ids),
-            ('active', 'in', [True, False]),
+            # ('active', 'in', [True, False]),
         ]
 
     def _prepare_home_portal_values(self, counters):
