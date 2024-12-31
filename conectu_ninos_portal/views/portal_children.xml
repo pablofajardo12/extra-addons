@@ -110,8 +110,7 @@
                                                 <line x1="12" x2="12" y1="3"
                                                     y2="15"></line>
                                             </svg>
-                                            Reemplazar
-                                            </button>
+                                            Reemplazar </button>
                                     </div>
                                 </div>
                             </div>
@@ -128,6 +127,9 @@
         <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
         <script src='fullcalendar/core/locales/es.global.js'></script>
         <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+            crossorigin="anonymous"></script>
 
         <t t-call="portal.portal_layout">
             <style>
@@ -223,110 +225,106 @@
             <!-- INICIO NUVEO DISEÑO -->
             <div class="container">
                 <!-- Perfil -->
-                <div class="profile">
+                <div class="rounded-xl border text-card-foreground p-6 md:p-8 bg-white">
+                    <div class="flex flex-col md:flex-row gap-6 items-start md:items-center">
 
-                    <div class="profile-header p-4 mb-4 w-100">
-                        <div class="row align-items-start">
-                            <t t-if="child.foto" t-set="avatar_source"
-                                t-value="image_data_uri(child.foto)" />
-                            <t
-                                t-elif="not child.foto and child.sexo == 'Masculino'"
-                                t-set="avatar_source"
-                                t-value="'/conectu_ninos_portal/static/src/img/nino.png'" />
-                            <t
-                                t-elif="not child.foto and child.sexo == 'Femenino'"
-                                t-set="avatar_source"
-                                t-value="'/conectu_ninos_portal/static/src/img/nina.png'" />
-                            <t t-else="" t-set="avatar_source"
-                                t-value="'/base/static/img/avatar_grey.png'" />
-                            <img t-att-src="avatar_source"
-                                class="profile-image"
-                                alt="Foto del Niño" />
+                        <t t-if="child.foto" t-set="avatar_source"
+                            t-value="image_data_uri(child.foto)" />
+                        <t
+                            t-elif="not child.foto and child.sexo == 'Masculino'"
+                            t-set="avatar_source"
+                            t-value="'/conectu_ninos_portal/static/src/img/nino.png'" />
+                        <t
+                            t-elif="not child.foto and child.sexo == 'Femenino'"
+                            t-set="avatar_source"
+                            t-value="'/conectu_ninos_portal/static/src/img/nina.png'" />
+                        <t t-else="" t-set="avatar_source"
+                            t-value="'/base/static/img/avatar_grey.png'" />
+                        <img t-att-src="avatar_source"
+                            class="profile-image"
+                            alt="Foto del Niño" />
 
-                            <div class="col">
-                                <h1 class="h3 mb-1" t-esc="child.nombre_completo" />
-                                <p t-esc="child.grupo_id.name" />
+                        <div class="flex-1">
+                            <h1 class="text-2xl font-bold text-gray-900"
+                                t-esc="child.nombre_completo" />
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <div
+                                    class="inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">
+                                    <t t-esc="child.grupo_id.name" />
+                                </div>
+                                <div
+                                    class="inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-foreground">Sede:
+                                    Pasadena</div>
                             </div>
                         </div>
+                    </div>
 
-                        <div class="row">
-                            <div class="col-sm-12 col-md-6 mb-3">
-                                <p>
-                                    <i class="bi bi-book me-2"></i>
-                                    <strong>Sede:</strong>
-                                    <span t-esc="child.school_id.name" />
-                                </p>
-                                <p>
-                                    <i class="bi bi-book me-2"></i>
-                                    <strong>Programa:</strong>
-                                    <span t-esc="child.formato_nivel" />
-                                </p>
-                                <p t-if="child.get_coordinator()">
-                                    <i class="bi bi-person-badge me-2"></i>
-                                    <strong>Coordinador (a):</strong>
-                                    <span t-esc="child.get_coordinator()" />
-                                </p>
-                                <p t-if="child.maestro1">
-                                    <i class="bi bi-person-badge me-2"></i>
-                                    <strong>Maestro:</strong>
+                    <div data-orientation="horizontal" role="none"
+                        class="shrink-0 bg-gray-200 h-[1px] w-full my-6"></div>
+
+                    <div class="profile-header p-4 mb-4 w-100">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <p class="text-sm text-gray-500">Fecha de Nacimiento</p>
+                                <p class="font-medium" t-esc="child.nacimiento_fecha"
+                                    t-options="{'widget': 'date'}" />
+                            </div>
+                            <div class="space-y-2">
+                                <p class="text-sm text-gray-500">Número de Hermanos</p>
+                                <p class="font-medium" t-esc="child.nhermanos" />
+                            </div>
+                            <div class="space-y-2">
+                                <p class="text-sm text-gray-500">Coordinador(a)</p>
+                                <p class="font-medium" t-esc="child.get_coordinator()" />
+                            </div>
+                            <div class="space-y-2" t-if="child.maestro1">
+                                <p class="text-sm text-gray-500">Maestro</p>
+                                <p class="font-medium">
                                     <a
                                         t-attf-href="/my/teachers/#{child.maestro1.id}">
                                         <span t-esc="child.maestro1.name" />
                                     </a>
                                 </p>
-                                <p t-if="child.maestro2">
+                            </div>
+                            <div class="space-y-2" t-if="child.maestro2">
+                                <p class="text-sm text-gray-500">Maestro 2</p>
+                                <p class="font-medium">
                                     <i class="bi bi-person-badge me-2"></i>
                                     <strong>Maestro Asignado 2:</strong>
                                     <a
                                         t-attf-href="/my/teachers/#{child.maestro1.id}">
                                         <span t-esc="child.maestro2.name" />
                                     </a>
-                                </p>
-                                <p>
-                                    <i class="bi bi-card-text me-2"></i>
-                                    <strong>Tipo de Documento:</strong>
-                                    <span t-esc="child.tipo_documento" />
-                                </p>
-                                <p>
-                                    <i class="bi bi-hash me-2"></i>
-                                    <strong>Número de Documento:</strong>
-                                    <span t-esc="child.num_documento" />
-                                </p>
-                                <p>
-                                    <i class="bi bi-hourglass-split me-2"></i>
-                                    <strong>Edad:</strong>
-                                    <span t-esc="child.edad_string" />
-                                </p>
-                                <p>
-                                    <i class="bi bi-droplet me-2"></i>
-                                    <strong>Tipo de Sangre:</strong>
-                                    <span t-esc="child.rh" />
+
                                 </p>
                             </div>
-                            <div class="col-sm-12 col-md-6 mb-3">
-                                <p>
-                                    <i class="bi bi-calendar-event me-2"></i>
-                                    <strong>Fecha de Nacimiento:</strong>
-                                    <span t-esc="child.nacimiento_fecha"
-                                        t-options="{'widget': 'date'}" />
-                                </p>
-
-                                <p>
-                                    <i class="bi bi-people me-2"></i>
-                                    <strong>Número de Hermanos:</strong>
-                                    <span t-esc="child.nhermanos" />
-                                </p>
-                                <p>
-                                    <i class="bi bi-gender-ambiguous me-2"></i>
-                                    <strong>Sexo:</strong>
-                                    <span t-esc="child.sexo" />
-                                </p>
-                                <p t-if="child.nacionalidad">
-                                    <i class="bi bi-globe me-2"></i>
-                                    <strong>Nacionalidad:</strong>
-                                    <span t-esc="child.nacionalidad.name" />
-                                </p>
-
+                            <div class="space-y-2" t-if="child.num_documento">
+                                <p class="text-sm text-gray-500">Tipo de Documento</p>
+                                <p class="font-medium" t-esc="child.tipo_documento" />
+                            </div>
+                            <div class="space-y-2" t-if="child.num_documento">
+                                <p class="text-sm text-gray-500">Número de Documento</p>
+                                <p class="font-medium" t-esc="child.num_documento" />
+                            </div>
+                            <div class="space-y-2" t-if="child.edad_string">
+                                <p class="text-sm text-gray-500">Edad</p>
+                                <p class="font-medium" t-esc="child.edad_string" />
+                            </div>
+                            <div class="space-y-2" t-if="child.rh">
+                                <p class="text-sm text-gray-500">Tipo de Sangre</p>
+                                <p class="font-medium" t-esc="child.rh" />
+                            </div>
+                            <div class="space-y-2" t-if="child.formato_nivel">
+                                <p class="text-sm text-gray-500">Programa</p>
+                                <p class="font-medium" t-esc="child.formato_nivel" />
+                            </div>
+                            <div class="space-y-2" t-if="child.sexo">
+                                <p class="text-sm text-gray-500">Sexo</p>
+                                <p class="font-medium" t-esc="child.sexo" />
+                            </div>
+                            <div class="space-y-2" t-if="child.nacionalidad">
+                                <p class="text-sm text-gray-500">Nacionalidad</p>
+                                <p class="font-medium" t-esc="child.nacionalidad.name" />
                             </div>
                         </div>
                     </div>
@@ -339,35 +337,123 @@
                 </div>
 
                 <!-- Estadísticas -->
-                <div class="stats-container">
-                    <div class="stat-item">
-                        <div class="stat-label">Documentos</div>
-                        <div class="stat-value">
-                            <t t-esc="len(child.checklist_documentos_ids)" />
-                        </div>
+                <div class="stats-container mt-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <a
+                            class="rounded-xl border text-card-foreground shadow relative overflow-hidden bg-blue-50 no-underline tab-item"
+                            href="#documents"
+                            data-tab="documents"
+                        >
+                            <div class="p-6">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                            height="24" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-file-text h-6 w-6 text-primary">
+                                            <path
+                                                d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                                            <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                                            <path d="M10 9H8"></path>
+                                            <path d="M16 13H8"></path>
+                                            <path d="M16 17H8"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-muted-foreground">
+                                            DOCUMENTOS</p>
+                                        <h3 class="text-2xl font-semibold tracking-tight"
+                                            t-esc="len(child.checklist_documentos_ids)" />
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                        <a
+                            class="rounded-xl border text-card-foreground shadow relative overflow-hidden bg-amber-50 no-underline tab-item"
+                            href="#diagnostico"
+                            data-tab="diagnostico"
+                        >
+                            <div class="p-6">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                            height="24" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-circle-alert h-6 w-6 text-primary">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <line x1="12" x2="12" y1="8" y2="12"></line>
+                                            <line x1="12" x2="12.01" y1="16" y2="16"></line>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-muted-foreground">
+                                            REPORTES</p>
+                                        <h3 class="text-2xl font-semibold tracking-tight"
+                                            t-esc="len(informes)" />
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                        <a
+                            class="rounded-xl border text-card-foreground shadow relative overflow-hidden bg-emerald-50 no-underline tab-item"
+                            href="#avances"
+                            data-tab="avances"
+                        >
+                            <div class="p-6">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                            height="24" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-award h-6 w-6 text-primary">
+                                            <path
+                                                d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path>
+                                            <circle cx="12" cy="8" r="6"></circle>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-muted-foreground">AVANCES</p>
+                                        <h3 class="text-2xl font-semibold tracking-tight"
+                                            t-esc="len(avances)" />
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                        <a
+                            class="rounded-xl border text-card-foreground shadow relative overflow-hidden bg-red-50 no-underline tab-item"
+                            href="#alertas"
+                            data-tab="alertas"
+                        >
+                            <div class="p-6">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                            height="24" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-circle-alert h-6 w-6 text-primary">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <line x1="12" x2="12" y1="8" y2="12"></line>
+                                            <line x1="12" x2="12.01" y1="16" y2="16"></line>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-muted-foreground">ALERTAS</p>
+                                        <h3 class="text-2xl font-semibold tracking-tight"
+                                            t-esc="len(alertas)" />
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
                     </div>
-                    <div class="stat-item">
-                        <div class="stat-label">Reportes</div>
-                        <div class="stat-value">
-                            <t t-esc="len(informes)" />
-                        </div>
-                    </div>
-                    <!-- <div class="stat-item progress-stat">
-                        <div class="stat-label">Progreso</div>
-                        <div class="stat-value">85%</div>
-                    </div> -->
-                    <div class="stat-item">
-                        <div class="stat-label">Alertas</div>
-                        <div class="stat-value">
-                            <t t-esc="len(alertas)" />
-                        </div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">Avances</div>
-                        <div class="stat-value">
-                            <t t-esc="len(avances)" />
-                        </div>
-                    </div>
+
                     <!-- <div class="stat-item">
                         <div class="stat-label">Registros</div>
                         <div class="stat-value">24</div>

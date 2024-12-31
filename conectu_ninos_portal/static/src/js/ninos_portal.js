@@ -1,4 +1,27 @@
 $(document).ready(function () {
+
+    $("a[data-tab]").click(function (e) {
+        e.preventDefault();
+        var tabId = $(this).attr('data-tab');
+
+        var tabElement = document.querySelector('#' + tabId + '-tab');
+        var tabInstance = new bootstrap.Tab(tabElement);
+        tabInstance.show();
+
+        // Convertimos el elemento a jQuery para poder usar offset()
+        var $tabElement = $(tabElement);
+        $('html, body, .container-fluid').animate({
+            scrollTop: $tabElement.offset().top - 100  // La propiedad correcta es scrollTop, no scrollTo
+        }, 800);
+    });
+
+    if (window.location.hash) {
+        var someVarName = document.querySelector('#' + window.location.hash.replace('#', '') + '-tab');
+        var tab = new bootstrap.Tab(someVarName);
+        tab.show();
+
+    }
+
     // Selecciona el elemento sidebar
     const sidebar = document.querySelector('.sidebar');
 
