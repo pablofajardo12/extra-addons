@@ -1,0 +1,15 @@
+/* Aplica solo a la vista de formulario con la clase gallery_form_view */
+.gallery_form_view .o_field_image {
+    width: 100% !important;
+}
+
+/* Eliminar max-width y max-height de la imagen dentro de o_field_image, solo dentro
+de la vista de galería */
+.gallery_form_view .o_field_image img {
+    max-width: none !important;
+    max-height: none !important;
+    width: 800px;
+    height: 600px;
+}
+
+

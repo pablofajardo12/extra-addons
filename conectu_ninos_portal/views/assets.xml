@@ -2,6 +2,7 @@
 <odoo>
     <template id="assets_backend" name="add_javascript assets" inherit_id="web.assets_backend">
         <xpath expr="." position="inside">
+            <link rel="stylesheet" type="text/scss" href="/conectu_ninos_portal/static/src/css/gallery_item.css"/>
             <link rel="stylesheet" type="text/scss" href="/conectu_ninos_portal/static/src/css/accordion_item.css"/>
             <script type="text/javascript" src="/conectu_ninos_portal/static/src/js/accordion_item.js"></script>
             <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
@@ -10,6 +11,7 @@
     </template>
     <template id="assets_frontend" name="add_javascript assets" inherit_id="web.assets_frontend">
         <xpath expr="." position="inside">
+        <link rel="stylesheet" type="text/scss" href="/conectu_ninos_portal/static/src/css/gallery_items_portal.css"/>
             <script type="text/javascript" src="/conectu_ninos_portal/static/src/js/asistencia.js"/>
             <link rel="stylesheet" type="text/scss" href="/conectu_ninos_portal/static/src/css/portal_layout.css"/>
             <link rel="stylesheet" type="text/scss" href="/conectu_ninos_portal/static/src/css/ninos_portal.css"/>
