@@ -24,6 +24,13 @@ class LineasDocumentos(models.Model):
 
 
     def create_attachment(self, vals, record):
+        # Si se pasa 'attachment_datas' vacío o False, eliminamos el archivo adjunto
+        if vals.get('attachment_datas') is False or vals.get('attachment_datas') == '':
+            if record.attachment_id:  
+                record.attachment_id.unlink()  
+                record.attachment_id = False  
+            return
+        
         if vals.get('attachment_datas'):
             if record.attachment_id:  # Si ya existe un adjunto, actualiza el adjunto existente
                 attachment = record.attachment_id
@@ -42,3 +49,5 @@ class LineasDocumentos(models.Model):
                 }
                 attachment = self.env['ir.attachment'].sudo().create(attachment_vals)
                 record.attachment_id = attachment.id
+
+    
