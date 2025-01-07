@@ -47,4 +47,6 @@ class DetalleConcepto(models.Model):
       _order = 'name'
       name = fields.Char('Concepto')
       periodicidad = fields.Selection([('anual', 'Anual'),('mensual','Mensual'), ('diario','Diario') ], 'Periodicidad' , default='mensual',required=True)
+      producto_id = fields.Many2one(string='Producto para facturar', comodel_name='product.product', ondelete='cascade', )
+      
 
