@@ -151,6 +151,8 @@ class AsistenciaDiaria(models.Model):
                         if linea_almuerzo_mensual:
                             rec.almuerzo = True
                             rec.almuerzo_mensual = True
+                        else:
+                            rec.almuerzo_mensual = False
                     rec.maneja_almuerzo = True
                     break
     @api.onchange('date')
