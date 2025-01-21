@@ -148,7 +148,7 @@ class AsistenciaDiaria(models.Model):
                     almuerzo_mensual_nino = self.env['children.tarifa'].search([('year','=',rec.date.year),('month','=',rec.date.month),('children_id','=',rec.nino_id.id)])
                     if almuerzo_mensual_nino:
                         linea_almuerzo_mensual = almuerzo_mensual_nino.detalle_ids.filtered(lambda x:'almuerzo' in x.concepto.lower() and x.periodicidad == 'mensual')
-                        if linea_almuerzo:
+                        if linea_almuerzo_mensual:
                             rec.almuerzo = True
                             rec.almuerzo_mensual = True
                     rec.maneja_almuerzo = True
