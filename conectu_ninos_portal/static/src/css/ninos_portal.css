@@ -216,6 +216,10 @@
     font-size: 0.875rem;
     font-weight: 500;
   }
+
+  #childDetailsTabs{
+    display: none;
+  }
   
   /* Responsive Design */
   @media (max-width: 768px) {

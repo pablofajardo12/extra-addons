@@ -414,7 +414,7 @@
                                     </div>
                                     <div>
                                         <p class="text-sm font-medium text-muted-foreground">
-                                            REPORTES</p>
+                                            DIAGNÓSTICO</p>
                                         <h3 class="text-2xl font-semibold tracking-tight"
                                             t-esc="len(informes)" />
                                     </div>
@@ -471,6 +471,66 @@
                                         <p class="text-sm font-medium text-muted-foreground">ALERTAS</p>
                                         <h3 class="text-2xl font-semibold tracking-tight"
                                             t-esc="len(alertas)" />
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                        <a
+                            class="rounded-xl border text-card-foreground shadow relative overflow-hidden bg-blue-50 no-underline tab-item"
+                            href="#tamizaje"
+                            data-tab="tamizaje"
+                        >
+                            <div class="p-6">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                            height="24" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-footprints">
+                                            <path
+                                                d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z" />
+                                            <path
+                                                d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z" />
+                                            <path d="M16 17h4" />
+                                            <path d="M4 13h4" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-muted-foreground">
+                                            TAMIZAJE</p>
+                                        <h3 class="text-2xl font-semibold tracking-tight"
+                                            t-esc="len(child.estado_nutricional)" />
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a
+                            class="rounded-xl border text-card-foreground shadow relative overflow-hidden bg-blue-50 no-underline tab-item"
+                            href="#historial"
+                            data-tab="historial"
+                        >
+                            <div class="p-6">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                            height="24" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-history">
+                                            <path
+                                                d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                                            <path d="M3 3v5h5" />
+                                            <path d="M12 7v5l4 2" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-muted-foreground">
+                                            HISTORIAL</p>
+                                        <h3 class="text-2xl font-semibold tracking-tight">1</h3>
                                     </div>
                                 </div>
                             </div>
