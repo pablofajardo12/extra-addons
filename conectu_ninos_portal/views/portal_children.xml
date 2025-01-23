@@ -510,7 +510,8 @@
                         <a
                             class="rounded-xl border text-card-foreground shadow relative overflow-hidden bg-blue-50 no-underline tab-item"
                             href="#historial"
-                            data-tab="historial"
+                            data-tab="historial" 
+                            id="historialBoton"
                         >
                             <div class="p-6">
                                 <div class="flex items-center gap-4">
@@ -574,7 +575,7 @@
                 <t t-if="child">
                     <!-- Documentos -->
                     <div class="card shadow mt-5">
-                        <div class="card-body">
+                        <div class="card-body" id="menuAction">
                             <ul class="nav nav-tabs" id="childDetailsTabs" role="tablist">
                                 <li class="nav-item" role="presentation">
                                     <a class="nav-link active" id="documents-tab" data-toggle="tab"

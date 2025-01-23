@@ -220,6 +220,21 @@
   #childDetailsTabs{
     display: none;
   }
+
+  @keyframes fadeInUp {
+    0% {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0%);
+      opacity: 1;
+    }
+  }
+  
+  #calendar {
+    animation: 1.5s fadeInUp;
+  }
   
   /* Responsive Design */
   @media (max-width: 768px) {
@@ -254,3 +269,6 @@
       margin-top: 0.5rem;
     }
   }
+
+
+  

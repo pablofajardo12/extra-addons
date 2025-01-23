@@ -9,10 +9,16 @@ $(document).ready(function () {
         tabInstance.show();
 
         // Convertimos el elemento a jQuery para poder usar offset()
-        var $tabElement = $(tabElement);
+        var $tabElement = $('#menuAction');
         $('html, body, .container-fluid').animate({
             scrollTop: $tabElement.offset().top - 100  // La propiedad correcta es scrollTop, no scrollTo
         }, 800);
+    });
+
+    $('#historialBoton').click(function(e){
+        e.preventDefault();
+        console.log('funca')
+        window.dispatchEvent(new Event('resize'))
     });
 
     if (window.location.hash) {
