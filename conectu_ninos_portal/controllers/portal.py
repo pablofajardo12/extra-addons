@@ -47,15 +47,6 @@ class CustomerPortal(CustomerPortal):
         }
 
         return self._get_page_view_values(children, access_token, values, 'my_children_history', False, **kwargs)
-    
-    @http.route(['/my', '/my/<path:path>'], auth='user')
-    def portal_menu(self, path=None, **kwargs):
-        # Verifica si la URL comienza con '/my' para mostrar el menú
-        if '/my' in request.httprequest.path:
-            menu_visible = True
-        else:
-            menu_visible = False
-        return request.render('tu_modulo.sidebar_menu', {'menu_visible': menu_visible})
 
     @http.route(['/my/children', '/my/children/page/<int:page>'], type='http', auth="user", website=True)
     def portal_my_children(self, page=1, sortby=None, filterby=None, search=None, search_in='name', **kw):

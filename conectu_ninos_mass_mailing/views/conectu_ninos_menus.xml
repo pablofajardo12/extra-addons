@@ -6,7 +6,7 @@
             name="Correos Masivos"
             sequence="80"
             parent="conectu_ninos.menu_conectu_ninos_root"
-            action="action_mail_message_compose"
+            action="action_children_massive_message"
         />
     </data>
 

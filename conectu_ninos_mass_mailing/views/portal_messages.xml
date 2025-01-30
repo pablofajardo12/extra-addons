@@ -30,50 +30,96 @@
     </template>
 
 
-<template id="portal_my_messages" name="My Messages">
-    <t t-call="portal.portal_layout">
-        <t t-set="breadcrumbs_searchbar" t-value="{'step': 1}" />
+    <template id="portal_my_messages" name="My Messages">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="{'step': 1}" />
 
-        <t t-call="portal.portal_searchbar">
-            <t t-set="title">Mis Mensajes</t>
-            <t t-set="search_in">subject</t>
+            <!-- <t t-call="portal.portal_searchbar">
+                <t t-set="title">Mis Mensajes</t>
+                <t t-set="search_in">subject</t> -->
             <!-- <t t-set="sortby">subject</t>
             <t t-set="filters" t-value="searchbar_filters" />
             <t t-set="sortings" t-value="searchbar_sortings" /> -->
-        </t>
+            <!-- </t> -->
 
-        <div class="container">
-            <h1>Mis Mensajes</h1>
             <t t-if="not messages">
                 <p>No se encontraron mensajes.</p>
             </t>
             <t t-else="">
-                <div class="container py-5">
-                    <t t-foreach="messages" t-as="message">
-                        <div class="card email-card mb-3">
-                            <div class="card-body">
-                                <div class="d-flex align-items-center mb-3 sender-info">
-                                    <img
-                                        t-attf-src="/web/image/res.partner/{{message.author_id.id}}/image_128"
-                                        alt="Avatar del Remitente"
-                                        class="rounded-circle me-3 sender-avatar" />
-                                    <div class="card-title-container">
-                                        <h5 class="card-title mb-0" t-esc="message.author_id.name" />
-                                        <small class="text-muted" t-esc="message.email_from" />
-                                    </div>
-                                    <div class="ms-auto">
-                                        <small class="text-muted" t-esc="message.date" />
-                                    </div>
-                                </div>
-                                <h4 class="email-subject mb-3" t-esc="message.subject" />
-                                <div class="email-content" t-raw="message.body" />
+                <!--   <nav class="sidebar">
+                            <div class="compose">
+                                <button class="compose-btn">Nuevo Correo</button>
+                            </div>
+                            <ul class="nav-list">
+                                <li class="active"><span class="nav-icon">📥</span> Bandeja de
+                                    entrada</li>
+                                <li><span class="nav-icon">⭐</span> Destacados</li>
+                                <li><span class="nav-icon">📤</span> Enviados</li>
+                                <li><span class="nav-icon">📝</span> Borradores</li>
+                                <li><span class="nav-icon">🗑️</span> Papelera</li>
+                            </ul>
+                        </nav> -->
+                <div class="email-app">
+                    <main class="email-list">
+                        <div class="email-list-header">
+                            <!-- <input type="checkbox" class="select-all" /> -->
+                            <button class="refresh-btn">↻</button>
+                            <div class="search">
+                                <input type="search" placeholder="Buscar mensajes..." />
                             </div>
                         </div>
-                    </t>
+                        <div class="email-items">
+                            <t t-foreach="messages" t-as="message">
+                                <div class="email-item unread" t-att-data-message-id="message.id">
+                                    <!-- <input type="checkbox" /> -->
+                                    <div class="sender" t-esc="message.author_id.name" />
+                                    <div class="content">
+                                        <t t-if="message.model == 'children.massive.message'">
+                                            <div class="subject"
+                                                t-esc="'Notifiación masiva' + (': ' + message.subject if message.subject else '')" />
+                                        </t>
+                                        <t t-elif="message.res_id">
+                                            <div class="subject"
+                                                t-esc="message.subject if not message.res_id else message.record_name" />
+                                        </t>
+                                        <t t-else="">
+                                            <div class="subject" t-esc="message.subject" />
+                                        </t>
+                                        <div class="preview" t-esc="message.body_preview" />
+                                    </div>
+                                    <div class="time" t-esc="message.date" />
+                                </div>
+                            </t>
+                        </div>
+                    </main>
+
+                    <section class="email-view">
+                    </section>
                 </div>
+                <!-- <div class="container py-5">
+                        <t t-foreach="messages" t-as="message">
+                            <div class="card email-card mb-3">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3 sender-info">
+                                        
+                                        <div class="card-title-container">
+                                            <h5 class="card-title mb-0"
+                                                t-esc="message.author_id.name" />
+                                            <small class="text-muted" t-esc="message.email_from" />
+                                        </div>
+                                        <div class="ms-auto">
+                                            <small class="text-muted" t-esc="message.date" />
+                                        </div>
+                                    </div>
+                                    <h4 class="email-subject mb-3" t-esc="message.subject" />
+                                    <div class="email-content" t-raw="message.body" />
+                                </div>
+                            </div>
+                        </t>
+                    </div> -->
             </t>
             <t t-call="portal.pager" />
-        </div>
-    </t>
-</template>
+        </t>
+    </template>
+
 </odoo>
