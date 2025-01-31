@@ -17,7 +17,7 @@
         <field name="name">view.children.massive.message.form</field>
         <field name="model">children.massive.message</field>
         <field name="arch" type="xml">
-            <form string="Children Massive Message">
+            <form string="Mensajes Masivos">
                 <header>
                     <button name="send_massive_message" string="Enviar" type="object"
                     attrs="{'invisible': [('state', '!=', 'draft')]}"
@@ -48,7 +48,7 @@
 
     <!-- Action children.massive.message -->
     <record id="action_children_massive_message" model="ir.actions.act_window">
-        <field name="name">Children Massive Message</field>
+        <field name="name">Mensajes Masivos</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">children.massive.message</field>
         <field name="view_mode">tree,form</field>

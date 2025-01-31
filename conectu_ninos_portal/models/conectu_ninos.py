@@ -182,7 +182,9 @@ class ConectuNinos(models.Model):
         else:
             if not self.correo_fam1:
                 self.correo_fam1 = self.familiar1.email
-            if not self.user_id:
+            if self.familiar1.user_id:
+                self.user_id = self.familiar1.user_id
+            elif not self.user_id:
                 user = self.create_portal_user(self.nombre_fam1, self.correo_fam1,
                                         self.correo_fam1, self.familiar1.id, self.company_id.id)
                 self.user_id = user
@@ -242,7 +244,10 @@ class ConectuNinos(models.Model):
         else:
             if not self.correo_fam2:
                 self.correo_fam2 = self.familiar2.email
-            if not self.user_id_fam2:
+                
+            if self.familiar2.user_id:
+                self.user_id_fam2 = self.familiar2.user_id
+            elif not self.user_id_fam2:
                 user = self.create_portal_user(self.nombre_fam2, self.correo_fam2,
                                         self.correo_fam2, self.familiar2.id, self.company_id.id)
                 self.user_id_fam2 = user

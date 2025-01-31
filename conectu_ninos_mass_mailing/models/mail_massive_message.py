@@ -4,11 +4,12 @@ from odoo import models, fields, api, _
 
 class ChildrenMassiveMessage(models.Model):
     _name = 'children.massive.message'
+    _description = 'Children Massive Message'
     _inherit = 'mail.thread'
 
     name = fields.Char(string='Name', compute='_compute_name', store=True)
-    subject = fields.Char(string='Subject', required=True)
-    body_html = fields.Html(string='Body', required=True)
+    subject = fields.Char(string='Asunto', required=True)
+    body_html = fields.Html(string='Mensaje', required=True)
     centros = fields.Many2many('conectu_centros.school', string='Centros')
     grupos = fields.Many2many(
         'conectu_centros.grupos', string='Grupos', domain="[('centro_gru_id', 'in', centros)]")
