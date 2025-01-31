@@ -312,6 +312,7 @@
 
     .email-app .email-view-header {
         position: relative;
+        padding-left: 32px;
     }
 
     .email-app .email-view-header::before {
