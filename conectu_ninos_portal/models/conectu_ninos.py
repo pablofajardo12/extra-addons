@@ -109,7 +109,7 @@ class ConectuNinos(models.Model):
 
     def create_portal_user(self, name, login, email, partner_id, company_id):
         self.ensure_one()  # Crear el usuario de portal
-        if not login:
+        if login is None or bool(login) == False:
             raise UserError(
                 _('El usuario debe tener un correo electrónico para ser creado en el portal.'))
 
@@ -180,7 +180,7 @@ class ConectuNinos(models.Model):
                     }
                 }
         else:
-            if not self.correo_fam1:
+            if not self.correo_fam1 and self.familiar1.email:
                 self.correo_fam1 = self.familiar1.email
             if self.familiar1.user_id:
                 self.user_id = self.familiar1.user_id
