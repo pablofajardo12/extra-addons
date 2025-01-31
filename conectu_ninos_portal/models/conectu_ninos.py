@@ -30,12 +30,16 @@ class ConectuNinos(models.Model):
     familiar2 = fields.Many2one('res.partner', string='Familiar 2')
 
     # Se usará un solo usuario portal para el niño
-    user_id = fields.Many2one('res.users', string='Usuario Portal', readonly=True, copy=False)
-    
-    #Se usa para mostrar en el portal el educador que está configurado con el puesto de coordinador
+    user_id = fields.Many2one(
+        'res.users', string='Usuario Portal', readonly=True, copy=False)
+    user_id_fam2 = fields.Many2one(
+        'res.users', string='Usuario Portal', readonly=True, copy=False)
+
+    # Se usa para mostrar en el portal el educador que está configurado con el puesto de coordinador
     def get_coordinator(self):
         coordinador_name = ''
-        Coordinador = self.env['hr.employee'].search([('company_id','=',self.company_id.id),('job_title','ilike','Coordinador'),('active','=',True)],limit = 1)
+        Coordinador = self.env['hr.employee'].search([('company_id', '=', self.company_id.id), (
+            'job_title', 'ilike', 'Coordinador'), ('active', '=', True)], limit=1)
         if Coordinador:
             coordinador_name = Coordinador.name
         return coordinador_name
@@ -50,75 +54,198 @@ class ConectuNinos(models.Model):
         }
         return identification_types
 
+    def search_partner_coincidences(self, name, identification_document, email):
+        # Normalización de datos
+        normalized_doc = (identification_document or '').replace('.', '').replace(',', '').replace('-', '').replace(' ', '')
+        clean_email = (email or '').strip().lower()
+        clean_name = (name or '').strip()
+
+        # Buscar usuarios portal primero
+        PortalUser = self.env['res.users'].sudo()
+        portal_group = self.env.ref('base.group_portal')
+        
+        user_domain = [('groups_id', 'in', [portal_group.id])]
+        partner_conditions = []
+        
+        # Construir condiciones para el partner
+        if clean_name:
+            partner_conditions.append(('name', 'ilike', clean_name))
+        if normalized_doc:
+            partner_conditions.append(('identification_document', '=', normalized_doc))
+        if clean_email:
+            partner_conditions.append(('email', '=ilike', clean_email))
+        
+        # Construir dominio correctamente
+        if partner_conditions:
+            # Crear estructura OR válida: ['|', '|', (cond1), (cond2), (cond3)]
+            or_operators = ['|'] * (len(partner_conditions) - 1)
+            user_domain += or_operators
+            user_domain.extend([('partner_id.' + field, op, val) for field, op, val in partner_conditions])
+
+        portal_users = PortalUser.search(user_domain)
+        
+        # Si encontramos usuarios portal, devolver sus partners
+        if portal_users:
+            return portal_users.mapped('partner_id')
+
+        # Si no hay usuarios portal, buscar partners normales
+        Partner = self.env['res.partner'].sudo()
+        partner_domain = []
+        
+        if clean_name:
+            partner_domain.append(('name', 'ilike', clean_name))
+        if normalized_doc:
+            partner_domain.append(('identification_document', '=', normalized_doc))
+        if clean_email:
+            partner_domain.append(('email', '=ilike', clean_email))
+        
+        if partner_domain:
+            # Construir dominio OR válido
+            or_operators = ['|'] * (len(partner_domain) - 1)
+            partner_domain = or_operators + partner_domain
+            return Partner.search(partner_domain)
+        
+        return Partner.browse()
+
+    def create_portal_user(self, name, login, email, partner_id, company_id):
+        self.ensure_one()  # Crear el usuario de portal
+        if not login:
+            raise UserError(
+                _('El usuario debe tener un correo electrónico para ser creado en el portal.'))
+
+        user_vals = {
+            'name': name,
+            'login': login,
+            'email': email,
+            'partner_id': partner_id,
+            'company_id': company_id
+        }
+
+        # Crear el usuario
+        new_user = self.env['res.users'].create(user_vals)
+        return new_user
+
     def action_sync_familiar1(self):
-        if self.familiar1:
-            if not self.familiar1.name:
-                self.familiar1.name = self.nombre_fam1
-
-            identification_type = self._get_identification_types().get(
-                self.tdocumento_fam1, False)
-            document_type = False
-            if identification_type:
-                document_type = self.env['res.partner.document.type'].search(
-                    [('code', '=', identification_type)], limit=1)
-
+        self.ensure_one()
+        if not self.familiar1:
+            # Preparar datos para búsqueda
             idenfification_document = "{:.0f}".format(self.numdocumento_fam1).replace(
                 '.', '').replace(',', '').replace('-', '').replace(' ', '')
 
-            if not self.familiar1.document_type_id:
-                self.familiar1.document_type_id = document_type
-            if not self.familiar1.identification_document:
-                self.familiar1.identification_document = idenfification_document
+            # Buscar coincidencias
+            
+            partners = self.search_partner_coincidences(
+                self.nombre_fam1,
+                idenfification_document,
+                self.correo_fam1
+            )
 
-            notification = {
-                'type': 'ir.actions.client',
-                'tag': 'display_notification',
-                'params': {
-                    'title': _('Alerta'),
-                    'type': 'success',
-                    'message': _('Familiar 1 ha sido sincronizado'),
-                    'sticky': False,
+            if len(partners) == 1:
+                # Asignar automáticamente si hay 1 coincidencia
+                self.familiar1 = partners[0]
+                if self.familiar1.user_id:
+                    self.user_id = self.familiar1.user_id
+
+            elif len(partners) > 1:
+                # Mostrar wizard de selección si hay múltiples
+                return {
+                    'name': _('Seleccionar Familiar'),
+                    'type': 'ir.actions.act_window',
+                    'res_model': 'select.partner.wizard',
+                    'view_mode': 'form',
+                    'target': 'new',
+                    'context': {
+                        'default_partner_ids': partners.ids,
+                        'default_original_name': self.nombre_fam1,
+                        'default_original_document': idenfification_document,
+                        'default_familiar_type': '1',
+                        'default_child_id': self.id
+                    }
                 }
-            }
-            return notification
+            else:
+                # Ofrecer creación si no hay coincidencias
+                return {
+                    'name': _('Crear Nuevo Familiar'),
+                    'type': 'ir.actions.act_window',
+                    'res_model': 'create.partner.wizard',
+                    'view_mode': 'form',
+                    'target': 'new',
+                    'context': {
+                        'default_name': self.nombre_fam1,
+                        'default_identification_document': idenfification_document,
+                        'default_email': self.correo_fam1,
+                        'default_familiar_type': '1',
+                        'default_child_id': self.id,
+                        'default_create_portal_user': True
+                    }
+                }
+        else:
+            if not self.correo_fam1:
+                self.correo_fam1 = self.familiar1.email
+            if not self.user_id:
+                user = self.create_portal_user(self.nombre_fam1, self.correo_fam1,
+                                        self.correo_fam1, self.familiar1.id, self.company_id.id)
+                self.user_id = user
 
     def action_sync_familiar2(self):
-        if self.familiar2:
-            if not self.familiar2.name:
-                self.familiar2.name = self.nombre_fam2
-
-            identification_type = self._get_identification_types().get(
-                self.tdocumento_fam2, False)
-            document_type = False
-            if identification_type:
-                document_type = self.env['res.partner.document.type'].search(
-                    [('code', '=', identification_type)], limit=1)
-
+        self.ensure_one()
+        if not self.familiar2:
+            # Preparar datos para búsqueda
             idenfification_document = "{:.0f}".format(self.numdocumento_fam2).replace(
                 '.', '').replace(',', '').replace('-', '').replace(' ', '')
 
-            # convertir a entero evitando errores de tipo de datos
-            try:
-                idenfification_document = idenfification_document
-            except ValueError:
-                idenfification_document = False
+            # Buscar coincidencias
+            partners = self.search_partner_coincidences(
+                self.nombre_fam2,
+                idenfification_document,
+                self.correo_fam2
+            )
 
-            if not self.familiar2.document_type_id:
-                self.familiar2.document_type_id = document_type
-            if not self.familiar2.identification_document:
-                self.familiar2.identification_document = idenfification_document
+            if len(partners) == 1:
+                # Asignar automáticamente si hay 1 coincidencia
+                self.familiar2 = partners[0]
+                if self.familiar2.user_id:
+                    self.user_id_fam2 = self.familiar2.user_id
 
-            notification = {
-                'type': 'ir.actions.client',
-                'tag': 'display_notification',
-                'params': {
-                    'title': _('Alert'),
-                    'type': 'success',
-                    'message': _('Familiar 2 ha sido sincronizado'),
-                    'sticky': False,
+            elif len(partners) > 1:
+                # Mostrar wizard de selección si hay múltiples
+                return {
+                    'name': _('Seleccionar Familiar'),
+                    'type': 'ir.actions.act_window',
+                    'res_model': 'select.partner.wizard',
+                    'view_mode': 'form',
+                    'target': 'new',
+                    'context': {
+                        'default_partner_ids': partners.ids,
+                        'default_original_name': self.nombre_fam2,
+                        'default_original_document': idenfification_document,
+                        'default_familiar_type': '2',
+                        'default_child_id': self.id
+                    }
                 }
-            }
-            return notification
+            else:
+                # Ofrecer creación si no hay coincidencias
+                return {
+                    'name': _('Crear Nuevo Familiar'),
+                    'type': 'ir.actions.act_window',
+                    'res_model': 'create.partner.wizard',
+                    'view_mode': 'form',
+                    'target': 'new',
+                    'context': {
+                        'default_name': self.nombre_fam2,
+                        'default_identification_document': idenfification_document,
+                        'default_email': self.correo_fam2,
+                        'default_familiar_type': '2',
+                        'default_child_id': self.id
+                    }
+                }
+        else:
+            if not self.correo_fam2:
+                self.correo_fam2 = self.familiar2.email
+            if not self.user_id_fam2:
+                user = self.create_portal_user(self.nombre_fam2, self.correo_fam2,
+                                        self.correo_fam2, self.familiar2.id, self.company_id.id)
+                self.user_id_fam2 = user
 
     def _get_familiar_data(self):
         family = []
@@ -259,71 +386,35 @@ class ConectuNinos(models.Model):
         self.ensure_one()
         alertas = self.env['conectu_ninos.alertas'].search(
             [('nino_alerta_id', '=', self.id)])
-            
+
         return alertas
-    
+
     def _get_avances(self):
         self.ensure_one()
         avances = self.env['conectu_ninos.avances'].search(
-                [('nino_avan_id', '=', self.id)])
+            [('nino_avan_id', '=', self.id)])
         return avances
 
     def get_asistencias(self):
-        asistencias = self.env['asistencia.diaria'].search([('nino_id', '=', self.id)])
+        asistencias = self.env['asistencia.diaria'].search(
+            [('nino_id', '=', self.id)])
         result = []
         for asistencia in asistencias:
             result.append({
-                'title': 'Asistencia' if asistencia.presente else 'No Asistió', 
+                'title': 'Asistencia' if asistencia.presente else 'No Asistió',
                 'start': asistencia.date,
                 'backgroundColor': '#cr180a' if asistencia.presente else '#C6C6C6',
                 'borderColor': '#cr180a' if asistencia.presente else '#C6C6C6',
             })
         return result
 
-    def action_create_portal_user(self):
-        self.ensure_one()
-        if self.user_id:
-            raise UserError(_("Este niño ya tiene un usuario de portal asignado."))
-        if not self.familiar1 and not self.familiar2:
-            raise UserError(_("El niño debe tener al menos un familiar asignado para crear un usuario de portal."))
-            
-        # Crear el usuario de portal
-        user_vals = {
-            'name': "Familiar de %s" % self.nombre,
-            'login': self.correo_fam1 or self.correo_fam2 or f'nino_{self.id}',
-            'email': self.correo_fam1 or self.correo_fam2,
-            'partner_id': self.familiar1.id if self.familiar1 else False,
-            'company_id': self.company_id.id if self.company_id else False,
-            'groups_id': [(6, 0, [self.env.ref('base.group_portal').id])],
-        }
 
-        # Crear el usuario
-        new_user = self.env['res.users'].create(user_vals)
-
-        # Asignar el usuario al niño
-        self.user_id = new_user.id
-
-        # Generar un token de acceso si utilizas portal.mixin
-        self._compute_access_url()
-
-        # Opcional: Enviar una notificación o correo electrónico
-        notification = {
-            'type': 'ir.actions.client',
-            'tag': 'display_notification',
-            'params': {
-                'title': _('Éxito'),
-                'type': 'success',
-                'message': _('Usuario de portal creado exitosamente.'),
-                'sticky': False,
-            }
-        }
-        return notification
-        
 class ConectuNinosAlertas(models.Model):
     _inherit = 'conectu_ninos.alertas'
 
     def _get_report_name(self):
         return self.env.ref('conectu_ninos.action_form_card1')
+
 
 class ConectuNinosAvances(models.Model):
     _inherit = 'conectu_ninos.avances'
@@ -331,23 +422,28 @@ class ConectuNinosAvances(models.Model):
     def _get_report_name(self):
         return self.env.ref('conectu_ninos.action_form_card2')
 
+
 class ConectuNinosAvances(models.Model):
     _inherit = 'conectu_ninos.avances'
 
     def _get_as_html(self):
         self.ensure_one()
-        result = self.env.ref('conectu_ninos.action_form_card2')._render_qweb_html([self.id])
-        html = result[0] # Acceder al HTML
+        result = self.env.ref(
+            'conectu_ninos.action_form_card2')._render_qweb_html([self.id])
+        html = result[0]  # Acceder al HTML
         return html
+
 
 class ConectuNinosAlertas(models.Model):
     _inherit = 'conectu_ninos.alertas'
 
     def _get_as_html(self):
         self.ensure_one()
-        report_action = self.env.ref('conectu_ninos.action_form_card1')._render_qweb_html([self.id])
+        report_action = self.env.ref(
+            'conectu_ninos.action_form_card1')._render_qweb_html([self.id])
 
         return Markup(report_action)
+
 
 class segSonadores0(models.Model):
     _inherit = 'conectu_ninos.seg_sonadores0'
@@ -430,6 +526,7 @@ class segSonadores4(models.Model):
     def get_report_url(self):
         return self._get_report_action().get('url')
 
+
 class segSonadores7(models.Model):
     _inherit = 'conectu_ninos.seg_sonadores7'
 
@@ -470,6 +567,7 @@ class segSonadores7(models.Model):
     def get_report_url(self):
         return self._get_report_action().get('url')
 
+
 class segAventureros(models.Model):
     _inherit = 'conectu_ninos.seg_aventureros'
 
@@ -500,15 +598,16 @@ class segAventureros(models.Model):
             }, output_type='div', include_plotlyjs='cdn')
 
             record.plotly_chart_html = plot_html
-    
+
     def _get_report_name(self):
         return self.env.ref('conectu_ninos.action_form_aventureros')
-    
+
     def _get_report_action(self):
         return self.env.ref('conectu_ninos.action_form_aventureros').report_action(self)
 
     def get_report_url(self):
         return self._get_report_action().get('url')
+
 
 class segExploradores(models.Model):
     _inherit = 'conectu_ninos.seg_exploradores'
@@ -623,7 +722,7 @@ class segInvestigadores(models.Model):
             }, output_type='div', include_plotlyjs='cdn')
 
             record.plotly_chart_html = plot_html
-    
+
     def _get_report_name(self):
         return self.env.ref('conectu_ninos.action_form_investigadores')
 
@@ -632,4 +731,3 @@ class segInvestigadores(models.Model):
 
     def get_report_url(self):
         return self._get_report_action().get('url')
-

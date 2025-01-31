@@ -42,7 +42,8 @@
         "views/portal_children.xml",
         "views/portal_events.xml",
         "views/portal_teachers.xml",
-        "views/conectu_ninos_gallery_form_view.xml"
+        "views/conectu_ninos_gallery_form_view.xml",
+        "wizard/create_partner_wizard_views.xml",
     ],
     'demo': [
     ],

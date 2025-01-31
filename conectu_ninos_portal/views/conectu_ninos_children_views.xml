@@ -9,21 +9,39 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='correo_fam1']" position="after">
                 <field name="familiar1" domain="[('name', '!=', False)]" />
-                <field name="user_id" readonly="1"/>
+                <field name="user_id" readonly="1" />
             </xpath>
 
-            <xpath expr="//notebook//page[2]//group[1]//group[1]" position="inside">
-                <button name="action_sync_familiar1" string="Sincronizar" type="object"
-                    class="oe_highlight" />
+            <xpath expr="//notebook//page[2]//group[1]" position="after">
+                <group>
+                    <group>
+                        <div class="text-center" style="width: 100%;">
+                            <button class="oe_stat_button oe_highlight" type="object"
+                                name="action_sync_familiar1"
+                                string="Sincronizar"
+                                icon="fa-refresh"
+                                style="float: center;" />
+                        </div>
+                    </group>
+                    <group>
+                        <div class="text-center" style="width: 100%; ">
+                            <button class="oe_stat_button oe_highlight" type="object"
+                                name="action_sync_familiar2"
+                                string="Sincronizar"
+                                icon="fa-refresh"
+                                style="float: center;" />
+                        </div>
+                    </group>
+                </group>
             </xpath>
 
             <xpath expr="//field[@name='correo_fam2']" position="after">
                 <field name="familiar2" domain="[('name', '!=', False)]" />
+                <field name="user_id_fam2" readonly="1" />
             </xpath>
 
-            <xpath expr="//notebook//page[2]//group[1]//group[2]" position="inside">
-                <button name="action_sync_familiar2" string="Sincronizar" type="object"
-                    class="oe_highlight" />
+            <xpath expr="//notebook//page[2]//group[1]" position="inside">
+
             </xpath>
 
 
