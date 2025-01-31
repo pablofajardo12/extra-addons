@@ -18,7 +18,7 @@
     <template id="portal_docs_entry_teachers" name="My Portal Docs Entry">
         <a t-att-href="url" t-att-title="title"
             class="list-group-item list-group-item-action d-flex align-items-center justify-content-between">
-            <img src="/conectu_centros/static/description/maestros.png" height="50"/>
+            <img src="/conectu_centros/static/description/maestros.png" height="50" />
             <t t-esc="title" />
             <t t-if='count'>
                 <span class="badge badge-secondary badge-pill" t-esc="count" />
@@ -49,13 +49,15 @@
         <t t-call="portal.portal_layout">
             <t t-set="breadcrumbs_searchbar" t-value="{'step': 1}" />
 
-            <t t-call="portal.portal_searchbar">
-                <t t-set="title">Mis Maestros</t>
-                <t t-set="search_in">name</t>
-                <t t-set="sortby">name</t>
-                <t t-set="filters" t-value="searchbar_filters" />
-                <t t-set="sortings" t-value="searchbar_sortings" />
-            </t>
+            <div class="container">
+                <t t-call="portal.portal_searchbar">
+                    <t t-set="title">Mis Maestros</t>
+                    <t t-set="search_in">name</t>
+                    <t t-set="sortby">name</t>
+                    <t t-set="filters" t-value="searchbar_filters" />
+                    <t t-set="sortings" t-value="searchbar_sortings" />
+                </t>
+            </div>
 
             <div class="container">
                 <h1>Mis Maestros</h1>
@@ -69,20 +71,20 @@
                                 <div class="card h-100">
                                     <!-- Imagen del maestro -->
                                     <t t-if="teacher.image_1920" t-set="avatar_source"
-                                            t-value="image_data_uri(teacher.image_1920)" />
-                                        <t
-                                            t-elif="not teacher.image_1920 and teacher.gender == 'Masculino'"
-                                            t-set="avatar_source"
-                                            t-value="'/conectu_ninos_portal/static/src/img/nino.png'" />
-                                        <t
-                                            t-elif="not teacher.image_1920 and teacher.gender == 'Femenino'"
-                                            t-set="avatar_source"
-                                            t-value="'/conectu_ninos_portal/static/src/img/nina.png'" />
-                                        <t t-else="" t-set="avatar_source"
-                                            t-value="'/base/static/img/avatar_grey.png'" />
-                                        <img t-att-src="avatar_source"
-                                            class="card-img-top img-fluid rounded"
-                                            alt="Foto del Maestro" />
+                                        t-value="image_data_uri(teacher.image_1920)" />
+                                    <t
+                                        t-elif="not teacher.image_1920 and teacher.gender == 'Masculino'"
+                                        t-set="avatar_source"
+                                        t-value="'/conectu_ninos_portal/static/src/img/nino.png'" />
+                                    <t
+                                        t-elif="not teacher.image_1920 and teacher.gender == 'Femenino'"
+                                        t-set="avatar_source"
+                                        t-value="'/conectu_ninos_portal/static/src/img/nina.png'" />
+                                    <t t-else="" t-set="avatar_source"
+                                        t-value="'/base/static/img/avatar_grey.png'" />
+                                    <img t-att-src="avatar_source"
+                                        class="card-img-top img-fluid rounded"
+                                        alt="Foto del Maestro" />
 
                                     <!-- Contenido de la tarjeta -->
                                     <div class="card-body">
@@ -92,8 +94,11 @@
                                             </a>
                                         </h5>
                                         <p class="card-text">
-                                            <strong>Centro:</strong> <t t-esc="teacher.company_id.name" /><br/>
-                                            <strong>Grupo:</strong> <t t-esc="teacher.company_id.name" />
+                                            <strong>Centro:</strong>
+                                            <t t-esc="teacher.company_id.name" />
+                                            <br />
+                                            <strong>Grupo:</strong>
+                                            <t t-esc="teacher.company_id.name" />
                                         </p>
                                     </div>
                                 </div>

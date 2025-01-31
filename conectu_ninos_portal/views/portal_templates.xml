@@ -107,16 +107,9 @@
             <t t-set="no_header" t-value="True" />
             <t t-call="web.frontend_layout">
                 <t t-call="conectu_ninos_portal.sidebar_menu_portal" />
-                <div class="container-fluid py-4">
-                    <button id="hamburger_menu" class="btn_menu">
-                        <span class="icon">
-                            <svg viewBox="0 0 175 80" width="40" height="40">
-                                <rect width="80" height="15" fill="#f0f0f0" rx="10"></rect>
-                                <rect y="30" width="80" height="15" fill="#f0f0f0" rx="10"></rect>
-                                <rect y="60" width="80" height="15" fill="#f0f0f0" rx="10"></rect>
-                            </svg>
-                        </span>
-                        <span class="text">MENU</span>
+                <div class="container-fluid">
+                    <button id="hamburger_menu" class="menu-toggle">
+                    ☰
                     </button>
 
                     <t t-raw="0" />
@@ -234,13 +227,15 @@
         <t t-call="portal.portal_layout">
             <t t-set="breadcrumbs_searchbar" t-value="{'step': 1}" />
 
-            <t t-call="portal.portal_searchbar">
-                <t t-set="title">Mis Niños</t>
-                <t t-set="search_in">name</t>
-                <t t-set="sortby">name</t>
-                <t t-set="filters" t-value="searchbar_filters" />
-                <t t-set="sortings" t-value="searchbar_sortings" />
-            </t>
+            <div class="container">
+                <t t-call="portal.portal_searchbar">
+                    <t t-set="title">Mis Niños</t>
+                    <t t-set="search_in">name</t>
+                    <t t-set="sortby">name</t>
+                    <t t-set="filters" t-value="searchbar_filters" />
+                    <t t-set="sortings" t-value="searchbar_sortings" />
+                </t>
+            </div>
 
             <div class="container">
                 <t t-if="not children">

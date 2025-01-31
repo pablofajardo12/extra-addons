@@ -118,7 +118,7 @@
                         </t>
                     </div> -->
             </t>
-            <t t-call="portal.pager" />
+            <!-- <t t-call="portal.pager" /> -->
         </t>
     </template>
 

@@ -2,8 +2,11 @@
     /* Modern Color Palette */
     --primary-color: #6366f1;
     --primary-hover: #4f46e5;
+    
     --sidebar-bg: #0D2947;
     --sidebar-hover: #312e81;
+    --sidebar-width: 250px;
+
     --text-light: #f8fafc;
     --text-dark: #1e293b;
     --bg-light: #f1f5f9;
@@ -71,6 +74,7 @@
     grid-area: content;
     height: 100%;
     overflow: auto;
+    position: relative;
 }
 
 .sidebar {
@@ -79,7 +83,8 @@
     position: sticky;
     top: 0;
     left: 0;
-    height: 100vh
+    height: 100vh;
+    width: var(--sidebar-width);
 }
 
 .sidebar.active {
@@ -288,4 +293,30 @@
 }
 .navbar-toggler-icon{
     color: #8CD636;
+}
+
+/* Menu Toggle Button for Mobile */
+.menu-toggle {
+    display: none;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1001;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 }
