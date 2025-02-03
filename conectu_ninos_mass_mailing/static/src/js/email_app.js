@@ -12,11 +12,73 @@ odoo.define('portal_messages', function (require) {
             'click .send-btn': '_onSendReply',
             'click #btn-action-reply': '_handleReplyBox',
             'click .email-view-header': '_hideEmailView',
+            'click #sent-emails': '_fetchSentEmails',
+            'click #received-emails': '_fetchReceivedEmails',
         },
 
         // Mensaje actualmente seleccionado
         currentMessageId: null,
         replyBox: null,
+
+        _fetchMessages: function (inbox) {
+            return this._rpc({
+                route: `/my/messages`,
+                params: { inbox }
+            });
+        },
+
+        _fetchReceivedEmails: async function (ev) {
+            ev.preventDefault();    
+            const messages = await this._fetchMessages('inbox');
+
+            const $inbox = $('.email-items');
+            const html = this._renderMessages(messages);
+            $inbox.html(html);
+        },
+
+        _fetchSentEmails: async function (ev) {
+            ev.preventDefault();
+            const messages = await this._fetchMessages('sent');
+
+            const $inbox = $('.email-items');
+            const html = this._renderMessages(messages);
+            $inbox.html(html);
+        },
+
+        _renderMessages: function (messages) {
+            return messages.map(message => {
+                const subject = message.model === 'children.massive.message' ?
+                    `Notificación masiva${message.subject ? ': ' + message.subject : ''}` :
+                    message.res_id ?
+                        (message.record_name || message.subject) :
+                        message.subject;
+                console.log('message', message);
+                return `
+                    <div class="email-item unread" data-message-id="${message.id}">
+                        <div class="sender">${message.author}</div>
+                        <div class="content">
+                            <div class="subject">${subject || ''}</div>
+                            <div class="preview">${message.body_preview || ''}</div>
+                        </div>
+                        <div class="time">${message.date || ''}</div>
+                    </div>
+                `;
+            }).join('');
+        },
+
+        start: function () {
+            console.log('Email app started');
+
+            const messages = this._fetchMessages('inbox');
+            const $inbox = $('.email-items');
+
+            messages.then(data => {
+                const html = this._renderMessages(data);
+                $inbox.html(html);
+            });
+
+            return this._super();
+        },
 
         _hideEmailView: function (ev) {
             ev.preventDefault();
@@ -31,14 +93,15 @@ odoo.define('portal_messages', function (require) {
             if (!messageId) return;
 
             this.currentMessageId = messageId;
-            
+
             this._removeReplyBox(); // Limpiar al cambiar mensaje
             this._loadMessage(messageId);
         },
 
         _fetchAttachments: function (messageId) {
             return this._rpc({
-                route: `/my/messages/${messageId}/attachments`,
+                route: `/my/messages/${messageId}/attachments`
+
             });
         },
 
@@ -107,7 +170,7 @@ odoo.define('portal_messages', function (require) {
                 // Agregar adjuntos al final del contenido
                 $preview.append(attachmentsHtml);
                 this._handleInternalLinks();
-                
+
                 $preview.addClass('show');
 
                 var $replyBox = $(this.renderReplyBox());

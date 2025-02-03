@@ -63,33 +63,56 @@
                     <main class="email-list">
                         <div class="email-list-header">
                             <!-- <input type="checkbox" class="select-all" /> -->
-                            <button class="refresh-btn">↻</button>
+                            <button class="refresh-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    class="lucide lucide-rotate-cw">
+                                    <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                                    <path d="M21 3v5h-5" />
+                                </svg>
+                            </button>
                             <div class="search">
                                 <input type="search" placeholder="Buscar mensajes..." />
                             </div>
                         </div>
+                        <nav class="options">
+                            <!-- <div class="compose">
+                                <button class="compose-btn">Nuevo Correo</button>
+                            </div> -->
+                            <ul class="nav-list">
+                                <li class="active" id="received-emails">
+                                    <span class="nav-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                            height="24" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-inbox">
+                                            <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+                                            <path
+                                                d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+                                        </svg>
+                                    </span>
+                                    Recibidos</li>
+                                <!-- <li><span class="nav-icon">⭐</span> Destacados</li> -->
+                                <li id="sent-emails">
+                                    <span class="nav-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                            height="24" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-send">
+                                            <path
+                                                d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+                                            <path d="m21.854 2.147-10.94 10.939" />
+                                        </svg>
+                                    </span>
+                                    Enviados</li>
+                                <!-- <li><span class="nav-icon">🗑️</span> Papelera</li> -->
+                            </ul>
+                        </nav>
+
                         <div class="email-items">
-                            <t t-foreach="messages" t-as="message">
-                                <div class="email-item unread" t-att-data-message-id="message.id">
-                                    <!-- <input type="checkbox" /> -->
-                                    <div class="sender" t-esc="message.author_id.name" />
-                                    <div class="content">
-                                        <t t-if="message.model == 'children.massive.message'">
-                                            <div class="subject"
-                                                t-esc="'Notifiación masiva' + (': ' + message.subject if message.subject else '')" />
-                                        </t>
-                                        <t t-elif="message.res_id">
-                                            <div class="subject"
-                                                t-esc="message.subject if not message.res_id else message.record_name" />
-                                        </t>
-                                        <t t-else="">
-                                            <div class="subject" t-esc="message.subject" />
-                                        </t>
-                                        <div class="preview" t-esc="message.body_preview" />
-                                    </div>
-                                    <div class="time" t-esc="message.date" />
-                                </div>
-                            </t>
                         </div>
                     </main>
 

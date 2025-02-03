@@ -3,6 +3,7 @@ from odoo.http import request
 from odoo.addons.portal.controllers.portal import CustomerPortal, pager as portal_pager
 from odoo.exceptions import AccessError, MissingError
 from collections import OrderedDict
+from odoo.osv import expression
 import json
 import logging
 import base64
@@ -28,7 +29,6 @@ class CustomerPortalExtended(CustomerPortal):
             children_domain)
 
         return [
-            '&', # todos los mensajes de los niños o masivos que no sean internos y no sean del usuario actual
             '&', # todos los mesnajes de niños o masivos que no sean internos
             '|', # todos los mensajes de los niños o masivos
             '&', # todos los mensajes de los niños
@@ -36,8 +36,7 @@ class CustomerPortalExtended(CustomerPortal):
             ('res_id', 'in', children.ids),
             # todos los mensajes masivos
             ('model', '=', 'children.massive.message'),
-            ('is_internal', '=', False),
-            ('author_id', '!=', request.env.user.partner_id.id),
+            ('is_internal', '=', False)
         ]
 
     def _prepare_home_portal_values(self, counters):
@@ -116,6 +115,38 @@ class CustomerPortalExtended(CustomerPortal):
         }
 
         return self._get_page_view_values(message, access_token, values, 'my_messages_history', False, **kwargs)
+
+    @http.route(['/my/messages'], type='json', auth="public", methods=['POST'], website=True)
+    def get_messages(self, inbox=None, **kw):
+        domain = self._messages_domain()
+
+        if inbox == 'inbox' or not inbox:
+            domain = expression.AND([domain, [('author_id', '=', request.env.user.partner_id.id)]])
+        elif inbox == 'sent':
+            domain = expression.AND([domain, [('email_from', '=', request.env.user.email)]])
+        else:
+            return {
+                'error': 'invalid_inbox',
+                'error_message': 'Invalid inbox value'
+            }
+
+        messages = request.env['mail.message'].sudo().search(domain)
+
+        data = [{
+            'id': message.id,
+            'subject': message.subject,
+            'body': message.body,
+            'author': message.author_id.name,
+            'author_image': f'/web/image/res.partner/{message.author_id.id}/image_128',
+            'date': message.date.strftime('%Y-%m-%d %H:%M:%S'),
+            'email_from': message.email_from,
+            'res_id': message.res_id,
+            'model': message.model,
+            'record_name': message.record_name,
+            'attachment_ids': message.attachment_ids.ids,
+        } for message in messages]
+
+        return data
 
     @http.route('/my/messages/message/<int:message_id>', type='json', auth="user")
     def handle_message(self, message_id=None, **kw):
