@@ -123,7 +123,7 @@ class CustomerPortalExtended(CustomerPortal):
         if inbox == 'inbox' or not inbox:
             domain = expression.AND([domain, [('author_id', '!=', request.env.user.partner_id.id)]])
         elif inbox == 'sent':
-            domain = expression.AND([domain, [('email_id', '=', request.env.user.email)]])
+            domain = expression.AND([domain, [('email_id', '=', request.env.user.partner_id.id)]])
         else:
             return {
                 'error': 'invalid_inbox',
