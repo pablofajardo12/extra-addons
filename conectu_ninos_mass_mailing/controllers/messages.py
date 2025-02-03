@@ -121,9 +121,9 @@ class CustomerPortalExtended(CustomerPortal):
         domain = self._messages_domain()
 
         if inbox == 'inbox' or not inbox:
-            domain = expression.AND([domain, [('author_id', '=', request.env.user.partner_id.id)]])
+            domain = expression.AND([domain, [('author_id', '!=', request.env.user.partner_id.id)]])
         elif inbox == 'sent':
-            domain = expression.AND([domain, [('email_from', '=', request.env.user.email)]])
+            domain = expression.AND([domain, [('email_id', '=', request.env.user.email)]])
         else:
             return {
                 'error': 'invalid_inbox',
