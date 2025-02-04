@@ -15,7 +15,7 @@
     overflow: hidden;
 }
 
-.email-app .refresh-btn{
+.email-app .refresh-btn {
     background: #fff;
     border: 1px solid var(--border-color);
     border-radius: 24px;
@@ -34,7 +34,7 @@
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
-.email-app .options{
+.email-app .options {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -85,6 +85,45 @@
 }
 
 /* Email List Styles */
+.email-app .email-items .email-table-header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    grid-template-columns: auto minmax(120px, 150px) 1fr minmax(80px, 100px);
+    gap: 12px;
+    padding: 8px 16px;
+    background: #f8f9fa;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 500;
+    color: var(--secondary-text);
+    z-index: 1;
+}
+
+.email-app .email-items .email-table-header .sender-cell, .email-app .email-items .email-table-header .content-cell {
+    flex: 1;
+}
+
+.email-app .email-items .email-table-header .time-cell {
+    flex: 0.5;
+}
+
+.email-app .email-items .email-item{
+    display: flex;
+    flex-direction: row;
+}
+
+.email-app .email-items .email-item .sender{
+    flex: 1;
+}
+
+.email-app .email-items .email-item .content{
+    flex: 1;
+}
+
+.email-app .email-items .email-item .time{
+    flex: 0.5;
+}
+
 .email-app .email-list {
     background: #fff;
     border-right: 1px solid var(--border-color);
@@ -244,7 +283,7 @@
     font-weight: 500;
 }
 
-.email-app  .details .email {
+.email-app .details .email {
     color: var(--secondary-text);
     font-weight: normal;
 }
@@ -323,6 +362,7 @@
 
 /* Responsive Design */
 @media (max-width: 1200px) {
+
     /* Si es menor a 1200px */
     .email-app {
         grid-template-columns: 1fr 1fr;
@@ -365,16 +405,17 @@
     }
 }
 
-@media (max-width: 950px) { 
+@media (max-width: 950px) {
+
     /* Si es menor a 768px */
-    .email-app { 
+    .email-app {
         grid-template-columns: 1fr;
         position: relative;
         height: 100%;
         overflow: hidden;
     }
 
-    .email-app .email-list { 
+    .email-app .email-list {
         width: 100%;
     }
 
@@ -449,4 +490,3 @@
         display: none;
     }
 }
-

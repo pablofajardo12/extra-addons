@@ -45,14 +45,25 @@ odoo.define('portal_messages', function (require) {
             $inbox.html(html);
         },
 
+        _renderMessagesTableHeader: function () {
+            return `
+                <div class="email-table-header">
+                <div class="header-cell sender-cell">Remitente</div>
+                <div class="header-cell content-cell">Asunto</div>
+                <div class="header-cell time-cell">Fecha</div>
+                </div>
+            `;
+        },
+
         _renderMessages: function (messages) {
-            return messages.map(message => {
+            const header = this._renderMessagesTableHeader();
+
+            const messagesHtml = messages.map(message => {
                 const subject = message.model === 'children.massive.message' ?
                     `Notificación masiva${message.subject ? ': ' + message.subject : ''}` :
                     message.res_id ?
                         (message.record_name || message.subject) :
                         message.subject;
-                console.log('message', message);
                 return `
                     <div class="email-item unread" data-message-id="${message.id}">
                         <div class="sender">${message.author}</div>
@@ -64,6 +75,8 @@ odoo.define('portal_messages', function (require) {
                     </div>
                 `;
             }).join('');
+
+            return header + messagesHtml;
         },
 
         start: function () {
@@ -234,7 +247,7 @@ odoo.define('portal_messages', function (require) {
 
         renderEmailHeader: function (data) {
             const name = data.model == 'children.massive.message' ?
-                `Notifiación masiva${data.subject ? ':' + data.subject : ''}` : data.subject;
+                `Notifiación masiva${data.subject ? ':' + data.subject : ''}` : data.subject || data.record_name;
 
             return `
            <div class="email-view-header">
