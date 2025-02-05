@@ -34,6 +34,8 @@ class Ninotarifa(models.Model):
 
     adicional_asistencia = fields.Integer('Valor Adicional asistencias', help='Valor calculado con el total de lo registrado en asistencias ( desayuno, almuerzo, horas adicionales)',compute='_compute_total_asistencia')
 
+   
+
     def action_open_detalle_tarifa_nino_form(self):
         form_view_id = self.env.ref(
             'conectu_ninos.view_detalle_tarifa_nino_form').id

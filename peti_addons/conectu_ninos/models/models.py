@@ -155,6 +155,7 @@ class children(models.Model):
     modalidad = fields.Selection(related='grupo_id.modalidad', string='Modalidad',
                                  readonly=True)
     periodo = fields.Many2one(related='grupo_id.periodo_id', string='Periodo')
+    periodo_year = fields.Char(related='periodo.year',string='Año', help='Año del Período',store=True, readonly=True)
     jardin_previo = fields.Selection([('Si', 'Si'), ('No', 'No')], string='¿Ha asistido a otro jardín?')
     vive_padres = fields.Selection([('Si', 'Si'), ('No', 'No')], string='¿Vive con ambos Padres?')
     convivencia = fields.Char(string='¿Con quién vive?')
@@ -319,9 +320,9 @@ class children(models.Model):
     register_history_line_ids = fields.One2many('conectu_ninos.register.history.line', 'children_id', string='Historial de registros')
 
     #Costos
-    tarifa_detalle_anio_ids = fields.One2many('children.tarifa', 'children_id', string='Detalles de la Tarifa Anual', domain=[('tipo_tarifa', '=', 'anual')], context={'default_tipo_tarifa': 'anual'})
+    tarifa_detalle_anio_ids = fields.One2many('children.tarifa', 'children_id', string='Detalles de la Tarifa Anual', domain= lambda self: [('year', '=', self.periodo_year),('tipo_tarifa', '=', 'anual')],context={'default_tipo_tarifa': 'anual'})
 
-    tarifa_detalle__mes_ids = fields.One2many('children.tarifa', 'children_id', string='Detalles de la Tarifa Mesual',domain=[('tipo_tarifa', '=', 'mensual')], context={'default_tipo_tarifa': 'mensual'})
+    tarifa_detalle__mes_ids = fields.One2many('children.tarifa', 'children_id', string='Detalles de la Tarifa Mesual',domain= lambda self: [('year', '=', self.periodo_year), ('tipo_tarifa', '=', 'mensual')] , context={'default_tipo_tarifa': 'mensual'})
 
 
 

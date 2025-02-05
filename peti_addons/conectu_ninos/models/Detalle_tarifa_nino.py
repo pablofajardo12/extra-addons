@@ -27,6 +27,8 @@ class Ninotarifadetalle(models.Model):
 
     total = fields.Integer('Total Linea' , compute="_calcula_total")
 
+    pagado = fields.Boolean('Pagado' , default=False)
+
 
 
     @api.depends('valor', 'descuento')

@@ -365,12 +365,13 @@
                             </page>
                             <page string="Costos" attrs="{'invisible': [('centro_privado', '=', False)]}">
                                 <field name="centro_privado" invisible="1"/>                                
+                                <field name="periodo_year" invisible="1"/>                                
                                 <group col="4">
                                     <field name="jornada"/>
                                     <field name="tarifa_detalle_anio_ids" context="{'default_tipo_tarifa': 'anual'}">
                                         <tree string="Tarifa Anual" editable="top">                                            
                                             <field name="year"/>
-                                            <field name="total"/>
+                                            <field name="total"/>                                           
                                             <field name="jornada" invisible="1"/>                                                                                      
                                             <button name="action_open_detalle_tarifa_nino_form" type="object" string="Detalles" class="oe_highlight"/> 
                                         </tree>
@@ -381,7 +382,7 @@
                                             <field name="year"/>
                                             <field name="month"/>
                                             <field name="adicional_asistencia"/>
-                                            <field name="total"/>
+                                            <field name="total"/>                                            
                                             <field name="jornada" invisible="1"/>
                                             <button name="action_open_detalle_tarifa_nino_form" type="object" string="Detalles" class="oe_highlight"/>                                          
                                         </tree>
@@ -423,6 +424,7 @@
                                         <field name="valor"/>
                                         <field name="descuento"/>
                                         <field name="total"/>
+                                        <field name="pagado"/>
                                     </tree>
                                  </field>
                                  
