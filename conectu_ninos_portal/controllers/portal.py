@@ -299,3 +299,76 @@ class ChildReportController(http.Controller):
             import traceback
             traceback.print_exc()
             return request.not_found()
+
+from odoo import http
+from odoo.http import request
+
+from odoo import http
+from odoo.http import request
+
+class ConectuNinosPortal(http.Controller):
+
+    @http.route('/my/invoices', type='http', auth='user', website=True)
+    def my_invoices(self, **kwargs):
+        user = request.env.user
+        partner = user.partner_id
+
+        # Obtener los niños relacionados con el usuario
+        ninos = request.env['conectu_ninos.children'].sudo().search([ 
+            '|', ('familiar1', '=', partner.id), 
+            ('familiar2', '=', partner.id)
+        ])
+
+        ninos_data = []
+        for nino in ninos:
+            # Recolectamos los datos del niño
+            ninos_data.append({
+                'nombre_nino': nino.nombre_completo,
+                'jornada': nino.jornada,
+                'referido': nino.referido,
+                'almuerzo': nino.almuerzo,
+                'responsable_pago': nino.responsable_pago,
+                'codigo_responsable': nino.codigo_responsable,
+
+                # Tarifas anuales
+                'tarifa_anual': [
+                    {
+                        'year': tarifa.year,
+                        'total': tarifa.total,
+                        'jornada': tarifa.jornada,
+                        'detalles': [
+                            {
+                                'tarifa_id': detalle.tarifa_id.name,
+                                'total': detalle.total,
+                                'pagado': detalle.pagado
+                            } for detalle in tarifa.detalle_ids
+                        ],
+                        'sumatoria_detalles': sum(detalle.total for detalle in tarifa.detalle_ids)  # Suma de los detalles
+                    } for tarifa in nino.tarifa_detalle_anio_ids
+                ],
+
+                # Tarifas mensuales
+                'tarifa_mensual': [
+                    {
+                        'year': tarifa.year,
+                        'month': tarifa.month,
+                        'adicional_asistencia': tarifa.adicional_asistencia,
+                        'total': tarifa.total,
+                        'jornada': tarifa.jornada,
+                        'detalles': [
+                            {
+                                'tarifa_id': detalle.tarifa_id.name,
+                                'total': detalle.total,
+                                'pagado': detalle.pagado
+                            } for detalle in tarifa.detalle_ids
+                        ],
+                        'sumatoria_detalles': sum(detalle.total for detalle in tarifa.detalle_ids)  # Suma de los detalles
+                    } for tarifa in nino.tarifa_detalle__mes_ids
+                ]
+            })
+
+        print('$$$$$$$$$$$$$$$$$$$$$$$$', ninos_data)
+        return request.render('conectu_ninos_portal.invoices_template', {
+            'ninos': ninos_data
+        })
+

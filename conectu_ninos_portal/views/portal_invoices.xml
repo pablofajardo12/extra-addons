@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="invoices_template" name="Mis Facturas de Costos">
+        <t t-call="portal.portal_layout">
+            <div class="container o_portal_invoices">
+                <h1>Facturas</h1>
+                <t t-foreach="ninos" t-as="nino">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>
+                                <t t-esc="nino['nombre_nino']" />
+                            </h2>
+                        </div>
+                        <div class="card-body">
+                            <t t-if="nino['responsable_pago']">
+                                <p>
+                                    <strong>Responsable de pago:</strong>
+                                    <t t-esc="nino['responsable_pago']" />
+                                </p>
+                            </t>
+
+                            <t t-if="not nino['tarifa_anual'] and  not nino['tarifa_mensual'] ">
+                                <p>
+                                    No hay facturas pendientes.
+                                </p>
+                            </t>
+                            
+                            <!-- Botón Tarifa Anual solo si hay tarifas anuales -->
+                            <t t-if="nino['tarifa_anual']">
+                                <button class="toggle-tarifa-anual btn btn-primary">Ver Factura Anual</button>
+                            </t>
+                            <div class="tarifa-anual" style="display:none;">
+                                <br />
+                                <h3>Factura Anual</h3>
+                                <table class="table table-bordered">
+                                    <thead class="invoice-details">
+                                        <tr>
+                                            <th>Año</th>
+                                            <th>Total</th>
+                                            <th>Detalles</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        <t t-foreach="nino['tarifa_anual']" t-as="tarifa">
+                                            <t t-if="tarifa['detalles']">
+                                                <tr>
+                                                    <td>
+                                                        <t t-esc="tarifa['year']" />
+                                                    </td>
+
+                                                    <td>
+                                                        <t t-esc="tarifa['sumatoria_detalles']" />
+                                                    </td>
+                                                    <td>
+                                                        <!-- Botón para ver detalles del pago -->
+                                                        <button
+                                                            class="toggle-detalles-pagado btn btn-secondary">Ver
+                                                            Detalles</button>
+                                                        <div class="detalles-pagado"
+                                                            style="display:none;">
+                                                            <t t-foreach="tarifa['detalles']"
+                                                                t-as="detalle">
+                                                                <br />
+                                                                <div>
+                                                                    <strong>Concepto:</strong>
+                                                                    <t
+                                                                        t-esc="detalle['tarifa_id']" />
+                                                                    <br />
+                                                                    <strong>Total:</strong>
+                                                                    <t
+                                                                        t-esc="detalle['total']" />
+                                                                    <br />
+                                                                    <strong>
+                                                                        Estado:</strong>
+                                                                    <t
+                                                                        t-esc="detalle['pagado'] if detalle['pagado'] else 'Pendiente'" />
+                                                                </div>
+                                                            </t>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Botón Tarifa Mensual solo si hay tarifas mensuales -->
+                            <t t-if="nino['tarifa_mensual']">
+                                <button class="toggle-tarifa-mensual btn btn-primary">Ver Factura
+                                    Mensual</button>
+                            </t>
+                            <div class="tarifa-mensual" style="display:none;">
+                                <br />
+                                <h3>Factura Mensual</h3>
+                                <table class="table table-bordered">
+                                    <thead class="invoice-details">
+                                        <tr>
+                                            <th>Año</th>
+                                            <th>Mes</th>
+                                            <th>Total</th>
+                                            <th>Detalles</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="nino['tarifa_mensual']" t-as="tarifa">
+                                            <t t-if="tarifa['detalles']">
+                                                <tr>
+                                                    <td>
+                                                        <t t-esc="tarifa['year']" />
+                                                    </td>
+                                                    <td>
+                                                        <t t-esc="tarifa['month']" />
+                                                    </td>
+                                                    <td>
+                                                        <t t-esc="tarifa['sumatoria_detalles']" />
+                                                    </td>
+                                                    <td>
+                                                        <!-- Botón para ver detalles del pago -->
+                                                        <button
+                                                            class="toggle-detalles-pagado btn btn-secondary">Ver
+                                                            Detalles</button>
+                                                        <div class="detalles-pagado"
+                                                            style="display:none;">
+                                                            <t t-foreach="tarifa['detalles']"
+                                                                t-as="detalle">
+                                                                <br />
+                                                                <div>
+                                                                    <strong>Concepto:</strong>
+                                                                    <t t-esc="detalle['tarifa_id']" />
+                                                                    <br />
+                                                                    <strong>Total:</strong>
+                                                                    <t t-esc="detalle['total']" />
+                                                                    <br />
+                                                                    <strong>Estado:</strong>
+                                                                    <t
+                                                                        t-esc="detalle['pagado'] if detalle['pagado'] else 'Pendiente'" />
+                                                                </div>
+                                                            </t>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <hr />
+                </t>
+            </div>
+        </t>
+    </template>
+
+
+</odoo>

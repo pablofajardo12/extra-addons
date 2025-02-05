@@ -43,6 +43,7 @@
         "views/portal_events.xml",
         "views/portal_teachers.xml",
         "views/conectu_ninos_gallery_form_view.xml",
+        "views/portal_invoices.xml",
         "wizard/create_partner_wizard_views.xml",
     ],
     'demo': [

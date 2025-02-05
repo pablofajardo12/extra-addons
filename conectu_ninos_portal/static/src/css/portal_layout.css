@@ -320,3 +320,8 @@
         justify-content: center;
     }
 }
+
+.invoice-details{
+    background-color: #0d2947;
+    color: white;
+}
