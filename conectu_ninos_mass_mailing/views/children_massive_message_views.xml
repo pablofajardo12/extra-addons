@@ -20,23 +20,20 @@
             <form string="Mensajes Masivos">
                 <header>
                     <button name="send_massive_message" string="Enviar" type="object"
-                    attrs="{'invisible': [('state', '!=', 'draft')]}"
+                        attrs="{'invisible': [('state', '!=', 'draft')]}"
                         class="btn-primary" />
                     <field name="state" widget="statusbar" />
                 </header>
                 <sheet>
-                    <div class="oe_title">
-                        <label for="subject" />
-                        <h1>
-                            <field name="subject" placeholder="Subject..." />
-                        </h1>
-                    </div>
-                    <group>
-                        <field name="body_html" widget="html" />
+                    <div class="oe_button_box" name="button_box" />
+                    <group col="2">
+                        <field name="subject" placeholder="Subject..." colspan="2" />
+                        <field name="body_html" widget="html" colspan="2" />
                         <field name="centros" widget="many2many_tags" />
                         <field name="grupos" widget="many2many_tags" />
                     </group>
                 </sheet>
+
                 <!-- Chatter -->
                 <div class="oe_chatter">
                     <field name="message_follower_ids" groups="base.group_user" />

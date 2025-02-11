@@ -80,7 +80,6 @@ odoo.define('portal_messages', function (require) {
         },
 
         start: function () {
-            console.log('Email app started');
 
             const messages = this._fetchMessages('inbox');
             const $inbox = $('.email-items');

@@ -6,6 +6,7 @@ class ChildrenMassiveMessage(models.Model):
     _name = 'children.massive.message'
     _description = 'Children Massive Message'
     _inherit = 'mail.thread'
+    _rec_name = 'subject'
 
     name = fields.Char(string='Name', compute='_compute_name', store=True)
     subject = fields.Char(string='Asunto', required=True)
