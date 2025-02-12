@@ -185,9 +185,12 @@ odoo.define('portal_messages', function (require) {
 
                 $preview.addClass('show');
 
-                var $replyBox = $(this.renderReplyBox());
-                $preview.append($replyBox);
-
+                // Agregar caja de respuesta si es un mensaje recibido
+                if (messageData.can_reply) {
+                    const $replyBox = $(this.renderReplyBox());
+                    $preview.append($replyBox);
+                }
+                
             } catch (error) {
                 console.error('Error loading message:', error);
                 $preview.html(this._getErrorHtml('Error loading message'));

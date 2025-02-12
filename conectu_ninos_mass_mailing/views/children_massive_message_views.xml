@@ -19,7 +19,7 @@
         <field name="arch" type="xml">
             <form string="Mensajes Masivos">
                 <header>
-                    <button name="send_massive_message" string="Enviar" type="object"
+                    <button name="action_send_message" string="Enviar" type="object"
                         attrs="{'invisible': [('state', '!=', 'draft')]}"
                         class="btn-primary" />
                     <field name="state" widget="statusbar" />
@@ -27,10 +27,16 @@
                 <sheet>
                     <div class="oe_button_box" name="button_box" />
                     <group col="2">
-                        <field name="subject" placeholder="Subject..." colspan="2" />
-                        <field name="body_html" widget="html" colspan="2" />
-                        <field name="centros" widget="many2many_tags" />
-                        <field name="grupos" widget="many2many_tags" />
+                        <field name="subject" placeholder="Asunto..." colspan="2"
+                            attrs="{'readonly': [('state', '!=', 'draft')]}" />
+                        <field name="body_html" widget="html" colspan="2"
+                            attrs="{'readonly': [('state', '!=', 'draft')]}" />
+                        <field name="attachment_ids" widget="many2many_binary"
+                            string="Adjuntar archivo"  colspan="2" attrs="{'readonly': [('state', '!=', 'draft')]}" />
+                        <field name="centros" widget="many2many_tags"
+                            attrs="{'readonly': [('state', '!=', 'draft')]}" />
+                        <field name="grupos" widget="many2many_tags"
+                            attrs="{'readonly': [('state', '!=', 'draft')]}" />
                     </group>
                 </sheet>
 

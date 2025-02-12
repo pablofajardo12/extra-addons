@@ -161,6 +161,7 @@ class CustomerPortalExtended(CustomerPortal):
             }
 
         data = {
+            'can_reply': message.author_id.id != request.env.user.partner_id.id,
             'id': message.id,
             'subject': message.subject,
             'body': message.body,
