@@ -109,7 +109,7 @@
                 <t t-call="conectu_ninos_portal.sidebar_menu_portal" />
                 <div class="container-fluid">
                     <button id="hamburger_menu" class="menu-toggle">
-                    ☰
+                        ☰
                     </button>
 
                     <t t-raw="0" />
@@ -169,6 +169,7 @@
 
     <template id="portal_my_home" name="Show Children" customize_show="True"
         inherit_id="portal.portal_my_home" priority="40">
+
         <xpath expr="//t[@t-call='portal.portal_layout']" position="replace">
             <t t-call="conectu_ninos_portal.conectu_portal_layout">
                 <div class="o_portal_docs" style="display:none;"></div>
@@ -186,36 +187,70 @@
                         página -->
                         <t t-set="gallery_info"
                             t-value="request.env['gallery.form'].get_filtered_gallery(page=page, per_page=10)" />
+                        <t t-if="gallery_info['gallery_data']">
+                            <!-- Mostrar las imágenes de la galería -->
+                            <t t-foreach="gallery_info['gallery_data']" t-as="item">
+                                <div class="card col-3">
+                                    <!-- Imagen de la galería, verificando si tiene imagen -->
+                                    <t t-if="item['image']">
+                                        <img class=""
+                                            t-attf-src="data:image/png;base64,{{item['image']}}"
+                                            alt="Gallery Image" />
+                                    </t>
+                                    <div class="card__content">
+                                        <p class="card__title" t-esc="item['name']" />
+                                        <p class="card__description" t-esc="item['description']" />
+                                    </div>
+                                </div>
+                            </t>
 
-                        <!-- Mostrar las imágenes de la galería -->
-                        <t t-foreach="gallery_info['gallery_data']" t-as="item">
-                            <div class="card col-3">
-                                <!-- Imagen de la galería, verificando si tiene imagen -->
-                                <t t-if="item['image']">
-                                    <img class=""
-                                        t-attf-src="data:image/png;base64,{{item['image']}}"
-                                        alt="Gallery Image" />
+                            <!-- Paginación -->
+                            <div class="pagination col-12">
+                                <t t-if="gallery_info['current_page'] &gt; 1">
+                                    <a
+                                        t-att-href="'/my?page=' + str(gallery_info['current_page'] - 1)"
+                                        class="previous">Anterior</a>
                                 </t>
-                                <div class="card__content">
-                                    <p class="card__title" t-esc="item['name']" />
-                                    <p class="card__description" t-esc="item['description']" />
+                                <span>Página <t t-esc="gallery_info['current_page']" /> de <t
+                                        t-esc="gallery_info['total_pages']" /></span>
+                                <t
+                                    t-if="gallery_info['current_page'] &lt; gallery_info['total_pages']">
+                                    <a
+                                        t-att-href="'/my?page=' + str(gallery_info['current_page'] + 1)"
+                                        class="next">Siguiente</a>
+                                </t>
+                            </div>
+
+                        </t>
+
+                        <t t-if="not gallery_info['gallery_data']">
+                            <div class="flex items-center justify-center">
+                                <div
+                                    class="bg-white rounded-lg shadow-xl max-w-md w-full overflow-hidden center">
+                                    <div class="p-8">
+                                        <div class="flex justify-center mb-6">
+                                            <svg class="w-32 h-32" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <circle cx="12" cy="12" r="11" fill="#EF4444" /> <!--
+                                                Rojo -->
+                                                <path d="M8 8L16 16M16 8L8 16" stroke="white"
+                                                    stroke-width="2" stroke-linecap="round"
+                                                    stroke-linejoin="round" />
+                                            </svg>
+
+                                        </div>
+                                        <h2
+                                            class="text-2xl font-bold text-center text-gray-800 mb-2">
+                                            ¡Oops! No se han registrado imagenes.
+                                        </h2>
+                                        <p class="text-center text-gray-600 mb-6">
+                                            Parece que no se han añadido imagenes a la galeria.
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         </t>
 
-                        <!-- Paginación -->
-                        <div class="pagination col-12">
-                            <t t-if="gallery_info['current_page'] &gt; 1">
-                                <a t-att-href="'/my?page=' + str(gallery_info['current_page'] - 1)"
-                                    class="previous">Anterior</a>
-                            </t>
-                            <span>Página <t t-esc="gallery_info['current_page']" /> de <t
-                                    t-esc="gallery_info['total_pages']" /></span>
-                            <t t-if="gallery_info['current_page'] &lt; gallery_info['total_pages']">
-                                <a t-att-href="'/my?page=' + str(gallery_info['current_page'] + 1)"
-                                    class="next">Siguiente</a>
-                            </t>
-                        </div>
                     </div>
                 </div>
             </t>

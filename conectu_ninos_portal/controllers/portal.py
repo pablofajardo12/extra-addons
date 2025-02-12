@@ -318,6 +318,22 @@ class ConectuNinosPortal(http.Controller):
             '|', ('familiar1', '=', partner.id), 
             ('familiar2', '=', partner.id)
         ])
+        
+        meses = {
+            1: "Enero",
+            2: "Febrero",
+            3: "Marzo",
+            4: "Abril",
+            5: "Mayo",
+            6: "Junio",
+            7: "Julio",
+            8: "Agosto",
+            9: "Septiembre",
+            10: "Octubre",
+            11: "Noviembre",
+            12: "Diciembre"
+        }
+
 
         ninos_data = []
         for nino in ninos:
@@ -351,7 +367,7 @@ class ConectuNinosPortal(http.Controller):
                 'tarifa_mensual': [
                     {
                         'year': tarifa.year,
-                        'month': tarifa.month,
+                        'month': meses[int(tarifa.month)],
                         'adicional_asistencia': tarifa.adicional_asistencia,
                         'total': "{:,.0f}".format(tarifa.total).replace(',', '.'),
                         'jornada': tarifa.jornada,

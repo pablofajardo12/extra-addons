@@ -43,7 +43,7 @@
             <field name="name">Formulario Galería</field>
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">gallery.form</field>
-            <field name="view_mode">kanban,form</field>
+            <field name="view_mode">kanban,form,tree</field>
             <field name="target">current</field>
             <field name="context">{'page': 1}</field>
         </record>
