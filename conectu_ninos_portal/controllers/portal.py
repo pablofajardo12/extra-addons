@@ -334,16 +334,16 @@ class ConectuNinosPortal(http.Controller):
                 'tarifa_anual': [
                     {
                         'year': tarifa.year,
-                        'total': tarifa.total,
+                        'total': "{:,.0f}".format(tarifa.total).replace(',', '.'),
                         'jornada': tarifa.jornada,
                         'detalles': [
                             {
                                 'tarifa_id': detalle.tarifa_id.name,
-                                'total': detalle.total,
-                                'pagado': detalle.pagado
+                                'total': "{:,.0f}".format(detalle.total).replace(',', '.'),
+                                'pagado': "Pagado" if detalle.pagado else "Pendiente"
                             } for detalle in tarifa.detalle_ids
                         ],
-                        'sumatoria_detalles': sum(detalle.total for detalle in tarifa.detalle_ids)  # Suma de los detalles
+                        'sumatoria_detalles': "{:,.0f}".format(sum(detalle.total for detalle in tarifa.detalle_ids)).replace(',', '.')  # Suma de los detalles
                     } for tarifa in nino.tarifa_detalle_anio_ids
                 ],
 
@@ -353,21 +353,20 @@ class ConectuNinosPortal(http.Controller):
                         'year': tarifa.year,
                         'month': tarifa.month,
                         'adicional_asistencia': tarifa.adicional_asistencia,
-                        'total': tarifa.total,
+                        'total': "{:,.0f}".format(tarifa.total).replace(',', '.'),
                         'jornada': tarifa.jornada,
                         'detalles': [
                             {
                                 'tarifa_id': detalle.tarifa_id.name,
-                                'total': detalle.total,
-                                'pagado': detalle.pagado
+                                'total': "{:,.0f}".format(detalle.total).replace(',', '.'),
+                                'pagado': "Pagado" if detalle.pagado else "Pendiente"
                             } for detalle in tarifa.detalle_ids
                         ],
-                        'sumatoria_detalles': sum(detalle.total for detalle in tarifa.detalle_ids)  # Suma de los detalles
+                        'sumatoria_detalles': "{:,.0f}".format(sum(detalle.total for detalle in tarifa.detalle_ids)).replace(',', '.')  # Suma de los detalles
                     } for tarifa in nino.tarifa_detalle__mes_ids
                 ]
             })
 
-        print('$$$$$$$$$$$$$$$$$$$$$$$$', ninos_data)
         return request.render('conectu_ninos_portal.invoices_template', {
             'ninos': ninos_data
         })
