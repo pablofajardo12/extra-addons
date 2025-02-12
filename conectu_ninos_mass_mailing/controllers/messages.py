@@ -11,32 +11,73 @@ import base64
 _logger = logging.getLogger(__name__)
 
 class CustomerPortalExtended(CustomerPortal):
-
-    def _messages_domain(self):
+    
+    def _get_children_groups(self):
         """
-        Devuelve un dominio que filtra los mensajes de los niños a cargo del usuario.
+        Devuelve los grupos de los niños a cargo del usuario.
         """
         children_domain = [
             '|',
             '|',
             ('familiar1', '=', request.env.user.partner_id.id),
             ('familiar2', '=', request.env.user.partner_id.id),
-            ('message_partner_ids', 'child_of',
-             [request.env.user.partner_id.id]),
+            ('message_partner_ids', 'child_of', [request.env.user.partner_id.id]),
         ]
 
-        children = request.env['conectu_ninos.children'].sudo().search(
-            children_domain)
+        children = request.env['conectu_ninos.children'].sudo().search(children_domain)
+        return children.mapped('grupo_id')
+
+    def _get_children_centros(self):
+        """
+        Devuelve los centros de los niños a cargo del usuario.
+        """
+        children_domain = [
+            '|',
+            '|',
+            ('familiar1', '=', request.env.user.partner_id.id),
+            ('familiar2', '=', request.env.user.partner_id.id),
+            ('message_partner_ids', 'child_of', [request.env.user.partner_id.id]),
+        ]
+
+        children = request.env['conectu_ninos.children'].sudo().search(children_domain)
+        return children.mapped('school_id')
+
+    def _messages_domain(self):
+        """
+        Devuelve un dominio que filtra los mensajes de los niños a cargo del usuario
+        y los mensajes masivos destinados a sus grupos o centros.
+        """
+        # Obtener los grupos y centros de los hijos
+        user_children_groups = self._get_children_groups()
+        user_children_centros = self._get_children_centros()
+        
+        # Obtener los mensajes masivos que corresponden a los grupos o centros
+        massive_messages = request.env['children.massive.message'].sudo().search([
+            '|',
+            ('grupos', 'in', user_children_groups.ids),
+            ('centros', 'in', user_children_centros.ids)
+        ])
+
+        # Obtener los niños del usuario
+        children_domain = [
+            '|',
+            '|',
+            ('familiar1', '=', request.env.user.partner_id.id),
+            ('familiar2', '=', request.env.user.partner_id.id),
+            ('message_partner_ids', 'child_of', [request.env.user.partner_id.id]),
+        ]
+        children = request.env['conectu_ninos.children'].sudo().search(children_domain)
 
         return [
-            '&', # todos los mesnajes de niños o masivos que no sean internos
-            '|', # todos los mensajes de los niños o masivos
-            '&', # todos los mensajes de los niños
+            '&',  # Todos los mensajes que no sean internos
+            ('is_internal', '=', False),
+            '|',  # O son mensajes de los niños O son mensajes masivos relevantes
+            '&',  # Mensajes directos de los niños
             ('model', '=', 'conectu_ninos.children'),
             ('res_id', 'in', children.ids),
-            # todos los mensajes masivos
+            '&',  # Mensajes masivos para grupos/centros relevantes
             ('model', '=', 'children.massive.message'),
-            ('is_internal', '=', False)
+            ('res_id', 'in', massive_messages.ids)
         ]
 
     def _prepare_home_portal_values(self, counters):

@@ -20,15 +20,44 @@ odoo.define('portal_messages', function (require) {
         currentMessageId: null,
         replyBox: null,
 
-        _fetchMessages: function (inbox) {
-            return this._rpc({
-                route: `/my/messages`,
-                params: { inbox }
-            });
+        init: function () {
+            this._super.apply(this, arguments);
+            this.loadingStates = {
+                messages: false,
+                currentMessage: false,
+                attachments: false,
+                reply: false
+            };
+        },
+
+        _showLoader: function ($container) {
+            const loaderHtml = `
+                <div class="loader-container text-center py-4">
+                    <i class="fa fa-spinner fa-spin fa-2x"></i>
+                    <div class="loader-text mt-2">Cargando...</div>
+                </div>
+            `;
+            $container.html(loaderHtml);
+        },
+
+        async _fetchMessages(inbox) {
+            var $inbox = $('.email-items');
+            this._showLoader($inbox);
+
+            try {
+                const messages = await this._rpc({
+                    route: `/my/messages`,
+                    params: { inbox }
+                });
+                return messages;
+            } catch (error) {
+                console.error('Error in _fetchMessages:', error);
+                return null;
+            }
         },
 
         _fetchReceivedEmails: async function (ev) {
-            ev.preventDefault();    
+            ev?.preventDefault();
             const messages = await this._fetchMessages('inbox');
 
             const $inbox = $('.email-items');
@@ -37,7 +66,7 @@ odoo.define('portal_messages', function (require) {
         },
 
         _fetchSentEmails: async function (ev) {
-            ev.preventDefault();
+            ev?.preventDefault();
             const messages = await this._fetchMessages('sent');
 
             const $inbox = $('.email-items');
@@ -55,23 +84,36 @@ odoo.define('portal_messages', function (require) {
             `;
         },
 
-        _renderMessages: function (messages) {
+        _renderMessages(messages) {
+            if (!messages) {
+                console.warn('Messages is undefined or null');
+                return this._renderNoMessages();
+            }
+
+            if (!Array.isArray(messages)) {
+                console.warn('Messages is not an array:', messages);
+                return this._renderNoMessages();
+            }
+
+            if (messages.length === 0) {
+                return this._renderNoMessages();
+            }
+
             const header = this._renderMessagesTableHeader();
 
             const messagesHtml = messages.map(message => {
-                const subject = message.model === 'children.massive.message' ?
-                    `Notificación masiva${message.subject ? ': ' + message.subject : ''}` :
-                    message.res_id ?
-                        (message.record_name || message.subject) :
-                        message.subject;
+                if (!message) return '';
+
+                const subject = this._getMessageSubject(message);
+
                 return `
-                    <div class="email-item unread" data-message-id="${message.id}">
-                        <div class="sender">${message.author}</div>
+                    <div class="email-item unread" data-message-id="${message.id || ''}">
+                        <div class="sender">${_.escape(message.author || '')}</div>
                         <div class="content">
-                            <div class="subject">${subject || ''}</div>
-                            <div class="preview">${message.body_preview || ''}</div>
+                            <div class="subject">${_.escape(subject || '')}</div>
+                            <div class="preview">${_.escape(message.body_preview || '')}</div>
                         </div>
-                        <div class="time">${message.date || ''}</div>
+                        <div class="time">${_.escape(message.date || '')}</div>
                     </div>
                 `;
             }).join('');
@@ -79,17 +121,59 @@ odoo.define('portal_messages', function (require) {
             return header + messagesHtml;
         },
 
-        start: function () {
+        _renderNoMessages: function () {
+            return `
+                <div class="no-messages-container text-center py-4">
+                    <div class="no-messages-icon mb-3">
+                        <i class="fa fa-envelope-o fa-3x text-muted"></i>
+                    </div>
+                    <div class="no-messages-text text-muted">
+                        No hay mensajes para mostrar
+                    </div>
+                </div>
+            `;
+        },
 
-            const messages = this._fetchMessages('inbox');
+        _getMessageSubject: function (message) {
+            if (!message) return '';
+
+            if (message.model === 'children.massive.message') {
+                return `Notificación masiva${message.subject ? ': ' + message.subject : ''}`;
+            }
+
+            if (message.res_id) {
+                return message.record_name || message.subject || '';
+            }
+
+            return message.subject || '';
+        },
+
+        async start() {
+            await this._super(...arguments);
+            return this._initializeMessages();
+        },
+
+        async _initializeMessages() {
             const $inbox = $('.email-items');
 
-            messages.then(data => {
-                const html = this._renderMessages(data);
-                $inbox.html(html);
-            });
+            try {
+                $inbox.html(this._getLoaderHtml());
 
-            return this._super();
+                const messages = await this._fetchMessages('inbox');
+
+                if (!messages) {
+                    console.warn("No messages received from server");
+                    $inbox.html(this._renderNoMessages());
+                    return;
+                }
+
+                const html = this._renderMessages(messages);
+                $inbox.html(html);
+
+            } catch (error) {
+                console.error('Error initializing messages:', error);
+                $inbox.html(this._getErrorHtml('Error al cargar los mensajes'));
+            }
         },
 
         _hideEmailView: function (ev) {
@@ -148,11 +232,10 @@ odoo.define('portal_messages', function (require) {
 
         _loadMessage: async function (messageId) {
             const $preview = $('.email-view');
-
-            $preview.html(this._getLoaderHtml());
+            this._showLoader($preview);
 
             try {
-                // Cargar datos principales del mensaje
+                // Load message data
                 const messageData = await this._rpc({
                     route: '/my/messages/message/' + messageId
                 });
@@ -162,38 +245,39 @@ odoo.define('portal_messages', function (require) {
                     return;
                 }
 
-                // Renderizar contenido base del mensaje
+                // Render base message content
                 $preview.html(this._renderMessage(messageData));
 
-                // Cargar y renderizar adjuntos
-                const attachments = await this._fetchAttachments(messageId);
-                let attachmentsHtml = '';
+                // Show loader for attachments in a separate container
+                const $attachmentsContainer = $('<div class="attachments-container"></div>');
+                $preview.append($attachmentsContainer);
+                this._showLoader($attachmentsContainer);
 
+                // Load and render attachments
+                const attachments = await this._fetchAttachments(messageId);
                 if (attachments.length > 0) {
-                    // Construir sección de adjuntos
-                    attachmentsHtml = `
+                    const attachmentsHtml = `
                         <div class="attachments">
                             <h6>Adjuntos (${attachments.length})</h6>
                             ${attachments.map(attachment => this._renderAttachment(attachment)).join('')}
                         </div>
                     `;
+                    $attachmentsContainer.html(attachmentsHtml);
+                } else {
+                    $attachmentsContainer.remove();
                 }
 
-                // Agregar adjuntos al final del contenido
-                $preview.append(attachmentsHtml);
                 this._handleInternalLinks();
-
                 $preview.addClass('show');
 
-                // Agregar caja de respuesta si es un mensaje recibido
+                // Add reply box if message can be replied to
                 if (messageData.can_reply) {
                     const $replyBox = $(this.renderReplyBox());
                     $preview.append($replyBox);
                 }
-                
             } catch (error) {
                 console.error('Error loading message:', error);
-                $preview.html(this._getErrorHtml('Error loading message'));
+                $preview.html(this._getErrorHtml('Error al cargar el mensaje'));
             }
         },
 
@@ -329,7 +413,7 @@ odoo.define('portal_messages', function (require) {
             });
         },
 
-        _onSendReply: function (ev) {
+        _onSendReply: async function (ev) {
             if (!this.currentMessageId) {
                 this._showToast('error', 'Selecciona un mensaje primero');
                 return;
@@ -343,13 +427,18 @@ odoo.define('portal_messages', function (require) {
                 return;
             }
 
-            this._rpc({
-                route: '/my/messages/reply',
-                params: {
-                    message_id: this.currentMessageId,
-                    body: reply
-                }
-            }).then(data => {
+            const $replyBox = this.$('.reply-box');
+            this._showLoader($replyBox);
+
+            try {
+                const data = await this._rpc({
+                    route: '/my/messages/reply',
+                    params: {
+                        message_id: this.currentMessageId,
+                        body: reply
+                    }
+                });
+
                 if (data.error) {
                     this._showToast('error', data.error);
                     return;
@@ -358,7 +447,10 @@ odoo.define('portal_messages', function (require) {
                 this._showToast('success', 'Respuesta enviada');
                 $replyInput.val('');
                 this._removeReplyBox();
-            });
+            } catch (error) {
+                console.error('Error sending reply:', error);
+                this._showToast('error', 'Error al enviar la respuesta');
+            }
         },
 
         // Helper para notificaciones (sin cambiar estilos)
