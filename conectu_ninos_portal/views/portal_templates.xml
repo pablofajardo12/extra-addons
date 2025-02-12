@@ -295,7 +295,8 @@
 
                             <div
                                 class="rounded-xl border bg-card text-card-foreground shadow p-6 hover:shadow-lg transition-shadow">
-                                <a t-attf-href="/my/children/#{child.id}" class="block">
+                                <a t-attf-href="/my/children/#{child.id}"
+                                    class="block hover:no-underline">
                                     <div class="flex items-center gap-4">
                                         <img t-att-src="avatar_source"
                                             class="card-img-top card-img-nino img-fluid rounded-circle me-3"
@@ -308,7 +309,9 @@
                                             <div class="flex gap-2 mt-1 flex-wrap">
                                                 <div
                                                     class="inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                                                    t-esc="child.grupo_id.name" />
+                                                >
+                                                Grupo: <t t-esc="child.grupo_id.name" />
+                                                </div>
 
                                                 <div
                                                     class="inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-foreground">

@@ -32,7 +32,6 @@ class ChildrenMassiveMessage(models.Model):
     grupos = fields.Many2many(
         'conectu_centros.grupos',
         string='Grupos',
-        domain="[('centro_gru_id', 'in', centros)]",
         tracking=True
     )
     state = fields.Selection([
