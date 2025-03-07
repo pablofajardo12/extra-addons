@@ -210,13 +210,14 @@ class CustomerPortal(CustomerPortal):
             'datas': base64.b64encode(file_content),
             'res_model': 'lineas.documentos',  # Modelo al que se vincula
             'res_id': linea.id if linea else 0,  # Vincular la linea si existe, si no a child
+            'public': True # SE indica que el documento queda publico, para que los usuarios portal puedan verlo
         }
 
         if linea and linea.attachment_id:  # Update if linea and attachment exists.
             linea.attachment_id.write(vals)
             return linea.attachment_id
         else:
-            attachment_id = request.env['ir.attachment'].create(vals)
+            attachment_id = request.env['ir.attachment'].sudo().create(vals)
             return attachment_id
 
 
@@ -227,7 +228,7 @@ class ChildReportController(http.Controller):
         try:
             informe_model = request.env[model_name]
             informe = informe_model.sudo().browse(informe_id)
-            report_name = informe._get_report_name()
+            report_name = informe.sudo()._get_report_name()
 
             if model_name in [
                 'conectu_ninos.seg_sonadores0',
