@@ -5,13 +5,21 @@ import xlsxwriter
 from odoo.exceptions import UserError
 from odoo.tools.misc import xlsxwriter
 import base64
+from odoo.http import request
 
 
 
 class InformeAsistencia(models.TransientModel):
     _name = 'informe.asistencia'
 
-    grupos = fields.Many2many( string='Grupos',comodel_name='conectu_centros.grupos')
+    grupos = fields.Many2many( string='Grupos',comodel_name='conectu_centros.grupos',domain=lambda self: [('id', 'in', self._get_user_centros())])
+    @api.model
+    def _get_user_centros(self):
+        maestro =  self.env['hr.employee'].search([('user_id','=',self.env.user.id)])
+        grupos = maestro.grupos_asignados
+        
+        return grupos.ids      
+        
     fecha_inicio = fields.Date(string='Fecha Inicio', required=True)
     fecha_fin = fields.Date(string='Fecha Fin',required=True)
 

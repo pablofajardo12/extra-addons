@@ -32,8 +32,15 @@ class ChildrenMassiveMessage(models.Model):
     grupos = fields.Many2many(
         'conectu_centros.grupos',
         string='Grupos',
-        tracking=True
+        tracking=True,
+        domain=lambda self: [('id', 'in', self._get_user_centros())]
     )
+    
+    @api.model
+    def _get_user_centros(self):
+        maestro =  self.env['hr.employee'].search([('user_id','=',self.env.user.id)])
+        grupos = maestro.grupos_asignados
+        return grupos.ids      
     state = fields.Selection([
         ('draft', 'Draft'),
         ('sent', 'Sent'),
