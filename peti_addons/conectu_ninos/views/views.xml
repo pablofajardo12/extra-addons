@@ -374,7 +374,7 @@
                                             <field name="total"/>                                           
                                             <field name="jornada" invisible="1"/>                                                                                      
                                             <button name="action_open_detalle_tarifa_nino_form" type="object" string="Detalles" class="oe_highlight"/> 
-                                            <button name="copy" type="object" string="Duplicar" class="oe_highlight"/> 
+                                            <!-- <button name="copy" type="object" string="Duplicar" class="oe_highlight"/>  -->
                                         </tree>
                                     </field>
                                     <field name="referido"/>
