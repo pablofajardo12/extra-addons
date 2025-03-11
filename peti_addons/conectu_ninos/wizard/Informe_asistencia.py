@@ -15,10 +15,11 @@ class InformeAsistencia(models.TransientModel):
     grupos = fields.Many2many( string='Grupos',comodel_name='conectu_centros.grupos',domain=lambda self: [('id', 'in', self._get_user_centros())])
     @api.model
     def _get_user_centros(self):
+         #ajusta lógica es que el usuario esté en el grupo
         maestro =  self.env['hr.employee'].search([('user_id','=',self.env.user.id)])
-        grupos = maestro.grupos_asignados
-        
-        return grupos.ids      
+        grupos = self.env['conectu_centros.grupos'].search([('user_id','=',self.env.user.id)])
+        #grupos = maestro.grupos_asignados
+        return grupos.ids         
         
     fecha_inicio = fields.Date(string='Fecha Inicio', required=True)
     fecha_fin = fields.Date(string='Fecha Fin',required=True)
