@@ -17,7 +17,7 @@ class Ninotarifa(models.Model):
     year = fields.Char('Año', required=True,
                        help='Año ',default=lambda self: str(fields.Date.today().year))
     month = fields.Selection(selection=[('1', 'Enero'), ('2', 'Febrero'), ('3', 'Marzo'), ('4', 'Abril'), ('5', 'Mayo'), ('6', 'Junio'),
-         ('7', 'Julio'),('8', 'Agosto'), ('9', 'Septiembre'), ('10', 'Octubre'), ('11', 'Noviembre'), ('12', 'Diciembre')], string="Mes" )  
+         ('7', 'Julio'),('8', 'Agosto'), ('9', 'Septiembre'), ('10', 'Octubre'), ('11', 'Noviembre'), ('12', 'Diciembre')], string="Mes", copy=False)  
 
     children_id = fields.Many2one('conectu_ninos.children', string='Niño',index=True, required=True,  ondelete="cascade", )
 
@@ -32,7 +32,7 @@ class Ninotarifa(models.Model):
 
     total = fields.Integer('total', compute='_compute_total_tarifa')
 
-    adicional_asistencia = fields.Integer('Valor Adicional asistencias', help='Valor calculado con el total de lo registrado en asistencias ( desayuno, almuerzo, horas adicionales)',compute='_compute_total_asistencia')
+    adicional_asistencia = fields.Integer('Valor Adicional asistencias', help='Valor calculado con el total de lo registrado en asistencias ( desayuno, almuerzo, horas adicionales)',compute='_compute_total_asistencia', copy=False)
 
    
 
@@ -113,9 +113,12 @@ class Ninotarifa(models.Model):
     def _check_unique_tarifa(self):
         for record in self:
             if self.search_count([('year', '=', record.year), ('children_id', '=', record.children_id.id), ('month' , '=' , record.month)]) > 1:
+                #Valida si la tarifa es mensual, que no encuentre una con el mismo mes 
                 if record.month:
                     raise ValidationError('La tarifa ya existe para este año y mes.')
-                raise ValidationError('La tarifa ya existe para este año y niño.')
+                #si la tarifa es mensual y no tiene seleccionado aún mes, la permita guardar así, se usa para duplicar registros
+                if record.tipo_tarifa != 'mensual':
+                    raise ValidationError('La tarifa ya existe para este año y niño.')
 
     @api.depends('year', 'month' , 'children_id')
     def _compute_name(self):
