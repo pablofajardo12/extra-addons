@@ -38,8 +38,10 @@ class ChildrenMassiveMessage(models.Model):
     
     @api.model
     def _get_user_centros(self):
+        #ajusta lógica es que el usuario esté en el grupo
         maestro =  self.env['hr.employee'].search([('user_id','=',self.env.user.id)])
-        grupos = maestro.grupos_asignados
+        grupos = self.env['conectu_centros.grupos'].search([('user_id','=',self.env.user.id)])
+        #grupos = maestro.grupos_asignados
         return grupos.ids      
     state = fields.Selection([
         ('draft', 'Draft'),
