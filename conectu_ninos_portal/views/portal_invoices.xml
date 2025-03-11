@@ -59,8 +59,7 @@
 
                             <!-- Botón Tarifa Anual solo si hay tarifas anuales -->
                             <t t-if="nino['tarifa_anual']">
-                                <button class="toggle-tarifa-anual btn btn-primary">Ver Factura
-                                    Anual</button>
+                                <button class="toggle-tarifa-anual btn btn-primary">Ver Matrícula</button>
                             </t>
                             <div class="tarifa-anual" style="display:none;">
                                 <br />
