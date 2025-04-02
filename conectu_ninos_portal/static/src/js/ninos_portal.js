@@ -1,5 +1,9 @@
 $(document).ready(function () {
 
+    $('#childDetailsTabs .nav-link').on('shown.bs.tab', function (e) {
+        $('h3.title_action').text($(this).text());
+    });
+
     $("a[data-tab]").click(function (e) {
         e.preventDefault();
         var tabId = $(this).attr('data-tab');

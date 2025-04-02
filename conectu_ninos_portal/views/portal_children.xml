@@ -611,6 +611,7 @@
                             </ul>
 
                             <div class="tab-content" id="childDetailsTabsContent">
+                                <h3 class="title_action">Documentos</h3>
                                 <div class="tab-pane fade show active" id="documents"
                                     role="tabpanel" aria-labelledby="documents-tab">
 
