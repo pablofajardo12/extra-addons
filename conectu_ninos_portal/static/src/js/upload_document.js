@@ -38,8 +38,10 @@ $(document).ready(function () {
                 $fileInput.val('');
                 return;
             }
-            if (file.type !== 'application/pdf') {
-                showToast("Error", "El archivo debe ser un PDF.", "danger");
+            console.log(file.type)
+            const allowedTypes = ['application/pdf', 'image/png', 'image/jpeg', 'image/jpg'];
+            if (!allowedTypes.includes(file.type)) {
+                showToast("Error", "El archivo debe ser un PDF o una imagen.", "danger");
                 $fileInput.val('');
                 return;
             }

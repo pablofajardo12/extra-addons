@@ -161,9 +161,9 @@ class CustomerPortal(CustomerPortal):
                 if len(file_content) > max_size:
                     return json.dumps({'error_message': 'El archivo es demasiado grande. El tamaño máximo permitido es de 10MB.'})
 
-                if not attachment.filename.lower().endswith(('.pdf')):
-                    return json.dumps({'error_message': 'Solo se permiten archivos PDF.'})
-
+                if not attachment.filename.lower().endswith(('.pdf','.jpg','.png','.jpeg')):
+                    return json.dumps({'error_message': 'Solo se permiten archivos PDF o imagenes.'})
+                
                 # Validar si el archivo está vacío
                 if not file_content:
                     return json.dumps({'error_message': 'No se ha seleccionado ningún archivo o el archivo está vacío.'})

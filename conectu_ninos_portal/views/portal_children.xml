@@ -21,7 +21,7 @@
                     </select>
                 </div>
                 <div class="cursor-pointer text-center" id="uploadButton">
-                    <input type="file" accept=".pdf,.doc,.docx"
+                    <input type="file" accept=".pdf,.jpg,.png,.jpeg"
                         class="hidden" />
                     <svg xmlns="http://www.w3.org/2000/svg" width="24"
                         height="24" viewBox="0 0 24 24" fill="none"
