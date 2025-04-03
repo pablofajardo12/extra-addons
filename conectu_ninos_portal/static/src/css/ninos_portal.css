@@ -277,3 +277,14 @@
       padding-bottom: 0.75rem;
       border-bottom: 2px solid var(--gray-100);
   }  
+
+
+  @media (max-width: 540px) {
+    .center_min {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column; /* si quieres apilar elementos */
+      text-align: center;
+    }
+  }

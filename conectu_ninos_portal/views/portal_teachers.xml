@@ -65,10 +65,10 @@
                     <p>No se encontraron maestros asociados a tu cuenta.</p>
                 </t>
                 <t t-else="">
-                    <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <div class="row row-cols-1 row-cols-md-3 g-4 center_min">
                         <t t-foreach="teachers" t-as="teacher">
-                            <div class="col">
-                                <div class="card h-100">
+                            <div class="col-12 col-sm-6 col-lg-4">
+                                <div class="card" >
                                     <!-- Imagen del maestro -->
                                     <t t-if="teacher.image_1920" t-set="avatar_source"
                                         t-value="image_data_uri(teacher.image_1920)" />
