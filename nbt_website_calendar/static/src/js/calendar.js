@@ -20,6 +20,20 @@ odoo.define('nbt_website_calendar.s_calendar', function (require) {
         composeCalendar: function () {
             // ajax.loadJS('https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js').then(() => {
             var calendarEl = document.getElementById('fcalendar_portal');
+             // 1. Determinar ruta y tipo de carga según la URL actual
+            const currentPath = window.location.pathname;
+
+            let eventSourceOptions = {
+                url: '/nbt_website_calendar/events',
+                format: 'json'
+            };
+
+            if (currentPath.startsWith('/events')) {
+                eventSourceOptions = {
+                    url: '/events/data',
+                    format: 'json'
+                };
+            }
             var calendar = new FullCalendar.Calendar(calendarEl, {
                 initialView: 'dayGridMonth',
                 eventDidMount: function (info) {
@@ -35,10 +49,7 @@ odoo.define('nbt_website_calendar.s_calendar', function (require) {
                     center: 'title',
                     right: 'prev,next today',
                 },
-                events: {
-                    url: '/nbt_website_calendar/events',
-                    format: 'json',
-                },
+                events: eventSourceOptions,
                 locale: 'es',
                 buttonText: {
                     today: 'Hoy',
