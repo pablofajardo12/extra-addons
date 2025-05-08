@@ -1,7 +1,7 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_conectu_ninos_children,conectu_ninos.children,model_conectu_ninos_children,conectu_ninos_children_administrador_group,1,1,1,1
 access_conectu_ninos_children_coordinador,conectu_ninos.children.coordinador,model_conectu_ninos_children,conectu_ninos_children_coordinador_group,1,1,1,1
-access_conectu_ninos_children_educador,conectu_ninos.children.educador,model_conectu_ninos_children,conectu_ninos_children_educador_group,1,0,0,0
+access_conectu_ninos_children_educador,conectu_ninos.children.educador,model_conectu_ninos_children,conectu_ninos_children_educador_group,1,1,0,0
 access_conectu_ninos_children_user,conectu_ninos.children.user,model_conectu_ninos_children,base.group_user,1,0,0,0
 access_conectu_ninos_historial,conectu_ninos.historial,model_conectu_ninos_historial,base.group_user,1,1,1,1
 access_conectu_ninos_seg_aventureros,conectu_ninos.seg_aventureros,model_conectu_ninos_seg_aventureros,base.group_user,1,1,1,1
@@ -33,6 +33,9 @@ access_cambio_estatus,cambio.estatus,model_cambio_estatus,base.group_user,1,1,0,
 access_vulnerabilidad_familia,conectu.vulnerabilidad_familia,model_conectu_ninos_vulnerabilidad_familia,base.group_user,1,1,0,0
 access_informe_asistencia, conectu.informe_asistencia,model_informe_asistencia,base.group_user,1,1,1,1
 access_cargue_asistencia, conectu.access_cargue_asistencia,model_cargue_asistencia,base.group_user, 1,1,1,1
-
+access_conectu_ninos_register_history_line_manager,conectu_ninos_register_history_line_manager,model_conectu_ninos_register_history_line,,1,1,1,1
+access_conectu_ninos_tarifas_line,access_conectu_ninos_tarifas_line,model_children_tarifa_line,,1,1,1,1
+access_conectu_ninos_tarifas,access_conectu_ninos_tarifas,model_children_tarifa,,1,1,1,1
+access_conectu_ninos_asistencia_horas_adicionales,access_conectu_ninos_asistencia_horas_adicionales,model_asistencia_horas_adicionales,,1,1,1,1
 
 

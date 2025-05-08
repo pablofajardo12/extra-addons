@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View children.massive.message View Tree -->
+    <record id="view_children_massive_message_tree" model="ir.ui.view">
+        <field name="name">view.children.massive.message.tree</field>
+        <field name="model">children.massive.message</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="subject" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- View children.massive.message form -->
+    <record id="view_children_massive_message_form" model="ir.ui.view">
+        <field name="name">view.children.massive.message.form</field>
+        <field name="model">children.massive.message</field>
+        <field name="arch" type="xml">
+            <form string="Mensajes Masivos">
+                <header>
+                    <button name="action_send_message" string="Enviar" type="object"
+                        attrs="{'invisible': [('state', '!=', 'draft')]}"
+                        class="btn-primary" />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box" />
+                    <group col="2">
+                        <field name="subject" placeholder="Asunto..." colspan="2"
+                            attrs="{'readonly': [('state', '!=', 'draft')]}" />
+                        <field name="body_html" widget="html" colspan="2"
+                            attrs="{'readonly': [('state', '!=', 'draft')]}" />
+                        <field name="attachment_ids" widget="many2many_binary"
+                            string="Adjuntar archivo"  colspan="2" attrs="{'readonly': [('state', '!=', 'draft')]}" />
+                        <field name="centros" widget="many2many_tags"
+                            attrs="{'readonly': [('state', '!=', 'draft')]}" />
+                        <field name="grupos" widget="many2many_tags"
+                            attrs="{'readonly': [('state', '!=', 'draft')]}" />
+                    </group>
+                </sheet>
+
+                <!-- Chatter -->
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user" />
+                    <field name="message_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action children.massive.message -->
+    <record id="action_children_massive_message" model="ir.actions.act_window">
+        <field name="name">Mensajes Masivos</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">children.massive.message</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                There is no examples click here to add new Children Massive Message.
+            </p>
+        </field>
+    </record>
+
+</odoo>

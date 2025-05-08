@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="_assets_primary_variables" inherit_id="web._assets_primary_variables">
+        <xpath expr="//link[last()]" position="after">
+            <link rel="stylesheet" type="text/scss"
+                href="/aeiotu_custom_theme/static/src/scss/primary_variables.scss" />
+        </xpath>
+    </template>
+
+    <template
+        id="assets_backend"
+        name="Backend Assets (used in backend interface)"
+        inherit_id="web.assets_backend"
+    >
+        <xpath expr="//link[last()]" position="after">
+            <link rel="stylesheet" type="text/scss"
+                href="/aeiotu_custom_theme/static/src/scss/base_settings.scss" />
+        </xpath>
+    </template>
+
+    <template
+        id="assets_backend"
+        name="Open Mobile Assets"
+        inherit_id="web_responsive.assets_backend"
+    >
+        <xpath expr="//link[last()]" position="after">
+            <link
+                type="text/css"
+                rel="stylesheet"
+                href="/aeiotu_custom_theme/static/src/scss/web_responsive.scss"
+            />
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,30 @@
+#fcalendar_portal td.fc-day .fc-daygrid-day-frame:hover {
+    outline: 2px solid #fec21b;
+}
+
+:root {
+    --fc-button-text-color: #fff;
+    --fc-button-bg-color: #fec21b;
+    --fc-button-border-color: #fec21b;
+    --fc-button-hover-bg-color: #f0b91f;
+    --fc-button-hover-border-color: #f0b91f;
+    --fc-button-active-bg-color: #f0b91f;
+    --fc-button-active-border-color: #f0b91f;
+
+}
+
+#fcalendar_portal .fc-prev-button, #fcalendar_portal .fc-next-button {
+    background: transparent;
+    border: none;
+    color: #fec21b;
+}
+
+#fcalendar_portal .fc-toolbar-title{
+    color: #fec21b;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+#fcalendar_portal .fc-event-main-frame{
+    cursor: pointer;
+}

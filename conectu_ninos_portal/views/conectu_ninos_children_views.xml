@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View conectu_ninos.children form -->
+    <record id="view_conectu_ninos_children_form" model="ir.ui.view">
+        <field name="name">view.conectu_ninos.children.portal.form</field>
+        <field name="model">conectu_ninos.children</field>
+        <field name="inherit_id" ref="conectu_ninos.view_conectu_ninos_children_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='correo_fam1']" position="after">
+                <field name="familiar1" domain="[('name', '!=', False)]" />
+                <field name="user_id" readonly="1" />
+            </xpath>
+
+            <xpath expr="//notebook//page[2]//group[1]" position="after">
+                <group>
+                    <group>
+                        <div class="text-center" style="width: 100%;">
+                            <button class="oe_stat_button oe_highlight" type="object"
+                                name="action_sync_familiar1"
+                                string="Sincronizar"
+                                icon="fa-refresh"
+                                style="float: center;" />
+                        </div>
+                    </group>
+                    <group>
+                        <div class="text-center" style="width: 100%; ">
+                            <button class="oe_stat_button oe_highlight" type="object"
+                                name="action_sync_familiar2"
+                                string="Sincronizar"
+                                icon="fa-refresh"
+                                style="float: center;" />
+                        </div>
+                    </group>
+                </group>
+            </xpath>
+
+            <xpath expr="//field[@name='correo_fam2']" position="after">
+                <field name="familiar2" domain="[('name', '!=', False)]" />
+                <field name="user_id_fam2" readonly="1" />
+            </xpath>
+
+            <xpath expr="//notebook//page[2]//group[1]" position="inside">
+
+            </xpath>
+
+
+            <xpath expr="//div[@class='oe_button_box']" posible="inside">
+                <button class="oe_stat_button" type="object" name="action_view_portal"
+                    icon="fa-globe" string="Ver en Portal">
+                </button>
+            </xpath>
+
+            <xpath
+                expr="//notebook//page//field[@name='checklist_documentos_ids']//tree//field[@name='documento_id']"
+                position="after">
+                <field name="attachment_datas" widget="attachment" readonly="0" />
+            </xpath>
+        </field>
+    </record>
+
+
+    <!-- Accion de servidor para acceso portal -->
+    <record id="action_view_portal" model="ir.actions.server">
+        <field name="name">Dar acceso al portal</field>
+        <field name="model_id" ref="model_conectu_ninos_children" />
+        <field name="state">code</field>
+        <field name="code">action = record.action_create_portal_user()</field>
+        <field name="binding_model_id" ref="model_conectu_ninos_children" />
+    </record>
+</odoo>

@@ -118,6 +118,9 @@ class SchoolSchool(models.Model):
     #inicio_ano_escolar = fields.Integer("Inicio año escolar") se cambia a tipo fecha
     inicio_ano_escolar = fields.Date("Inicio año escolar")
 
+    tarifas_id = fields.One2many('school.tarifa', 'centro_tar_id', 'Tarifas',
+                                  help='Ingrese las tarifas por año')
+
     def _compute_matriculados(self):
         for rec in self:
             centros_habiles = self._context.get('allowed_company_ids', [])
@@ -358,6 +361,7 @@ class tertuliasCentros(models.Model):
     _description = "Tertulias y Jornadas Ped. del centro"
 
     centro_ter_id = fields.Many2one('conectu_centros.school', 'Categoria', help='Informacion Desarrollo del equipo')
+    fecha = fields.Date('Fecha')
     mes = fields.Selection(
         [('Enero', 'Enero'), ('Febrero', 'Febrero'), ('Marzo', 'Marzo'), ('Abril', 'Abril'), ('Mayo', 'Mayo'),
          ('Junio', 'Junio'), ('Julio', 'Julio'), ('Agosto', 'Agosto'), ('Septiembre', 'Septiembre'),

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_frontend_s_calendar" name="assets frontend"
+        inherit_id="website.assets_frontend">
+        <xpath expr="//script[last()]" position="after">
+            <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
+            <script src='fullcalendar/core/locales/es.global.js'></script>
+            <script type="text/javascript"
+                src="nbt_website_calendar/static/src/js/calendar.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+            <link rel="stylesheet" type="text/scss"
+                href="nbt_website_calendar/static/src/scss/calendar.scss" />
+        </xpath>
+    </template>
+</odoo>

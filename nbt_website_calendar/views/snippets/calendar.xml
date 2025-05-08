@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="snippets_portal_calendar" inherit_id="website.snippets"
+        name="Snippet Calendar Builder">
+        <xpath expr="//div[@id='snippet_structure']" position="before">
+            <div id="snippet_structure" class="o_panel">
+                <div class="o_panel_header">
+                    <div class="o_panel_header_title">Custom</div>
+                </div>
+                <div class="o_panel_body">
+                    <t t-snippet="nbt_website_calendar.calendar_properties" t-thumbnail="/nbt_website_calendar/static/src/img/snippets/calendar.jpeg">
+                        <keywords>
+                            <keyword>calendar</keyword>
+                            <keyword>event</keyword>
+                            <keyword>schedule</keyword>
+                        </keywords>
+                    </t>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_frontend" inherit_id="web.assets_frontend">
+        <xpath expr="." position="inside">
+            <link rel="stylesheet" href="/conectu_ninos_mass_mailing/static/src/css/styles.css"/>
+            <link rel="stylesheet" href="/conectu_ninos_mass_mailing/static/src/css/messages.css"/>
+            <script type="text/javascript" src="conectu_ninos_mass_mailing/static/src/js/email_app.js"></script>
+            <script type="text/javascript" src="conectu_ninos_mass_mailing/static/src/lib/swal.js"></script>
+        </xpath>
+    </template>
+
+</odoo>

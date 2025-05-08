@@ -1,0 +1,9 @@
+matplotlib
+pyOpenSSL
+validators
+xmlsig
+xades
+unidecode
+pandas
+plotly
+openpyxl

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 import math
 
@@ -58,6 +59,8 @@ class children(models.Model):
     foto = fields.Binary('Foto', default=_default_image, help='Adjunte Fotografia')
     nombre = fields.Char(string='Nombres', required=True)
     apellido = fields.Char(string='Apellidos', required=True)
+    apellido2 = fields.Char(string='Apellidos prueba texto', required=False, default="prueba")
+    nombre_con_apellidos = fields.Char(string='campo computado prueba', compute='_compute_nombre_completo', store='True')
     nombre_completo = fields.Char('Nombre completo', compute="_compute_name")
     madre_gestante = fields.Boolean('¿Es madre gestante?', help='Habilita los campos para madre gestante')
     control_prenatal = fields.Selection([('Si', 'Si'), ('No', 'No')], string='¿Ha iniciado Control Prenatal?')
@@ -78,6 +81,7 @@ class children(models.Model):
     ciudad_nacimiento = fields.Many2one('res.city', string='Ciudad')
     edad_string = fields.Char(compute='_compute_student_age', string='Edad',
                               readonly=True, help='Enter student age')
+
 
     edad = fields.Integer(compute='_compute_student_age', string='Edad (Años)',
                           readonly=True, help='Enter student age')
@@ -102,6 +106,9 @@ class children(models.Model):
         [('Primera Dosis', 'Primera Dosis'), ('Esquema Completo ', 'Esquema Completo'), ('Sin Vacuna', 'Sin Vacuna')],
         string='Vacunación COVID')
     sexo = fields.Selection([('Masculino', 'Masculino'), ('Femenino', 'Femenino')], string='Sexo')
+    es_restriccion_alimentaria = fields.Boolean(string='Restriccion Alimentaria')
+    restriccion_alimentaria = fields.Char(string='¿Cuál?')
+    soporte_restriccion_alimentaria = fields.Binary(string='Soporte')
 
     afectado_violencia = fields.Boolean('Afectado por la violencia(Desplazamiento)',
                                         help='El niño esta incluido en la poblacion afectada por la violencia')
@@ -148,6 +155,7 @@ class children(models.Model):
     modalidad = fields.Selection(related='grupo_id.modalidad', string='Modalidad',
                                  readonly=True)
     periodo = fields.Many2one(related='grupo_id.periodo_id', string='Periodo')
+    periodo_year = fields.Char(related='periodo.year',string='Año', help='Año del Período',store=True, readonly=True)
     jardin_previo = fields.Selection([('Si', 'Si'), ('No', 'No')], string='¿Ha asistido a otro jardín?')
     vive_padres = fields.Selection([('Si', 'Si'), ('No', 'No')], string='¿Vive con ambos Padres?')
     convivencia = fields.Char(string='¿Con quién vive?')
@@ -213,6 +221,7 @@ class children(models.Model):
     estadocivil_fam1 = fields.Selection(
         [('Soltero', 'Soltero'), ('Casado', 'Casado'), ('Unión libre', 'Unión libre'), ('Divorciado', 'Divorciado'),
          ('Viudo', 'Viudo')], 'Estado Civil familiar 1', help='Seleccion el estado civil')
+    autoriza_fotografias = fields.Selection([('si', 'Si'), ('no', 'No')], string='¿Autoriza la toma fotográfica y de video?')
 
     nombre_fam2 = fields.Char(string='Nombre Familiar 2')
     parentesco_fam2 = fields.Selection(
@@ -294,9 +303,12 @@ class children(models.Model):
                                           ('extendida', 'Jornada Extendida (7:30am - 5pm)')], string="Jornada")
     tarifa_mensual = fields.Float('Tarifa mensual')
     referido = fields.Selection(selection=[('SI', 'SI'), ('NO', 'NO')], string="Referido")
-    almuerzo = fields.Selection(selection=[('SI', 'SI'), ('NO', 'NO')], string="Almuerzo")
+    almuerzo = fields.Selection(selection=[('SI', 'SI'), ('NO', 'NO')], string="Almuerzo diario")
+    desayuno = fields.Selection(selection=[('SI', 'SI'), ('NO', 'NO')], string="Desayuno diario")
     extracurricular = fields.Selection(selection=[('SI', 'SI'), ('NO', 'NO')], string="Extracurriculares")
     tipo_extracurricular = fields.Char("Tipo de extracurricular")
+    responsable_pago = fields.Char("Responsable Pago")
+    codigo_responsable = fields.Char("Codigo Responsable")
     grupo_sisben = fields.Selection(selection=[('A', 'A'), ('B', 'B'),
                                                ('C', 'C'), ('D', 'D')],
                                     string="Categoría del sisben")
@@ -304,6 +316,14 @@ class children(models.Model):
     nombre_cat_sisben = fields.Char('Nombre categoría del sisben', compute='_compute_clasificacion_sisben')
     archivo = fields.Binary("Archivo de cargue masivo")
     nombre_archivo = fields.Char("Nombre del archivo")
+
+    register_history_line_ids = fields.One2many('conectu_ninos.register.history.line', 'children_id', string='Historial de registros')
+
+    #Costos
+    tarifa_detalle_anio_ids = fields.One2many('children.tarifa', 'children_id', string='Detalles de la Tarifa Anual', domain= lambda self: [('year', '=', self.periodo_year),('tipo_tarifa', '=', 'anual')],context={'default_tipo_tarifa': 'anual'})
+
+    tarifa_detalle__mes_ids = fields.One2many('children.tarifa', 'children_id', string='Detalles de la Tarifa Mesual',domain= lambda self: [('year', '=', self.periodo_year), ('tipo_tarifa', '=', 'mensual')] , context={'default_tipo_tarifa': 'mensual'})
+
 
 
     @api.depends('vulnerabilidad_familia')
@@ -407,6 +427,11 @@ class children(models.Model):
                 edad = current_dt - fecha_nacimiento
                 rec.edad = edad.days / 365
                 rec.edad_string = rec.calcularEdad(current_dt)
+
+    def _compute_nombre_completo(self):
+        for rec in self:
+            apellido2 = rec.apellido2 if rec.apellido2 else ''
+            rec.nombre_con_apellidos = rec.nombre + ' ' + rec.apellido + ' ' + apellido2
 
     @api.depends('fnacimiento_fam1')
     def _compute_family_age(self):

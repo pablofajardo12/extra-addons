@@ -1,0 +1,9 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_conectu_ninos_children_portal,conectu_ninos.children.portal,model_conectu_ninos_children,base.group_portal,1,1,1,0
+access_asistencia_diaria,asistencia.diaria,conectu_ninos.model_asistencia_diaria,base.group_portal,1,0,0,0
+access_gallery_form_manager,gallery_form_manager,model_gallery_form,,1,1,1,1
+access_select_partner_wizard_manager,select_partner_wizard_manager,model_select_partner_wizard,,1,1,1,1
+access_create_partner_wizard_manager,create_partner_wizard_manager,model_create_partner_wizard,,1,1,1,1
+access_lineas_documentos_manager,lineas_documentos_manager,model_lineas_documentos,base.group_portal,1,1,1,1
+access_checklist_documentos_manager,conectu_ninos.checklist.documentos,conectu_ninos.model_conectu_ninos_checklist_documentos,base.group_portal,1,1,1,1
+access_ir_attachment_manager,base.ir_attachment_manager,base.model_ir_attachment,base.group_portal,1,0,0,0

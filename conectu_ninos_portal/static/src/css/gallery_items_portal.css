@@ -1,0 +1,144 @@
+/* Estilos del contenedor de la galería */
+.image-gallery {
+    padding: 20px;
+}
+
+.image-gallery .container_title {
+    display: flex;
+    justify-content: center;
+}
+
+.image-gallery .container .title {
+    color: #6f7120;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.image-gallery .card {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background-color: #f2f2f2;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    perspective: 1000px;
+    box-shadow: 0 0 0 5px #ffffff80;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    margin: 10px;
+    max-width: 320px;
+    min-width: 220px;
+}
+
+/* Estilo de la imagen dentro del card */
+.image-gallery .card img {
+    border-radius: 20px !important;
+    padding: 20px;
+    fill: #333;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: 1; /* La imagen permanece por debajo del contenido */
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Desenfoque de la imagen opaco con una capa encima */
+.image-gallery .card:hover::before {
+    content: ''; /* Crea una capa adicional */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3); /* Fondo opaco negro */
+    z-index: 2; /* La capa está por encima de la imagen */
+}
+
+/* Efecto de escala y sombra en el card al hacer hover */
+.image-gallery .card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Aplicar el blur solo a la imagen al hacer hover */
+.image-gallery .card:hover img {
+    filter: blur(10px); /* Aplica blur solo a la imagen */
+}
+
+/* Estilo del contenido dentro del card */
+.image-gallery .card__content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: transparent;
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: 2; /* El contenido se muestra por encima de la imagen */
+}
+
+/* Mostrar el contenido dentro del card cuando se pasa el mouse */
+.image-gallery .card:hover .card__content {
+    transform: translate(-50%, -50%) rotate(0deg);
+    opacity: 1;
+}
+
+/* Título dentro del card */
+.image-gallery .card__title {
+    margin: 0;
+    font-size: 24px;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Descripción dentro del card */
+.image-gallery .card__description {
+    margin: 10px 0 0;
+    font-size: 14px;
+    color:  #ffffff;
+    line-height: 1.4;
+}
+
+/* Estilos para el contenedor de las imágenes */
+.image-gallery .container_images {
+    justify-content: center;
+}
+
+/* Estilos para la paginación */
+.image-gallery .pagination {
+    position: relative;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-gallery .pagination span {
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0px 0px 12px 0px rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(3px);
+    border-radius: 15px;
+    padding: 10px;
+}
+
+.image-gallery .pagination span li {
+    list-style-type: none;
+    display: inline-block;
+}
+
+.image-gallery .pagination span li a {
+    position: relative;
+    padding: 20px 25px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+}
+
+.image-gallery .pagination span li a:hover,
+.container .pagination span li.active a {
+    background: rgba(255, 255, 255, 0.2);
+}

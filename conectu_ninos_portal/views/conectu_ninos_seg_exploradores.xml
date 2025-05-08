@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="conectu_ninos_exploradores_form" model="ir.ui.view">
+        <field name="name">conectu_ninos.seg_exploradores.form.inherit></field>
+        <field name="model">conectu_ninos.seg_exploradores</field>
+        <field name="inherit_id" ref="conectu_ninos.conectu_ninos_exploradores_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='grafico']/div" position="replace">
+                <div class="d-flex flex-col w-full flex-wrap">
+                    <field name="plotly_chart_html" widget="plotly_chart" nolabel="1" class="w-full"  style="height: 500px; max-width: 700px;" />
+                    <widget name="accordion_item" />
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

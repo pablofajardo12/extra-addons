@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- breadcrumbs -->
+    <template id="portal_layout" name="Portal layout: project menu entry"
+        inherit_id="portal.portal_breadcrumbs" priority="40">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'message' or message"
+                t-attf-class="breadcrumb-item #{'active ' if not message else ''}">
+                <a t-if="message" t-attf-href="/my/messages?{{ keep_query() }}">Mensajes</a>
+                <t t-else="">Mensajes</t>
+            </li>
+            <li t-if="message" class="breadcrumb-item active col-8 col-lg-10 text-truncate">
+                <span t-field="message.subject" />
+            </li>
+        </xpath>
+    </template>
+
+
+    <template id="portal_my_home_messages" name="Show Messages" customize_show="True"
+        inherit_id="portal.portal_my_home" priority="40">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="conectu_ninos_portal.portal_docs_entry_children">
+                <t t-set="app_image"
+                    t-value="'/mail/static/description/icon.png'" />
+                <t t-set="title">Mensajes</t>
+                <t t-set="url" t-value="'/my/messages'" />
+                <t t-set="placeholder_count" t-value="'messages_count'" />
+            </t>
+        </xpath>
+    </template>
+
+
+    <template id="portal_my_messages" name="My Messages">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="{'step': 1}" />
+
+            <!-- <t t-call="portal.portal_searchbar">
+                <t t-set="title">Mis Mensajes</t>
+                <t t-set="search_in">subject</t> -->
+            <!-- <t t-set="sortby">subject</t>
+            <t t-set="filters" t-value="searchbar_filters" />
+            <t t-set="sortings" t-value="searchbar_sortings" /> -->
+            <!-- </t> -->
+
+            <t t-if="not messages">
+                <p>No se encontraron mensajes.</p>
+            </t>
+            <t t-else="">
+                <!--   <nav class="sidebar">
+                            <div class="compose">
+                                <button class="compose-btn">Nuevo Correo</button>
+                            </div>
+                            <ul class="nav-list">
+                                <li class="active"><span class="nav-icon">📥</span> Bandeja de
+                                    entrada</li>
+                                <li><span class="nav-icon">⭐</span> Destacados</li>
+                                <li><span class="nav-icon">📤</span> Enviados</li>
+                                <li><span class="nav-icon">📝</span> Borradores</li>
+                                <li><span class="nav-icon">🗑️</span> Papelera</li>
+                            </ul>
+                        </nav> -->
+                <div class="email-app">
+                    <main class="email-list">
+                        <div class="email-list-header">
+                            <!-- <input type="checkbox" class="select-all" /> -->
+                            <button class="refresh-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    class="lucide lucide-rotate-cw">
+                                    <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                                    <path d="M21 3v5h-5" />
+                                </svg>
+                            </button>
+                            <div class="search">
+                                <input type="search" placeholder="Buscar mensajes..." />
+                            </div>
+                        </div>
+                        <nav class="options">
+                            <!-- <div class="compose">
+                                <button class="compose-btn">Nuevo Correo</button>
+                            </div> -->
+                            <ul class="nav-list">
+                                <li class="active" id="received-emails">
+                                    <span class="nav-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                            height="24" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-inbox">
+                                            <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+                                            <path
+                                                d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+                                        </svg>
+                                    </span>
+                                    Recibidos</li>
+                                <!-- <li><span class="nav-icon">⭐</span> Destacados</li> -->
+                                <li id="sent-emails">
+                                    <span class="nav-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                            height="24" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-send">
+                                            <path
+                                                d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+                                            <path d="m21.854 2.147-10.94 10.939" />
+                                        </svg>
+                                    </span>
+                                    Enviados</li>
+                                <!-- <li><span class="nav-icon">🗑️</span> Papelera</li> -->
+                            </ul>
+                        </nav>
+
+                        <div class="email-items">
+                        </div>
+                    </main>
+
+                    <section class="email-view">
+                    </section>
+                </div>
+                <!-- <div class="container py-5">
+                        <t t-foreach="messages" t-as="message">
+                            <div class="card email-card mb-3">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3 sender-info">
+                                        
+                                        <div class="card-title-container">
+                                            <h5 class="card-title mb-0"
+                                                t-esc="message.author_id.name" />
+                                            <small class="text-muted" t-esc="message.email_from" />
+                                        </div>
+                                        <div class="ms-auto">
+                                            <small class="text-muted" t-esc="message.date" />
+                                        </div>
+                                    </div>
+                                    <h4 class="email-subject mb-3" t-esc="message.subject" />
+                                    <div class="email-content" t-raw="message.body" />
+                                </div>
+                            </div>
+                        </t>
+                    </div> -->
+            </t>
+            <!-- <t t-call="portal.pager" /> -->
+        </t>
+    </template>
+
+</odoo>

@@ -15,10 +15,10 @@
     # Check https://github.com/odoo/odoo/blob/14.0/odoo/addons/base/data/ir_module_category_data.xml
     # for the full list
     'category': 'Tutorials',
-    'version': '0.1',
+    'version': '14.0.1.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base', 'hr'],
+    'depends': ['base', 'hr','account'],
 
     # always loaded
     'data': [
@@ -28,7 +28,8 @@
         'views/view_inherit_hr_employee.xml',
         'views/view_inherit_hr_departament.xml',
         'security/ir.model.access.csv',
-        'views/view_inherit_res_users.xml'
+        'views/view_inherit_res_users.xml',
+        'data/Conceptos_tarifas.xml'
     ],
     # only loaded in demonstration mode
     'demo': [

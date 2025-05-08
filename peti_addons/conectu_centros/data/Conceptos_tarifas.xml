@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+    <record id="matricula" model="detalle.concepto">
+            <field name="name">Matricula</field>            
+            <field name="periodicidad">anual</field>            
+    </record>
+    <record id="materiales" model="detalle.concepto">
+        <field name="name">Materiales</field>
+         <field name="periodicidad">anual</field>                 
+    </record>
+    <record id="seguro" model="detalle.concepto">
+        <field name="name">Seguro</field>
+         <field name="periodicidad">anual</field>                 
+    </record>
+    <record id="pension" model="detalle.concepto">
+        <field name="name">Pensión</field> 
+        <field name="periodicidad">mensual</field>                
+    </record>
+    <record id="refrigero" model="detalle.concepto">
+        <field name="name">Refrigerio (incluye desayuno)</field>
+        <field name="periodicidad">diario</field>             
+    </record>
+    <record id="almuerzo" model="detalle.concepto">
+        <field name="name">Almuerzo mes (incluye refrigerio de la tarde)</field>
+        <field name="periodicidad">mensual</field>             
+    </record>
+    <record id="almuerzo_diario" model="detalle.concepto">
+        <field name="name">Almuerzo diario</field>
+        <field name="periodicidad">diario</field>              
+    </record>
+    <record id="hora_adicional" model="detalle.concepto">
+        <field name="name">Hora adicional</field>            
+    </record>
+    <record id="vacaciones" model="detalle.concepto">
+        <field name="name">Programa de vacaciones</field>
+        <field name="periodicidad">mensual</field>             
+    </record>
+    <record id="ruta_completa" model="detalle.concepto">
+        <field name="name">Ruta Completa</field>
+        <field name="periodicidad">mensual</field>             
+    </record>
+    <record id="media_ruta" model="detalle.concepto">
+        <field name="name">Media Ruta</field>
+        <field name="periodicidad">mensual</field>             
+    </record>   
+    </data>
+</odoo>     

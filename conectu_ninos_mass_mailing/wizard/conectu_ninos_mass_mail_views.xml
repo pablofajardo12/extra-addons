@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mail_message_view_form_children" model="ir.ui.view">
+        <field name="name">mail.message.view.form</field>
+        <field name="model">mail.message</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <form string="Message">
+                <sheet>
+                    <group>
+                        <field name="subject" />
+                        <field name="email_from" />
+                        <field name="author_id" />
+                        <field name="partner_ids" widget="many2many_tags" />
+                        <field name="is_internal" groups="base.group_no_one" />
+                        <field name="is_children_mass_mailing" groups="base.group_no_one" />
+                    </group>
+                    <notebook>
+                        <page string="Body" name="body">
+                            <field name="body" options="{'style-inline': true}" />
+                        </page>
+                        <page string="Options" name="options">
+                            <p class="text-muted">Este mensaje será visible para todos los padres
+                                siempre que cumplan
+                                alguna de las condiciones especificadas en los siguientes campos.
+                                Si no se especifica ninguna condición, el mensaje
+                                será visible para
+                                todos los padres.</p>
+                            <group>
+                                <group>
+                                    <field name="centros" widget="many2many_tags" />
+                                    <field name="grupos" widget="many2many_tags" />
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                    <footer>
+                        <!-- <button name="send" string="Send" type="object" class="btn-primary" /> -->
+                        <button string="Cancel" class="btn-secondary" special="cancel" />
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_message_tree_children">
+        <field name="name">mail.message.tree</field>
+        <field name="model">mail.message</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <tree string="Messages" create="true">
+                <field name="date" />
+                <field name="subject" />
+                <field name="author_id" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_mail_message_compose" model="ir.actions.act_window">
+        <field name="name">Mail Message</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">mail.message</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('is_children_mass_mailing', '=', True)]</field>
+        <field name="context">{'default_is_children_mass_mailing': True}</field>
+        <field name="target">current</field>
+        <field name="view_ids"
+            eval="[
+        (5, 0, 0),
+        (0, 0, {'view_mode': 'tree'}),
+        (0, 0, {'view_mode': 'form', 'view_id': ref('mail_message_view_form_children')})
+    ]" />
+    </record>
+
+</odoo>

@@ -5,13 +5,22 @@ import xlsxwriter
 from odoo.exceptions import UserError
 from odoo.tools.misc import xlsxwriter
 import base64
+from odoo.http import request
 
 
 
 class InformeAsistencia(models.TransientModel):
     _name = 'informe.asistencia'
 
-    grupos = fields.Many2many( string='Grupos',comodel_name='conectu_centros.grupos')
+    grupos = fields.Many2many( string='Grupos',comodel_name='conectu_centros.grupos',domain=lambda self: [('id', 'in', self._get_user_centros())])
+    @api.model
+    def _get_user_centros(self):
+         #ajusta lógica es que el usuario esté en el grupo
+        maestro =  self.env['hr.employee'].search([('user_id','=',self.env.user.id)])
+        grupos = self.env['conectu_centros.grupos'].search([('user_id','=',self.env.user.id)])
+        #grupos = maestro.grupos_asignados
+        return grupos.ids         
+        
     fecha_inicio = fields.Date(string='Fecha Inicio', required=True)
     fecha_fin = fields.Date(string='Fecha Fin',required=True)
 
@@ -23,8 +32,9 @@ class InformeAsistencia(models.TransientModel):
             #filtra por fecha y compañias seleccionadas
             companies = self.env.context['allowed_company_ids']
             domain = [('date','>=',self.fecha_inicio), ('date','<=',self.fecha_fin),('school_id.company_id','in', companies)]
+            #Solo valida la compañia si no ha sido seleccionado ningún grupo
             if self.grupos:
-                domain.append(('grupo_id', 'in' , self.grupos.ids))
+                domain.append(('grupo_id', 'in' , self.grupos.ids))            
             asistencias = self.env['asistencia'].search(domain)
             # Agrupar asistencias por grupo
             asistencias_por_grupo = {}
@@ -56,8 +66,13 @@ class InformeAsistencia(models.TransientModel):
             worksheet.write(0, 3, 'Número Documento')
             # Define un formato de fecha
             date_format = workbook.add_format({'num_format': 'dd/mm/yyyy'})
-            for col, fecha in enumerate(fechas, start=4):
+            for col, fecha in enumerate(fechas):
+                #se usa para comenzar en 4 e ir de 3 en 3
+                col = col * 3 + 4 
                 worksheet.write_datetime(0, col, fecha, date_format)
+                worksheet.write(0, col + 1, 'Desayuno' + str(fecha))
+                worksheet.write(0, col + 2 , 'Almuerzo' + str(fecha))
+               
             row = 1
             for grupo_id, grupo_data in asistencias_por_grupo.items():
                 #worksheet = workbook.add_worksheet(grupo_data['nombre'][:31])  # Limitar nombre de hoja a 31 caracteres               
@@ -72,20 +87,26 @@ class InformeAsistencia(models.TransientModel):
                     worksheet.write(row, 2, nino.nombre_completo)
                     worksheet.write(row, 3, nino.num_documento)
                     
-                    for col, fecha in enumerate(fechas, start=4):                    
+                    for col, fecha in enumerate(fechas):
+                        col = col * 3 + 4                  
                         if fecha in grupo_data['asistencias']:
                             asistencia = grupo_data['asistencias'][fecha]
                             linea = asistencia.lineas_ids.filtered(lambda l: l.nino_id.id == nino_id)
                             if linea:
+                               
                                 worksheet.write(row, col, 1 if linea.presente else 0)
+                                worksheet.write(row, col  + 1, 1 if linea.desayuno else 0)
+                                worksheet.write(row, col + 2, 1 if linea.almuerzo else 0)
                             else:
-                                worksheet.write(row, col, '')
+                                worksheet.write(row, col, 0)
                             #Realiza la sumatoria de asistencias por fechas y por grupo    
                             if i == len(grupo_data['ninos']):
                                 total_asistencias_grupo = sum (1 for x in asistencia.lineas_ids if x.presente)
                                 worksheet.write(row + 1 , col, total_asistencias_grupo)       
                         else:
-                            worksheet.write(row, col, '')                                     
+                            worksheet.write(row, col, 0)
+                            worksheet.write(row, col  + 1,  0)
+                            worksheet.write(row, col + 2, 0)                                                           
                     row += 1
                     i += 1
                 

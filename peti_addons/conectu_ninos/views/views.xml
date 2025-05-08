@@ -122,6 +122,8 @@
                             <group string="Información Básica" col="4" colspan="4">
                                 <field name="nombre" style="font: bold 90%"/>
                                 <field name="apellido"/>
+                                <field name="apellido2"/>
+                                <field name="nombre_con_apellidos"/>
                                 <field name="tipo_documento"/>
                                 <field name="num_documento" digits="[20,0]"/>
                                 <field name='control_prenatal'
@@ -164,6 +166,17 @@
                                 <field name="maestro2" placeholder="Maestro 2" string="Maestro 2"/>
                                 <field name="modalidad"/>
                                 <field name="periodo"/>
+
+                                <field name="register_history_line_ids">
+                                    <tree string="Historial de registros">
+                                        <field name="date" />
+                                    </tree>
+                                    <form>
+                                        <group>
+                                            <field name="date" />
+                                        </group>
+                                    </form>
+                                </field>
                             </group>
                         </group>
                         <hr/>
@@ -200,6 +213,7 @@
                                         <field name="nivelestudio_fam1" placeholder="Seleccione" string="Nivel de estudio"/>
                                         <field name="estadocivil_fam1" placeholder="Seleccione" string="Estado civil"/>
                                         <field name="correo_fam1" placeholder="correo" />
+                                        
                                     </group>
                                     <group string="Información Familiar 2">
                                         <field name="nombre_fam2" placeholder="Nombre Completo" string="Nombre completo"/>
@@ -243,6 +257,7 @@
                                         <field name="numero_sisben" attrs="{'invisible': [('grupo_sisben','!=','SI'),('grupo_sisben','=',False)]}"
                                                options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
                                         <field name="nombre_cat_sisben" attrs="{'invisible': [('categ_sisben','!=','SI')]}"/>
+                                        <field name="autoriza_fotografias" widget="radio" options="{'horizontal': true}"/>
                                     </group>
                                     <newline/>
                                 </group>
@@ -254,6 +269,9 @@
                                     <field name="tipo_afiliacion"/>
                                     <field name="entidad_salud"/>
                                     <field name="vacunas_covid"/>
+                                    <field name="es_restriccion_alimentaria" widget="boolean_toggle" />
+                                    <field name="restriccion_alimentaria" attrs="{'invisible': [('es_restriccion_alimentaria', '=', False)]}" />
+                                    <field name="soporte_restriccion_alimentaria" attrs="{'invisible': [('es_restriccion_alimentaria', '=', False)]}"  widget="binary"/>
                                 </group>
                             </page>
                             <page string="Novedades de Salud">
@@ -346,17 +364,35 @@
                                 </group>
                             </page>
                             <page string="Costos" attrs="{'invisible': [('centro_privado', '=', False)]}">
-                                <field name="centro_privado" invisible="1"/>
+                                <field name="centro_privado" invisible="1"/>                                
+                                <field name="periodo_year" invisible="1"/>                                
                                 <group col="4">
                                     <field name="jornada"/>
-                                    <field name="tarifa_mensual"/>
+                                    <field name="tarifa_detalle_anio_ids" context="{'default_tipo_tarifa': 'anual'}">
+                                        <tree string="Tarifa Anual" editable="top">                                            
+                                            <field name="year"/>
+                                            <field name="total"/>                                           
+                                            <field name="jornada" invisible="1"/>                                                                                      
+                                            <button name="action_open_detalle_tarifa_nino_form" type="object" string="Detalles" class="oe_highlight"/> 
+                                            <!-- <button name="copy" type="object" string="Duplicar" class="oe_highlight"/>  -->
+                                        </tree>
+                                    </field>
                                     <field name="referido"/>
+                                    <field name="tarifa_detalle__mes_ids" context="{'default_tipo_tarifa': 'mensual'}">
+                                        <tree string="Tarifa Mensual" editable="top">                                            
+                                            <field name="year"/>
+                                            <field name="month"/>
+                                            <field name="adicional_asistencia"/>
+                                            <field name="total"/>                                            
+                                            <field name="jornada" invisible="1"/>
+                                            <button name="action_open_detalle_tarifa_nino_form" type="object" string="Detalles" class="oe_highlight"/>
+                                            <button name="copy" type="object" string="Duplicar" class="oe_highlight"/>                                           
+                                        </tree>
+                                    </field>                                        
                                     <field name="almuerzo"/>
-                                </group>
-                                <group col="4">
-                                    <field name="extracurricular"/>
-                                    <field name="tipo_extracurricular" attrs="{'invisible': [('extracurricular', '!=', 'SI')]}"/>
-                                </group>
+                                    <field name="responsable_pago"/>
+                                    <field name="codigo_responsable"/>
+                                </group>                              
                             </page>
                         </notebook>
                     </sheet>
@@ -367,6 +403,36 @@
                         <field name="message_ids" widget="mail_thread" options="{'post_refresh':'recipients'}"/>
                     </div>
                 </form>
+            </field>
+        </record>
+
+
+         <!-- Detalles tarifas -->
+        <record id="view_detalle_tarifa_nino_form" model="ir.ui.view">
+            <field name="name">view_detalle_tarifa_nino_form</field>
+            <field name="model">children.tarifa</field>
+            <field name="arch" type="xml">         
+                    <form string="test" create="false">
+                        <sheet>
+                        <group>                            
+                            <field name="year" readonly="1"/>
+                            <field name="jornada" invisible="1"/>
+                            <field name="tipo_tarifa" invisible="1"/>
+                        </group>
+                            <group>
+                                 <field name="detalle_ids"  editable="top">
+                                    <tree editable="bottom">
+                                        <field name="tarifa_id" string="Concepto" />
+                                        <field name="valor"/>
+                                        <field name="descuento"/>
+                                        <field name="total"/>
+                                        <field name="pagado"/>
+                                    </tree>
+                                 </field>
+                                 
+                            </group>
+                        </sheet>
+                    </form>  
             </field>
         </record>
 
@@ -448,7 +514,7 @@
                     <h2 align="center" attrs="{'invisible': [('estado_alerta','!=','Abierto')]}">Alerta</h2>
                     <h2 align="center" attrs="{'invisible': [('estado_alerta','!=','Cerrado')]}">Cierre de alerta</h2>
                     <sheet>
-                      <div class="oe_button_box" name="button_box" position="inside">
+                    <div class="oe_button_box" name="button_box" position="inside">
                             <button name="cerrar_alerta" type="object" class="oe_stat_button" icon="fa-times-circle"
                                     attrs="{'invisible':[('estado_alerta','=','Cerrado')]}">
                                 <div class="o_stat_info">
@@ -698,6 +764,20 @@
                     <field name="maestro1" string="Maestro 1"/>
                 </tree>
             </field>
+        </record>    
+
+        
+        <record id="view_conectu_ninos_costos_all_tree" model="ir.ui.view">
+            <field name="name">view.conectu_ninos.avances.all.tree</field>
+            <field name="model">children.tarifa</field>
+            <field name="arch" type="xml">
+                <tree string="Costos por niño" create="0" edit="0">
+                    <field name="children_id"/>                  
+                    <field name="year"/>
+                    <field name="month"/>                    
+                    <field name="total" />
+                </tree>
+            </field>
         </record>
 
         <!-- view tree de alertas de todos los niños-->
@@ -774,6 +854,18 @@
             <field name="view_id" ref="view_conectu_ninos_avances_all_tree"/>
         </record>
 
+
+         <record id="action_conectu_ninos_detalles_costos" model="ir.actions.act_window">
+            <field name="name">Costos niños</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">children.tarifa</field>
+            <field name="domain">
+                [('children_id.school_id.company_id','in',allowed_company_ids)]
+            </field>
+            <field name="view_mode">tree,form</field>  
+           <field name="view_id" ref="view_conectu_ninos_costos_all_tree"/>         
+        </record>
+
         <!--Acción de las alertas de los niños-->
         <record id="action_conectu_ninos_alertas" model="ir.actions.act_window">
             <field name="name">Alertas en el desarrollo</field>
@@ -833,6 +925,9 @@
         <menuitem id="menu_conectu_ninos_familias" name="N° Familias" parent="menu_conectu_ninos_root"
                   sequence="70"
                   action="action_view_familias"/>
+        <menuitem id="menu_conectu_detalles_costos_ninos" name="Costos Niños" parent="menu_conectu_ninos_root"
+                  sequence="70"
+                  action="action_conectu_ninos_detalles_costos"/> 
 
         <!--Menú de reportes periodicos en el menu de ninos-->
         <menuitem id="menu_conectu_ninos_informes" name="Informes" parent="menu_conectu_ninos_root"
