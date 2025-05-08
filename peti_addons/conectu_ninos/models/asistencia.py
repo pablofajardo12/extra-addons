@@ -141,30 +141,34 @@ class AsistenciaDiaria(models.Model):
     def _tarifa_almuerzo(self):
         for rec in self:
             rec.maneja_almuerzo = False
-            tarifa_almuerzo = self.env['school.tarifa'].search([('year','=', rec.date.year),('centro_tar_id','=', rec.asistencia_id.school_id.id), ('Jornada', '=', rec.nino_id.jornada)])
-            for tarifa in tarifa_almuerzo:
-                linea_almuerzo = tarifa.detalle_ids.filtered(lambda x: 'almuerzo' in x.concepto_id.name.lower()) 
-                if linea_almuerzo:
-                    almuerzo_mensual_nino = self.env['children.tarifa'].search([('year','=',rec.date.year),('month','=',rec.date.month),('children_id','=',rec.nino_id.id)])
-                    if almuerzo_mensual_nino:
-                        linea_almuerzo_mensual = almuerzo_mensual_nino.detalle_ids.filtered(lambda x:'almuerzo' in x.concepto.lower() and x.periodicidad == 'mensual')
-                        if linea_almuerzo_mensual:
-                            rec.almuerzo = True
-                            rec.almuerzo_mensual = True
-                        else:
-                            rec.almuerzo_mensual = False
-                    rec.maneja_almuerzo = True
-                    break
+            #Se agrega validación ya qu estaba generando error en producción
+            if rec.date:
+                tarifa_almuerzo = self.env['school.tarifa'].search([('year','=', rec.date.year),('centro_tar_id','=', rec.asistencia_id.school_id.id), ('Jornada', '=', rec.nino_id.jornada)])
+                for tarifa in tarifa_almuerzo:
+                    linea_almuerzo = tarifa.detalle_ids.filtered(lambda x: 'almuerzo' in x.concepto_id.name.lower()) 
+                    if linea_almuerzo:
+                        almuerzo_mensual_nino = self.env['children.tarifa'].search([('year','=',rec.date.year),('month','=',rec.date.month),('children_id','=',rec.nino_id.id)])
+                        if almuerzo_mensual_nino:
+                            linea_almuerzo_mensual = almuerzo_mensual_nino.detalle_ids.filtered(lambda x:'almuerzo' in x.concepto.lower() and x.periodicidad == 'mensual')
+                            if linea_almuerzo_mensual:
+                                rec.almuerzo = True
+                                rec.almuerzo_mensual = True
+                            else:
+                                rec.almuerzo_mensual = False
+                        rec.maneja_almuerzo = True
+                        break
     @api.onchange('date')
     def _tarifa_desayuno(self):
         for rec in self:
             rec.maneja_desayuno = False
-            tarifa_almuerzo = self.env['school.tarifa'].search([('year','=', rec.date.year),('centro_tar_id','=', rec.asistencia_id.school_id.id)])
-            for tarifa in tarifa_almuerzo:
-                linea_almuerzo = tarifa.detalle_ids.filtered(lambda x: 'refrigerio' in x.concepto_id.name.lower() or 'desayuno' in x.concepto_id.name.lower())
-                if linea_almuerzo:
-                    rec.maneja_desayuno = True
-                    break
+            #Se agrega validación ya qu estaba generando error en producción
+            if rec.date:
+                tarifa_almuerzo = self.env['school.tarifa'].search([('year','=', rec.date.year),('centro_tar_id','=', rec.asistencia_id.school_id.id)])
+                for tarifa in tarifa_almuerzo:
+                    linea_almuerzo = tarifa.detalle_ids.filtered(lambda x: 'refrigerio' in x.concepto_id.name.lower() or 'desayuno' in x.concepto_id.name.lower())
+                    if linea_almuerzo:
+                        rec.maneja_desayuno = True
+                        break
 
     
     @api.onchange('presente')
