@@ -59,8 +59,8 @@ class children(models.Model):
     foto = fields.Binary('Foto', default=_default_image, help='Adjunte Fotografia')
     nombre = fields.Char(string='Nombres', required=True)
     apellido = fields.Char(string='Apellidos', required=True)
-    apellido2 = fields.Char(string='Apellidos prueba texto', required=False, default="prueba")
-    nombre_con_apellidos = fields.Char(string='campo computado prueba', compute='_compute_nombre_completo', store='True')
+    #apellido2 = fields.Char(string='Apellidos prueba texto', required=False, default="prueba")
+    #nombre_con_apellidos = fields.Char(string='campo computado prueba', compute='_compute_nombre_completo', store='True')
     nombre_completo = fields.Char('Nombre completo', compute="_compute_name")
     madre_gestante = fields.Boolean('¿Es madre gestante?', help='Habilita los campos para madre gestante')
     control_prenatal = fields.Selection([('Si', 'Si'), ('No', 'No')], string='¿Ha iniciado Control Prenatal?')
@@ -428,10 +428,10 @@ class children(models.Model):
                 rec.edad = edad.days / 365
                 rec.edad_string = rec.calcularEdad(current_dt)
 
-    def _compute_nombre_completo(self):
+    """ def _compute_nombre_completo(self):
         for rec in self:
             apellido2 = rec.apellido2 if rec.apellido2 else ''
-            rec.nombre_con_apellidos = rec.nombre + ' ' + rec.apellido + ' ' + apellido2
+            rec.nombre_con_apellidos = rec.nombre + ' ' + rec.apellido + ' ' + apellido2 """
 
     @api.depends('fnacimiento_fam1')
     def _compute_family_age(self):

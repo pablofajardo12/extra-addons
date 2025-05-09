@@ -122,8 +122,8 @@
                             <group string="Información Básica" col="4" colspan="4">
                                 <field name="nombre" style="font: bold 90%"/>
                                 <field name="apellido"/>
-                                <field name="apellido2"/>
-                                <field name="nombre_con_apellidos"/>
+                                <!-- <field name="apellido2"/>
+                                <field name="nombre_con_apellidos"/> -->
                                 <field name="tipo_documento"/>
                                 <field name="num_documento" digits="[20,0]"/>
                                 <field name='control_prenatal'
