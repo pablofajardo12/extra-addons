@@ -13,9 +13,10 @@
         </record>
 
         <template id="report_sonadores7">
-            <t t-call="conectu_ninos.reportes_nimbutech_report_external_layout">
-                <t t-call="web.html_container">
-                    <t t-foreach="docs" t-as="d">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="d">
+                    <t t-call="conectu_ninos.reportes_nimbutech_report_external_layout">
+                        <t t-set="doc" t-value="d"/>
                         <header>
                             <style>
                                 table, th, td { border: 1px solid black; border-collapse: collapse;
@@ -1962,7 +1963,7 @@
                             </div>
                             <br />
                             <br />
-                            <t t-if="d.periodo != 'Diagnostico'">
+                            
                                 <table width="100%">
                                     <tr valign="top">
                                         <td height="200px">
@@ -2021,7 +2022,7 @@
                                         </td>
                                     </tr>
                                 </table>
-                            </t>
+                            
                         </div>
                         <div style="page-break-before: always;" />
                     </t>

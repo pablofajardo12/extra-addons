@@ -68,6 +68,7 @@
                             <group col="4" colspan="4">
                                 <field name="fecha_apertura" placeholder="Seleccione fecha"/>
                                 <field name="modalidad"/>
+                                <field name="Tipo_Proyecto"/>
                                 <field name="estrato"/>
                                 <field name="inicio_ano_escolar"/>
                                 <field name="tipo_centro"/>

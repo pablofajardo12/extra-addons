@@ -85,6 +85,9 @@ class SchoolSchool(models.Model):
     modalidad = fields.Selection([('Institucional', 'Institucional'), ('Familiar', 'En casa'),
                                   ('Familiar e Institucional', 'En casa e Institucional')], string='Modalidad',
                                  required=True)
+    Tipo_Proyecto = fields.Selection([('aeioTU', 'aeioTU'),('Alianza Educativa', 'Alianza Educativa'), ('Cafam', 'Cafam'),
+                                  ('Fundación Apoyar', 'Fundación Apoyar')], string='Tipo Proyecto',
+                                 required=True)
     estrato = fields.Selection([('1', '1'), ('2', '2'), ('3', '3'), ('4', '4'), ('5', '5'), ('6', '6')],
                                string='Estrato Socio Económico')
     tipo_centro = fields.Selection([('Publico', 'Público'), ('Privado', 'Privado')], string='Tipo Centro')

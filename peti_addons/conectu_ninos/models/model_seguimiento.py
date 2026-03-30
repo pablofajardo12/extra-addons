@@ -1681,3 +1681,1095 @@ class SegMadres(models.Model):
         res = super(SegMadres, self).create(vals)
 
         return res
+
+
+## Modificar aqui :D
+
+class seg_ninos1224(models.Model):
+    _name = "conectu_ninos.seg_ninos1224"
+    _description = "Registro Seguimiento periodico Nivel Soñadores 12-24 Meses"
+    _rec_name = 'name'
+
+    def _get_report_values(self, docids, data=None):
+        report_obj = self.env['ir.actions.report']
+        report = report_obj._get_report_from_name('conectu_ninos.report_ninos1224')
+        return {
+            'doc_ids': docids,
+            'doc_model': self.env['conectu_ninos.seg_ninos1224'],
+            'docs': self.env['conectu_ninos.seg_ninos1224'].browse(docids)
+        }
+
+    @api.depends(
+    'indicador_cog_1_1', 'indicador_cog_1_2', 'indicador_cog_1_3',
+    'indicador_cog_2_1', 'indicador_cog_2_2', 'indicador_cog_2_3', 'indicador_cog_2_4','indicador_cog_2_5','indicador_cog_2_6','indicador_cog_2_7',
+    'indicador_cog_3_1', 'indicador_cog_3_2', 'indicador_cog_3_3',
+    'indicador_cog_4_1', 
+    'indicador_cog_5_1', 'indicador_cog_5_2', 'indicador_cog_5_3',
+    'indicador_cog_6_1', 'indicador_cog_6_2', 'indicador_cog_6_3',
+
+    'indicador_com_1_1', 'indicador_com_1_2', 'indicador_com_1_3', 
+    'indicador_com_2_1', 
+    'indicador_com_3_1', 'indicador_com_3_2', 'indicador_com_3_3', 
+    'indicador_com_4_1', 'indicador_com_4_2', 
+    'indicador_com_5_1',
+
+    'indicador_corp_1_1', 'indicador_corp_1_2', 'indicador_corp_1_3', 'indicador_corp_1_4', 
+    'indicador_corp_2_1', 'indicador_corp_2_2', 'indicador_corp_2_3',
+
+    'indicador_crea_1_1',
+
+    'indicador_socio_1_1', 'indicador_socio_1_2', 'indicador_socio_1_3', 
+    'indicador_socio_2_1', 'indicador_socio_2_2', 'indicador_socio_2_3','indicador_socio_2_4', 'indicador_socio_2_5', 'indicador_socio_2_6', 
+    'indicador_socio_3_1', 'indicador_socio_3_2', 'indicador_socio_3_3', 
+    'indicador_socio_4_1', 'indicador_socio_4_2'
+
+    
+    
+        )
+    def _calcula_cognitiva(self):
+        for rec in self:
+            # Cognitiva (18)
+            rec.prom_cognitiva = (
+                (int(rec.indicador_cog_1_1) + int(rec.indicador_cog_1_2) + int(rec.indicador_cog_1_3) +
+                int(rec.indicador_cog_2_1) + int(rec.indicador_cog_2_2) + int(rec.indicador_cog_2_3) + int(rec.indicador_cog_2_4) +
+                int(rec.indicador_cog_2_5) + int(rec.indicador_cog_2_6) + int(rec.indicador_cog_2_7) +
+                int(rec.indicador_cog_3_1) + int(rec.indicador_cog_3_2) + int(rec.indicador_cog_3_3) +
+                int(rec.indicador_cog_4_1) +
+                int(rec.indicador_cog_5_1) + int(rec.indicador_cog_5_2) + int(rec.indicador_cog_5_3) +
+                int(rec.indicador_cog_6_1) + int(rec.indicador_cog_6_2) + int(rec.indicador_cog_6_3))
+                / 20
+            )
+
+            # Comunicativa (10)
+            rec.prom_comunicativa = (
+                (int(rec.indicador_com_1_1) + int(rec.indicador_com_1_2) + int(rec.indicador_com_1_3) +
+                int(rec.indicador_com_2_1) +
+                int(rec.indicador_com_3_1) + int(rec.indicador_com_3_2) + int(rec.indicador_com_3_3) +
+                int(rec.indicador_com_4_1) + int(rec.indicador_com_4_2) + int(rec.indicador_com_5_1))
+                / 10
+            )
+
+            # Corporal (7)
+            rec.prom_corporal = (
+                (int(rec.indicador_corp_1_1) + int(rec.indicador_corp_1_2) +
+                int(rec.indicador_corp_1_3) + int(rec.indicador_corp_1_4) +
+                int(rec.indicador_corp_2_1) + int(rec.indicador_corp_2_2) +
+                int(rec.indicador_corp_2_3))
+                / 7
+            )
+
+            # Creativa (1)
+            rec.prom_creativa = (int(rec.indicador_crea_1_1) / 1)
+
+            # Socioafectiva (14)
+            rec.prom_socioafectiva = (
+                (int(rec.indicador_socio_1_1) + int(rec.indicador_socio_1_2) + int(rec.indicador_socio_1_3) +
+                int(rec.indicador_socio_2_1) + int(rec.indicador_socio_2_2) + int(rec.indicador_socio_2_3) +
+                int(rec.indicador_socio_2_4) + int(rec.indicador_socio_2_5) + int(rec.indicador_socio_2_6) +
+                int(rec.indicador_socio_3_1) + int(rec.indicador_socio_3_2) + int(rec.indicador_socio_3_3) +
+                int(rec.indicador_socio_4_1) + int(rec.indicador_socio_4_2))
+                / 14
+            )
+
+            # Promedio general (5 dimensiones)
+            rec.prom_general = (
+                rec.prom_cognitiva +
+                rec.prom_comunicativa +
+                rec.prom_corporal +
+                rec.prom_creativa +
+                rec.prom_socioafectiva
+            ) / 5
+
+    name = fields.Char('N° del formulario')
+    nino_seg_id = fields.Many2one('conectu_ninos.children', 'Niño en seguimiento',
+                                  help='Informacion seguimiento del niño')
+    foto = fields.Binary('Foto', help='Adjunte Fotografia', related='nino_seg_id.foto', readonly=True)
+    nombre_nino = fields.Char(string='Nombre completo', readonly=True)
+    edad = fields.Char(string='Edad', readonly=True, store=True)
+    centro = fields.Many2one('conectu_centros.school', 'Centro', readonly=True, store=True)
+    grupo = fields.Many2one('conectu_centros.grupos', 'Grupo', readonly=True, store=True)
+    maestro1 = fields.Many2one('hr.employee', 'Maestro 1', readonly=True, store=True)
+    maestro2 = fields.Many2one('hr.employee', 'Maestro 2', readonly=True, store=True)
+    fecha_ingreso = fields.Date('Fecha de ingreso', store=True, readonly=True)
+    periodo = fields.Selection(
+        [('Diagnostico', 'Diagnóstico'), ('Primero', 'Primero'), ('Segundo', 'Segundo'), ('Tercero', 'Tercero')],
+        'Periodo', required=True)
+    fecha_seguimiento = fields.Date(string='Fecha Informe', help='Fecha de registro del seguimiento',
+                                    required=True)
+    mirada_integral = fields.Text(string='Mirada integral del desarrollo del niño:')
+
+    plotly_chart = fields.Text('Chart', compute="_compute_chart")
+
+    def _compute_chart(self):
+        for rec in self:
+            df = pd.DataFrame(dict(
+                r=[rec.prom_cognitiva, rec.prom_comunicativa, rec.prom_socioafectiva, rec.prom_corporal,
+                   rec.prom_creativa],
+                theta=['Cognitiva', 'Comunicativa', 'Socio-afectiva',
+                       'Corporal', 'Creativa']))
+            fig = px.line_polar(df, r='r', theta='theta', line_close=True)
+            fig.update_traces(fill='toself', line_color='#9FBF2C',)
+            rec.plotly_chart = plotly.offline.plot(fig, include_plotlyjs=False, output_type='div')
+
+    SELEC_LOGROS = [
+        ('0', 'En etapa inicial de desarrollo'),
+        ('33', 'En proceso de consolidación'),
+        ('66', 'Mayormente consolidado'),
+        ('100', 'Consolidado'),
+        ]
+        
+
+    # DIMENSION COGNITIVA/ Clasificación y relaciones
+    indicador_cog_1_1 = fields.Selection(SELEC_LOGROS, 'Clasificación y relaciones (1)', default='0')
+    indicador_cog_1_2 = fields.Selection(SELEC_LOGROS, 'Clasificación y relaciones (2)', default='0')
+    indicador_cog_1_3 = fields.Selection(SELEC_LOGROS, 'Clasificación y relaciones (3)', default='0')
+    # DIMENSION COGNITIVA/ Exploración, atención y memoria
+    indicador_cog_2_1 = fields.Selection(SELEC_LOGROS, 'Exploración, atención y memoria (1)', default='0')
+    indicador_cog_2_2 = fields.Selection(SELEC_LOGROS, 'Exploración, atención y memoria (2)', default='0')
+    indicador_cog_2_3 = fields.Selection(SELEC_LOGROS, 'Exploración, atención y memoria (3)', default='0')
+    indicador_cog_2_4 = fields.Selection(SELEC_LOGROS, 'Exploración, atención y memoria (4)', default='0')
+    indicador_cog_2_5 = fields.Selection(SELEC_LOGROS, 'Exploración, atención y memoria (5)', default='0')
+    indicador_cog_2_6 = fields.Selection(SELEC_LOGROS, 'Exploración, atención y memoria (6)', default='0')
+    indicador_cog_2_7 = fields.Selection(SELEC_LOGROS, 'Exploración, atención y memoria (7)', default='0')
+
+    observaciones_cognitiva = fields.Text(string='Observación Maestros:')
+    prom_cognitiva = fields.Integer(string='Cognitiva', group_operator=False, store=True)
+
+   # DIMENSION COGNITIVA/ Orientación espacial temporal
+
+    indicador_cog_3_1 = fields.Selection(SELEC_LOGROS, 'Orientación espacial temporal (1)', default='0')
+    indicador_cog_3_2 = fields.Selection(SELEC_LOGROS, 'Orientación espacial temporal (2)', default='0')
+    indicador_cog_3_3 = fields.Selection(SELEC_LOGROS, 'Orientación espacial temporal (3)', default='0')
+
+    # DIMENSION COGNITIVA/ Pensamiento simbólico
+    
+    indicador_cog_4_1 = fields.Selection(SELEC_LOGROS, 'Pensamiento simbólico', default='0')
+
+    # DIMENSION COGNITIVA/ Razonamiento Lógico - Matemático
+    indicador_cog_5_1 = fields.Selection(SELEC_LOGROS, 'Razonamiento Lógico - Matemático (1)', default='0')
+    indicador_cog_5_2 = fields.Selection(SELEC_LOGROS, 'Razonamiento Lógico - Matemático (2)', default='0')
+    indicador_cog_5_3 = fields.Selection(SELEC_LOGROS, 'Razonamiento Lógico - Matemático (3)', default='0')
+    # DIMENSION COGNITIVA/ Resolución de problemas
+    indicador_cog_6_1 = fields.Selection(SELEC_LOGROS, 'Resolución de problemas (1)', default='0')
+    indicador_cog_6_2 = fields.Selection(SELEC_LOGROS, 'Resolución de problemas (2)', default='0')
+    indicador_cog_6_3 = fields.Selection(SELEC_LOGROS, 'Resolución de problemas (3)', default='0')
+
+
+    # DIMENSION Comunicativa
+    indicador_com_1_1 = fields.Selection(SELEC_LOGROS, ' Alfabetización emergente (1)', default='0')
+    indicador_com_1_2 = fields.Selection(SELEC_LOGROS, ' Alfabetización emergente (2)', default='0')
+    indicador_com_1_3 = fields.Selection(SELEC_LOGROS, ' Alfabetización emergente (3)', default='0')
+
+    indicador_com_2_1 = fields.Selection(SELEC_LOGROS, ' Comunicación no verbal y multimodal (1)', default='0')
+
+    indicador_com_3_1 = fields.Selection(SELEC_LOGROS, ' Lenguaje expresivo (1)', default='0')
+    indicador_com_3_2 = fields.Selection(SELEC_LOGROS, ' Lenguaje expresivo (2)', default='0')
+    indicador_com_3_3 = fields.Selection(SELEC_LOGROS, ' Lenguaje expresivo (3)', default='0')
+
+    indicador_com_4_1 = fields.Selection(SELEC_LOGROS, ' Lenguaje receptivo (1)', default='0')
+    indicador_com_4_2 = fields.Selection(SELEC_LOGROS, ' Lenguaje receptivo (2)', default='0')
+    indicador_com_5_1 = fields.Selection(SELEC_LOGROS, ' Comunicativa (1)', default='0')
+
+    observaciones_comunicativa = fields.Text(string='Observación Maestros:')
+    prom_comunicativa = fields.Integer(string='Comunicativa', group_operator=False, store=True)
+    # DIMENSION Corporal
+    indicador_corp_1_1 = fields.Selection(SELEC_LOGROS, 'Motricidad fina (1)', default='0')
+    indicador_corp_1_2 = fields.Selection(SELEC_LOGROS, 'Motricidad fina (2)', default='0')
+    indicador_corp_1_3 = fields.Selection(SELEC_LOGROS, 'Motricidad fina (3)', default='0')
+    indicador_corp_1_4 = fields.Selection(SELEC_LOGROS, 'Motricidad fina (4)', default='0')
+
+    indicador_corp_2_1 = fields.Selection(SELEC_LOGROS, 'Motricidad gruesa (1)', default='0')
+    indicador_corp_2_2 = fields.Selection(SELEC_LOGROS, 'Motricidad gruesa (2)', default='0')
+    indicador_corp_2_3 = fields.Selection(SELEC_LOGROS, 'Motricidad gruesa (3)', default='0')
+
+    observaciones_corporal = fields.Text(string='Observación Maestros:')
+    prom_corporal = fields.Integer(string='Corporal', group_operator=False, store=True)
+
+    # DIMENSION CREATIVA
+    indicador_crea_1_1 = fields.Selection(SELEC_LOGROS, 'Pensamiento divergente', default='0')
+
+    observaciones_creativa = fields.Text(string='Observación Maestros:')
+    prom_creativa = fields.Integer(string='Creativa', group_operator=False, store=True)
+
+    # DIMENSION SOCIOAFECTIVA
+    indicador_socio_1_1 = fields.Selection(SELEC_LOGROS, 'Emocional (1)', default='0')
+    indicador_socio_1_2 = fields.Selection(SELEC_LOGROS, 'Emocional (2)', default='0')
+    indicador_socio_1_3 = fields.Selection(SELEC_LOGROS, 'Emocional (3)', default='0')
+
+    indicador_socio_2_1 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (1)', default='0')
+    indicador_socio_2_2 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (2)', default='0')
+    indicador_socio_2_3 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (3)', default='0')
+    indicador_socio_2_4 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (4)', default='0')
+    indicador_socio_2_5 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (5)', default='0')
+    indicador_socio_2_6 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (6)', default='0')
+
+    indicador_socio_3_1 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (1)', default='0')
+    indicador_socio_3_2 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (2)', default='0')
+    indicador_socio_3_3 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (3)', default='0')
+
+    indicador_socio_4_1 = fields.Selection(SELEC_LOGROS, 'Vínculos (1)', default='0')
+    indicador_socio_4_2 = fields.Selection(SELEC_LOGROS, 'Vínculos (2)', default='0')
+
+    observaciones_socioafectiva = fields.Text(string='Observación Maestros:')
+    prom_socioafectiva = fields.Integer(string='Socio-Afectiva', group_operator=False, store=True)
+
+    
+    prom_general = fields.Integer(compute="_calcula_cognitiva", string='Promedio general', group_operator=False, store=True)
+
+    @api.model
+
+    def create(self, vals):
+        # Eliminar la validación que revisa el valor de 'indicador_procX'
+        vals['name'] = (self.env['conectu_ninos.seg_ninos1224'].search_count(
+            [('nino_seg_id', '=', vals['nino_seg_id'])])) + 1
+        seg = super(seg_ninos1224, self).create(vals)
+        return seg
+    
+    def write(self, vals):
+    # Eliminar la validación que revisa el valor de 'indicador_procX'
+        seg = super(seg_ninos1224, self).write(vals)
+        return seg
+##Fin seg_ninos1224
+
+
+##Codigos seg_ninos0203
+class seg_ninos0203(models.Model):
+        _name = "conectu_ninos.seg_ninos0203"
+        _description = "Registro Seguimiento periodico Nivel 2 años a 2 años y 11 meses"
+        _rec_name = 'name'
+
+        def _get_report_values(self, docids, data=None):
+            report_obj = self.env['ir.actions.report']
+            report = report_obj._get_report_from_name('conectu_ninos.report_seg_ninos0203')
+            return {
+                'doc_ids': docids,
+                'doc_model': self.env['conectu_ninos.seg_ninos0203'],
+                'docs': self.env['conectu_ninos.seg_ninos0203'].browse(docids)
+            }
+
+        @api.depends(
+        # --- COGNITIVO ---
+    'indicador_cog_1_1','indicador_cog_1_2','indicador_cog_1_3',
+    'indicador_cog_2_1','indicador_cog_2_2','indicador_cog_2_3','indicador_cog_2_4',
+    'indicador_cog_3_1','indicador_cog_3_2','indicador_cog_3_3',
+    'indicador_cog_4_1','indicador_cog_4_2','indicador_cog_4_3',
+    'indicador_cog_5_1','indicador_cog_5_2','indicador_cog_5_3',
+    'indicador_cog_6_1','indicador_cog_6_2','indicador_cog_6_3',
+
+    # --- COMUNICACIÓN ---
+    'indicador_com_1_1','indicador_com_1_2','indicador_com_1_3',
+    'indicador_com_2_1',
+    'indicador_com_3_1','indicador_com_3_2','indicador_com_3_3',
+    'indicador_com_4_1','indicador_com_4_2','indicador_com_4_3',
+
+    # --- SOCIOEMOCIONAL ---
+    # Emocional
+    'indicador_socio_1_1','indicador_socio_1_2','indicador_socio_1_3',
+    # Identidad y autonomía
+    'indicador_socio_2_1','indicador_socio_2_2','indicador_socio_2_3','indicador_socio_2_4',
+    # Social-interpersonal
+    'indicador_socio_3_1','indicador_socio_3_2','indicador_socio_3_3',
+    # Vínculos
+    'indicador_socio_4_1','indicador_socio_4_2','indicador_socio_4_3',
+
+    # --- CORPORAL ---
+    # Motricidad fina
+    'indicador_corp_1_1','indicador_corp_1_2','indicador_corp_1_3','indicador_corp_1_4',
+    # Motricidad gruesa
+    'indicador_corp_2_1','indicador_corp_2_2','indicador_corp_2_3','indicador_corp_2_4',
+
+    # --- CREATIVIDAD ---
+    'indicador_crea_1_1','indicador_crea_1_2','indicador_crea_1_3',
+    'indicador_crea_2_1','indicador_crea_2_2','indicador_crea_2_3',
+
+
+        
+        
+            )
+        def _calcula_cognitiva(self):
+            for rec in self:
+
+                # =========================
+                # Cognitiva (19 indicadores)
+                # =========================
+                rec.prom_cognitiva = (
+                    int(rec.indicador_cog_1_1) + int(rec.indicador_cog_1_2) + int(rec.indicador_cog_1_3) +
+                    int(rec.indicador_cog_2_1) + int(rec.indicador_cog_2_2) + int(rec.indicador_cog_2_3) + int(rec.indicador_cog_2_4) +
+                    int(rec.indicador_cog_3_1) + int(rec.indicador_cog_3_2) + int(rec.indicador_cog_3_3) +
+                    int(rec.indicador_cog_4_1) + int(rec.indicador_cog_4_2) + int(rec.indicador_cog_4_3) +
+                    int(rec.indicador_cog_5_1) + int(rec.indicador_cog_5_2) + int(rec.indicador_cog_5_3) +
+                    int(rec.indicador_cog_6_1) + int(rec.indicador_cog_6_2) + int(rec.indicador_cog_6_3)
+                ) / 19.0
+
+
+                # =========================
+                # Comunicativa (10 indicadores)
+                # =========================
+                rec.prom_comunicativa = (
+                    int(rec.indicador_com_1_1) + int(rec.indicador_com_1_2) + int(rec.indicador_com_1_3) +
+                    int(rec.indicador_com_2_1) +
+                    int(rec.indicador_com_3_1) + int(rec.indicador_com_3_2) + int(rec.indicador_com_3_3) +
+                    int(rec.indicador_com_4_1) + int(rec.indicador_com_4_2) + int(rec.indicador_com_4_3)
+                ) / 10.0
+
+
+                # =========================
+                # Corporal (8 indicadores)
+                # =========================
+                rec.prom_corporal = (
+                    int(rec.indicador_corp_1_1) + int(rec.indicador_corp_1_2) +
+                    int(rec.indicador_corp_1_3) + int(rec.indicador_corp_1_4) +
+                    int(rec.indicador_corp_2_1) + int(rec.indicador_corp_2_2) +
+                    int(rec.indicador_corp_2_3) + int(rec.indicador_corp_2_4)
+                ) / 8.0
+
+
+                # =========================
+                # Creativa (6 indicadores)
+                # =========================
+                rec.prom_creativa = (
+                    int(rec.indicador_crea_1_1) + int(rec.indicador_crea_1_2) + int(rec.indicador_crea_1_3) +
+                    int(rec.indicador_crea_2_1) + int(rec.indicador_crea_2_2) + int(rec.indicador_crea_2_3)
+                ) / 6.0
+
+
+                # =========================
+                # Socioafectiva (14 indicadores)
+                # =========================
+                rec.prom_socioafectiva = (
+                    # Emocional
+                    int(rec.indicador_socio_1_1 or 0) +
+                    int(rec.indicador_socio_1_2 or 0) +
+                    int(rec.indicador_socio_1_3 or 0) +
+
+                    # Identidad y autonomía
+                    int(rec.indicador_socio_2_1 or 0) +
+                    int(rec.indicador_socio_2_2 or 0) +
+                    int(rec.indicador_socio_2_3 or 0) +
+                    int(rec.indicador_socio_2_4 or 0) +
+
+                    # Social-interpersonal
+                    int(rec.indicador_socio_3_1 or 0) +
+                    int(rec.indicador_socio_3_2 or 0) +
+                    int(rec.indicador_socio_3_3 or 0) +
+
+                    # Vínculos
+                    int(rec.indicador_socio_4_1 or 0) +
+                    int(rec.indicador_socio_4_2 or 0) +
+                    int(rec.indicador_socio_4_3 or 0)
+                ) / 13.0
+
+
+                # =========================
+                # Promedio general (5 dimensiones)
+                # =========================
+                rec.prom_general = (
+                    rec.prom_cognitiva +
+                    rec.prom_comunicativa +
+                    rec.prom_corporal +
+                    rec.prom_creativa +
+                    rec.prom_socioafectiva
+                ) / 5.0
+        name = fields.Char('N° del formulario')
+        nino_seg_id = fields.Many2one('conectu_ninos.children', 'Niño en seguimiento',
+                                    help='Informacion seguimiento del niño')
+        foto = fields.Binary('Foto', help='Adjunte Fotografia', related='nino_seg_id.foto', readonly=True)
+        nombre_nino = fields.Char(string='Nombre completo', readonly=True)
+        edad = fields.Char(string='Edad', readonly=True, store=True)
+        centro = fields.Many2one('conectu_centros.school', 'Centro', readonly=True, store=True)
+        grupo = fields.Many2one('conectu_centros.grupos', 'Grupo', readonly=True, store=True)
+        maestro1 = fields.Many2one('hr.employee', 'Maestro 1', readonly=True, store=True)
+        maestro2 = fields.Many2one('hr.employee', 'Maestro 2', readonly=True, store=True)
+        fecha_ingreso = fields.Date('Fecha de ingreso', store=True, readonly=True)
+        periodo = fields.Selection(
+            [('Diagnostico', 'Diagnóstico'), ('Primero', 'Primero'), ('Segundo', 'Segundo'), ('Tercero', 'Tercero')],
+            'Periodo', required=True)
+        fecha_seguimiento = fields.Date(string='Fecha Informe', help='Fecha de registro del seguimiento',
+                                        required=True)
+        mirada_integral = fields.Text(string='Mirada integral del desarrollo del niño:')
+
+        plotly_chart = fields.Text('Chart', compute="_compute_chart")
+
+        def _compute_chart(self):
+            for rec in self:
+                df = pd.DataFrame(dict(
+                    r=[rec.prom_cognitiva, rec.prom_comunicativa, rec.prom_socioafectiva, rec.prom_corporal,
+                    rec.prom_creativa],
+                    theta=['Cognitiva', 'Comunicativa', 'Socio-afectiva',
+                        'Corporal', 'Creativa']))
+                fig = px.line_polar(df, r='r', theta='theta', line_close=True)
+                fig.update_traces(fill='toself', line_color='#9FBF2C',)
+                rec.plotly_chart = plotly.offline.plot(fig, include_plotlyjs=False, output_type='div')
+
+    # Bloque 1 — Clasificación y relaciones
+        
+        SELEC_LOGROS = [
+        ('0', 'En etapa inicial de desarrollo'),
+        ('33', 'En proceso de consolidación'),
+        ('66', 'Mayormente consolidado'),
+        ('100', 'Consolidado'),
+        ]
+        indicador_cog_1_1 = fields.Selection(SELEC_LOGROS, 'Clasificación y relaciones (1)', default='0')
+        indicador_cog_1_2 = fields.Selection(SELEC_LOGROS, 'Clasificación y relaciones (2)', default='0')
+        indicador_cog_1_3 = fields.Selection(SELEC_LOGROS, 'Clasificación y relaciones (3)', default='0')
+
+        indicador_cog_2_1 = fields.Selection(SELEC_LOGROS, 'Exploración, atención y memoria (1)', default='0')
+        indicador_cog_2_2 = fields.Selection(SELEC_LOGROS, 'Exploración, atención y memoria (2)', default='0')
+        indicador_cog_2_3 = fields.Selection(SELEC_LOGROS, 'Exploración, atención y memoria (3)', default='0')
+        indicador_cog_2_4 = fields.Selection(SELEC_LOGROS, 'Exploración, atención y memoria (4)', default='0')
+
+        indicador_cog_3_1 = fields.Selection(SELEC_LOGROS, 'Orientación espacial temporal (1)', default='0')
+        indicador_cog_3_2 = fields.Selection(SELEC_LOGROS, 'Orientación espacial temporal (2)', default='0')
+        indicador_cog_3_3 = fields.Selection(SELEC_LOGROS, 'Orientación espacial temporal (3)', default='0')
+
+        indicador_cog_4_1 = fields.Selection(SELEC_LOGROS, 'Pensamiento simbólico (1)', default='0')
+        indicador_cog_4_2 = fields.Selection(SELEC_LOGROS, 'Pensamiento simbólico (2)', default='0')
+        indicador_cog_4_3 = fields.Selection(SELEC_LOGROS, 'Pensamiento simbólico (3)', default='0')
+
+        indicador_cog_5_1 = fields.Selection(SELEC_LOGROS, 'Razonamiento Lógico - Matemático (1)', default='0')
+        indicador_cog_5_2 = fields.Selection(SELEC_LOGROS, 'Razonamiento Lógico - Matemático (2)', default='0')
+        indicador_cog_5_3 = fields.Selection(SELEC_LOGROS, 'Razonamiento Lógico - Matemático (3)', default='0')
+
+        indicador_cog_6_1 = fields.Selection(SELEC_LOGROS, 'Resolución de problemas (1)', default='0')
+        indicador_cog_6_2 = fields.Selection(SELEC_LOGROS, 'Resolución de problemas (2)', default='0')
+        indicador_cog_6_3 = fields.Selection(SELEC_LOGROS, 'Resolución de problemas (3)', default='0')
+
+        observaciones_cognitiva = fields.Text(string='Observación Maestros:')
+        prom_cognitiva = fields.Integer(string='Cognitiva', group_operator=False, store=True)
+
+    # DIMENSION comunicativa Orientación espacial temporal
+        indicador_com_1_1 = fields.Selection(SELEC_LOGROS, 'Alfabetización emergente (1)', default='0')
+        indicador_com_1_2 = fields.Selection(SELEC_LOGROS, 'Alfabetización emergente (2)', default='0')
+        indicador_com_1_3 = fields.Selection(SELEC_LOGROS, 'Alfabetización emergente (3)', default='0')
+
+        indicador_com_2_1 = fields.Selection(SELEC_LOGROS, 'Comunicación no verbal y multimodal (1)', default='0')
+
+        indicador_com_3_1 = fields.Selection(SELEC_LOGROS, 'Lenguaje expresivo (1)', default='0')
+        indicador_com_3_2 = fields.Selection(SELEC_LOGROS, 'Lenguaje expresivo (2)', default='0')
+        indicador_com_3_3 = fields.Selection(SELEC_LOGROS, 'Lenguaje expresivo (3)', default='0')
+
+        indicador_com_4_1 = fields.Selection(SELEC_LOGROS, 'Lenguaje receptivo (1)', default='0')
+        indicador_com_4_2 = fields.Selection(SELEC_LOGROS, 'Lenguaje receptivo (2)', default='0')
+        indicador_com_4_3 = fields.Selection(SELEC_LOGROS, 'Lenguaje receptivo (3)', default='0')
+    
+        observaciones_comunicativa = fields.Text(string='Observación Maestros:')
+        prom_comunicativa = fields.Integer(string='Comunicativa', group_operator=False, store=True)
+
+        # DIMENSION socio afecttiva
+        # --- Emocional ---
+        indicador_socio_1_1 = fields.Selection(SELEC_LOGROS, 'Emocional (1)', default='0')
+        indicador_socio_1_2 = fields.Selection(SELEC_LOGROS, 'Emocional (2)', default='0')
+        indicador_socio_1_3 = fields.Selection(SELEC_LOGROS, 'Emocional (3)', default='0')
+        
+
+        # --- Identidad y autonomía ---
+        indicador_socio_2_1 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (1)', default='0')
+        indicador_socio_2_2 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (2)', default='0')
+        indicador_socio_2_3 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (3)', default='0')
+        indicador_socio_2_4 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (4)', default='0')
+
+        # --- Social-interpersonal ---
+        indicador_socio_3_1 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (1)', default='0')
+        indicador_socio_3_2 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (2)', default='0')
+        indicador_socio_3_3 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (3)', default='0')
+
+        # --- Vínculos ---
+        indicador_socio_4_1 = fields.Selection(SELEC_LOGROS, 'Vínculos (1)', default='0')
+        indicador_socio_4_2 = fields.Selection(SELEC_LOGROS, 'Vínculos (2)', default='0')
+        indicador_socio_4_3 = fields.Selection(SELEC_LOGROS, 'Vínculos (3)', default='0')
+
+        
+        observaciones_socioafectiva = fields.Text(string='Observación Maestros:')
+        prom_socioafectiva = fields.Integer(string='Socio-Afectiva', group_operator=False, store=True)
+
+        # DIMENSION corporal
+        # --- Motricidad fina ---
+        indicador_corp_1_1 = fields.Selection(SELEC_LOGROS, 'Motricidad fina (1)', default='0')
+        indicador_corp_1_2 = fields.Selection(SELEC_LOGROS, 'Motricidad fina (2)', default='0')
+        indicador_corp_1_3 = fields.Selection(SELEC_LOGROS, 'Motricidad fina (3)', default='0')
+        indicador_corp_1_4 = fields.Selection(SELEC_LOGROS, 'Motricidad fina (4)', default='0')
+
+        # --- Motricidad gruesa ---
+        indicador_corp_2_1 = fields.Selection(SELEC_LOGROS, 'Motricidad gruesa (1)', default='0')
+        indicador_corp_2_2 = fields.Selection(SELEC_LOGROS, 'Motricidad gruesa (2)', default='0')
+        indicador_corp_2_3 = fields.Selection(SELEC_LOGROS, 'Motricidad gruesa (3)', default='0')
+        indicador_corp_2_4 = fields.Selection(SELEC_LOGROS, 'Motricidad gruesa (4)', default='0')
+            
+
+        observaciones_corporal = fields.Text(string='Observación Maestros:')
+        prom_corporal = fields.Integer(string='Corporal', group_operator=False, store=True)
+
+        # DIMENSION CREATIVA
+        indicador_crea_1_1 = fields.Selection(SELEC_LOGROS, 'Iteración y ajuste creativo (1)', default='0')
+        indicador_crea_1_2 = fields.Selection(SELEC_LOGROS, 'Iteración y ajuste creativo (2)', default='0')
+        indicador_crea_1_3 = fields.Selection(SELEC_LOGROS, 'Iteración y ajuste creativo (3)', default='0')
+
+        indicador_crea_2_1 = fields.Selection(SELEC_LOGROS, 'Pensamiento divergente (1)', default='0')
+        indicador_crea_2_2 = fields.Selection(SELEC_LOGROS, 'Pensamiento divergente (2)', default='0')
+        indicador_crea_2_3 = fields.Selection(SELEC_LOGROS, 'Pensamiento divergente (3)', default='0')
+        
+        observaciones_creativa = fields.Text(string='Observación Maestros:')
+        prom_creativa = fields.Integer(string='Creativa', group_operator=False, store=True)
+
+        prom_general = fields.Integer(compute="_calcula_cognitiva", string='Promedio general', group_operator=False, store=True)
+
+        
+        @api.model
+
+        def create(self, vals):
+            # Eliminar la validación que revisa el valor de 'indicador_procX'
+            vals['name'] = (self.env['conectu_ninos.seg_ninos0203'].search_count(
+                [('nino_seg_id', '=', vals['nino_seg_id'])])) + 1
+            seg = super(seg_ninos0203, self).create(vals)
+            return seg
+        
+        def write(self, vals):
+        # Eliminar la validación que revisa el valor de 'indicador_procX'
+            seg = super(seg_ninos0203, self).write(vals)
+            return seg
+        # fin 
+        
+
+class seg_ninos0304(models.Model):
+        _name = "conectu_ninos.seg_ninos0304"
+        _description = "Registro Seguimiento periodico Nivel 3 años a 3 años y 11 meses"
+        _rec_name = 'name'
+
+        def _get_report_values(self, docids, data=None):
+            report_obj = self.env['ir.actions.report']
+            report = report_obj._get_report_from_name('conectu_ninos.report_seg_ninos0304')
+            return {
+                'doc_ids': docids,
+                'doc_model': self.env['conectu_ninos.seg_ninos0304'],
+                'docs': self.env['conectu_ninos.seg_ninos0304'].browse(docids)
+            }
+
+        @api.depends(
+        'indicador_cog_1_2','indicador_cog_1_1','indicador_cog_1_3','indicador_cog_1_4',
+        'indicador_cog_2_1','indicador_cog_2_2','indicador_cog_2_3','indicador_cog_2_4',
+        'indicador_cog_3_1','indicador_cog_3_2','indicador_cog_3_3','indicador_cog_3_4',
+        'indicador_cog_4_3','indicador_cog_4_1','indicador_cog_4_2','indicador_cog_5_1','indicador_cog_5_2',
+        'indicador_cog_5_3','indicador_cog_5_4','indicador_cog_5_5',
+        'indicador_cog_6_2','indicador_cog_6_3','indicador_cog_6_1',
+
+        'indicador_com_1_3','indicador_com_1_1','indicador_com_1_2','indicador_com_1_4',
+        'indicador_com_2_1','indicador_com_2_2',
+        'indicador_com_3_3',
+        'indicador_com_3_1','indicador_com_3_2','indicador_com_4_2','indicador_com_4_1','indicador_com_4_3',
+
+        'indicador_soc_1_1','indicador_soc_1_2','indicador_soc_1_3','indicador_soc_1_4',
+        'indicador_soc_2_1','indicador_soc_2_2','indicador_soc_2_3','indicador_soc_2_4',
+        'indicador_soc_3_1',
+        'indicador_soc_4_1','indicador_soc_3_6','indicador_soc_3_4','indicador_soc_3_5','indicador_soc_3_3','indicador_soc_3_2',
+
+        'indicador_corp_2_2','indicador_corp_2_1','indicador_corp_1_3','indicador_corp_1_1','indicador_corp_2_4','indicador_corp_1_4','indicador_corp_1_5',
+        'indicador_corp_2_3','indicador_corp_1_2','indicador_corp_2_5',
+        'indicador_crea_1_1','indicador_crea_1_2','indicador_crea_1_3','indicador_crea_2_1','indicador_crea_2_2','indicador_crea_2_3'
+
+
+        
+        
+            )
+        def _calcula_cognitiva(self):
+            for rec in self:
+            # Cognitiva (23)
+            
+                rec.prom_cognitiva = ((
+                        int(rec.indicador_cog_1_2) + int(rec.indicador_cog_1_1) +
+                        int(rec.indicador_cog_1_3) +int(rec.indicador_cog_1_4)+ int(rec.indicador_cog_2_1) +
+                        int(rec.indicador_cog_2_2) +int(rec.indicador_cog_2_3) +
+                        int(rec.indicador_cog_2_4) +int(rec.indicador_cog_3_1) +
+                        int(rec.indicador_cog_3_2) +int(rec.indicador_cog_3_3) +int(rec.indicador_cog_3_4) +
+                        int(rec.indicador_cog_4_3) +int(rec.indicador_cog_4_1) +
+                        int(rec.indicador_cog_4_2) +int(rec.indicador_cog_5_2) +
+                        int(rec.indicador_cog_5_3) +int(rec.indicador_cog_5_1) + int(rec.indicador_cog_5_4) + int(rec.indicador_cog_5_5) +  
+                        int(rec.indicador_cog_6_2) +int(rec.indicador_cog_6_3) + int(rec.indicador_cog_6_1)
+                    ) / 23)
+
+                
+    
+            # Comunicativa (13)
+                rec.prom_comunicativa = ((
+                    
+                int(rec.indicador_com_1_1) +
+                int(rec.indicador_com_1_4) +int(rec.indicador_com_1_2) + int(rec.indicador_com_1_3) + int(rec.indicador_com_2_1) + int(rec.indicador_com_2_2)+
+                int(rec.indicador_com_3_1) + int(rec.indicador_com_3_2) + int(rec.indicador_com_3_3) +
+                int(rec.indicador_com_4_1) + int(rec.indicador_com_4_2) + int(rec.indicador_com_4_3)
+
+                ) / 13)
+        
+            # Corporal (7)
+                rec.prom_corporal = ((
+                int(rec.indicador_corp_1_1) + int(rec.indicador_corp_1_2) + int(rec.indicador_corp_1_3) +
+                int(rec.indicador_corp_1_4) + int(rec.indicador_corp_1_5) + int(rec.indicador_corp_2_1) + int(rec.indicador_corp_2_2) +
+                int(rec.indicador_corp_2_3) + int(rec.indicador_corp_2_4) + int(rec.indicador_corp_2_5)
+
+                ) / 10)
+    
+            # Creativa (1)
+                rec.prom_creativa = ((
+                int(rec.indicador_crea_1_1) +int(rec.indicador_crea_1_2) +int(rec.indicador_crea_1_3) +
+                int(rec.indicador_crea_2_1) +int(rec.indicador_crea_2_2) +int(rec.indicador_crea_2_3)
+                ) / 6)
+
+    
+            # Socioafectiva (15)
+                rec.prom_socioafectiva = ((
+                    
+                int(rec.indicador_soc_1_1) +
+                int(rec.indicador_soc_1_2 ) + int(rec.indicador_soc_1_3 ) +
+                int(rec.indicador_soc_1_4 ) + int(rec.indicador_soc_2_1 ) +
+                int(rec.indicador_soc_2_2 ) + int(rec.indicador_soc_2_3 ) +
+                int(rec.indicador_soc_2_4 ) + int(rec.indicador_soc_3_1 ) +
+                int(rec.indicador_soc_3_2 ) + int(rec.indicador_soc_3_3 ) +
+                int(rec.indicador_soc_3_4 ) + int(rec.indicador_soc_3_5 ) + 
+                int(rec.indicador_soc_3_6 ) + int(rec.indicador_soc_4_1 )
+
+                ) / 15)
+    
+            
+            # Promedio general (5 dimensiones)
+                rec.prom_general = (
+                    (rec.prom_cognitiva +
+                    rec.prom_comunicativa +
+                    rec.prom_corporal +
+                    rec.prom_creativa +
+                    rec.prom_socioafectiva)
+                                / 5)
+            
+        name = fields.Char('N° del formulario')
+        nino_seg_id = fields.Many2one('conectu_ninos.children', 'Niño en seguimiento',
+                                    help='Informacion seguimiento del niño')
+        foto = fields.Binary('Foto', help='Adjunte Fotografia', related='nino_seg_id.foto', readonly=True)
+        nombre_nino = fields.Char(string='Nombre completo', readonly=True)
+        edad = fields.Char(string='Edad', readonly=True, store=True)
+        centro = fields.Many2one('conectu_centros.school', 'Centro', readonly=True, store=True)
+        grupo = fields.Many2one('conectu_centros.grupos', 'Grupo', readonly=True, store=True)
+        maestro1 = fields.Many2one('hr.employee', 'Maestro 1', readonly=True, store=True)
+        maestro2 = fields.Many2one('hr.employee', 'Maestro 2', readonly=True, store=True)
+        fecha_ingreso = fields.Date('Fecha de ingreso', store=True, readonly=True)
+        periodo = fields.Selection(
+            [('Diagnostico', 'Diagnóstico'), ('Primero', 'Primero'), ('Segundo', 'Segundo'), ('Tercero', 'Tercero')],
+            'Periodo', required=True)
+        fecha_seguimiento = fields.Date(string='Fecha Informe', help='Fecha de registro del seguimiento',
+                                        required=True)
+        mirada_integral = fields.Text(string='Mirada integral del desarrollo del niño:')
+
+        plotly_chart = fields.Text('Chart', compute="_compute_chart")
+
+        def _compute_chart(self):
+            for rec in self:
+                df = pd.DataFrame(dict(
+                    r=[rec.prom_cognitiva, rec.prom_comunicativa, rec.prom_socioafectiva, rec.prom_corporal,
+                    rec.prom_creativa],
+                    theta=['Cognitiva', 'Comunicativa', 'Socio-afectiva',
+                        'Corporal', 'Creativa']))
+                fig = px.line_polar(df, r='r', theta='theta', line_close=True)
+                fig.update_traces(fill='toself', line_color='#9FBF2C',)
+                rec.plotly_chart = plotly.offline.plot(fig, include_plotlyjs=False, output_type='div')
+
+    # Bloque 1 — Clasificación y relaciones
+        
+        SELEC_LOGROS = [
+        ('0', 'En etapa inicial de desarrollo'),
+        ('33', 'En proceso de consolidación'),
+        ('66', 'Mayormente consolidado'),
+        ('100', 'Consolidado'),
+        ]
+        indicador_cog_1_2 = fields.Selection(SELEC_LOGROS, 'Clasificación y relaciones (1)', default='0')
+        indicador_cog_1_1 = fields.Selection(SELEC_LOGROS, 'Clasificación y relaciones (2)', default='0')
+        indicador_cog_1_3 = fields.Selection(SELEC_LOGROS, 'Clasificación y relaciones (3)', default='0')
+        indicador_cog_1_4 = fields.Selection(SELEC_LOGROS, 'Clasificación y relaciones (4)', default='0')
+
+        indicador_cog_2_1 = fields.Selection(SELEC_LOGROS, 'Exploración, atención y memoria (1)', default='0')
+        indicador_cog_2_2 = fields.Selection(SELEC_LOGROS, 'Exploración, atención y memoria (2)', default='0')
+        indicador_cog_2_3 = fields.Selection(SELEC_LOGROS, 'Exploración, atención y memoria (3)', default='0')
+        indicador_cog_2_4 = fields.Selection(SELEC_LOGROS, 'Exploración, atención y memoria (4)', default='0')
+
+        indicador_cog_3_1 = fields.Selection(SELEC_LOGROS, 'Orientación espacial temporal (1)', default='0')
+        indicador_cog_3_2 = fields.Selection(SELEC_LOGROS, 'Orientación espacial temporal (2)', default='0')
+        indicador_cog_3_3 = fields.Selection(SELEC_LOGROS, 'Orientación espacial temporal (3)', default='0')
+        indicador_cog_3_4 = fields.Selection(SELEC_LOGROS, 'Orientación espacial temporal (4)', default='0')
+
+        indicador_cog_4_3 = fields.Selection(SELEC_LOGROS, 'Pensamiento simbólico (1)', default='0')
+        indicador_cog_4_1 = fields.Selection(SELEC_LOGROS, 'Pensamiento simbólico (2)', default='0')
+        indicador_cog_4_2 = fields.Selection(SELEC_LOGROS, 'Pensamiento simbólico (3)', default='0')
+
+        indicador_cog_5_1 = fields.Selection(SELEC_LOGROS, 'Razonamiento Lógico - Matemático (1)', default='0')
+        indicador_cog_5_2 = fields.Selection(SELEC_LOGROS, 'Razonamiento Lógico - Matemático (2)', default='0')
+        indicador_cog_5_3 = fields.Selection(SELEC_LOGROS, 'Razonamiento Lógico - Matemático (3)', default='0')
+        indicador_cog_5_4 = fields.Selection(SELEC_LOGROS, 'Razonamiento Lógico - Matemático (4)', default='0')
+        indicador_cog_5_5 = fields.Selection(SELEC_LOGROS, 'Razonamiento Lógico - Matemático (5)', default='0')
+
+        indicador_cog_6_2 = fields.Selection(SELEC_LOGROS, 'Resolución de problemas (1)', default='0')
+        indicador_cog_6_3 = fields.Selection(SELEC_LOGROS, 'Resolución de problemas (2)', default='0')
+        indicador_cog_6_1 = fields.Selection(SELEC_LOGROS, 'Resolución de problemas (3)', default='0')
+
+        observaciones_cognitiva = fields.Text(string='Observación Maestros:')
+        prom_cognitiva = fields.Integer(string='Cognitiva', group_operator=False, store=True)
+
+    # DIMENSION comunicativa Orientación espacial temporal
+        indicador_com_1_3 = fields.Selection(SELEC_LOGROS, 'Alfabetización emergente (1)', default='0')
+        indicador_com_1_1 = fields.Selection(SELEC_LOGROS, 'Alfabetización emergente (2)', default='0')
+        indicador_com_1_2 = fields.Selection(SELEC_LOGROS, 'Alfabetización emergente (3)', default='0')
+        indicador_com_1_4 = fields.Selection(SELEC_LOGROS, 'Alfabetización emergente (4)', default='0')
+        indicador_com_1_5 = fields.Selection(SELEC_LOGROS, 'Alfabetización emergente (5)', default='0')
+
+        indicador_com_2_1 = fields.Selection(SELEC_LOGROS, 'Comunicación no verbal y multimodal (1)', default='0')
+        indicador_com_2_2 = fields.Selection(SELEC_LOGROS, 'Comunicación no verbal y multimodal (2)', default='0')
+
+        indicador_com_3_3 = fields.Selection(SELEC_LOGROS, 'Lenguaje expresivo (1)', default='0')
+        indicador_com_3_1 = fields.Selection(SELEC_LOGROS, 'Lenguaje expresivo (2)', default='0')
+        indicador_com_3_2 = fields.Selection(SELEC_LOGROS, 'Lenguaje expresivo (3)', default='0')
+
+        indicador_com_4_2 = fields.Selection(SELEC_LOGROS, 'Lenguaje receptivo (1)', default='0')
+        indicador_com_4_1 = fields.Selection(SELEC_LOGROS, 'Lenguaje receptivo (2)', default='0')
+        indicador_com_4_3 = fields.Selection(SELEC_LOGROS, 'Lenguaje receptivo (3)', default='0')
+    
+        observaciones_comunicativa = fields.Text(string='Observación Maestros:')
+        prom_comunicativa = fields.Integer(string='Comunicativa', group_operator=False, store=True)
+
+        # DIMENSION socio afecttiva
+        indicador_soc_2_2 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (1)', default='0')
+        indicador_soc_2_3 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (2)', default='0')
+        indicador_soc_2_1 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (3)', default='0')
+        indicador_soc_2_4 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (4)', default='0')  
+
+        indicador_soc_1_1 = fields.Selection(SELEC_LOGROS, 'Emocional (1)', default='0')
+        indicador_soc_1_2 = fields.Selection(SELEC_LOGROS, 'Emocional (2)', default='0')
+        indicador_soc_1_3 = fields.Selection(SELEC_LOGROS, 'Emocional (3)', default='0')
+        indicador_soc_1_4 = fields.Selection(SELEC_LOGROS, 'Emocional (4)', default='0')
+
+        indicador_soc_3_1 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (3)', default='0')
+        indicador_soc_3_6 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (3)', default='0')  
+        indicador_soc_3_4 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (4)', default='0')
+        indicador_soc_3_5 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (5)', default='0')
+        indicador_soc_3_3 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (4)', default='0')  
+        indicador_soc_3_2 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (5)', default='0')
+
+        indicador_soc_4_1 = fields.Selection(SELEC_LOGROS, 'Vínculos (1)', default='0')
+
+        
+        observaciones_socioafectiva = fields.Text(string='Observación Maestros:')
+        prom_socioafectiva = fields.Integer(string='Socio-Afectiva', group_operator=False, store=True)
+
+        # DIMENSION corporal
+        indicador_corp_1_1 = fields.Selection(SELEC_LOGROS, 'Motricidad fina (1)', default='0')
+        indicador_corp_1_2 = fields.Selection(SELEC_LOGROS, 'Motricidad fina (2)', default='0')
+        indicador_corp_1_3 = fields.Selection(SELEC_LOGROS, 'Motricidad fina (3)', default='0')
+        indicador_corp_1_4 = fields.Selection(SELEC_LOGROS, 'Motricidad fina (4)', default='0')
+        indicador_corp_1_5 = fields.Selection(SELEC_LOGROS, 'Motricidad fina (5)', default='0')
+
+        indicador_corp_2_1 = fields.Selection(SELEC_LOGROS, 'Motricidad gruesa (1)', default='0')
+        indicador_corp_2_2 = fields.Selection(SELEC_LOGROS, 'Motricidad gruesa (2)', default='0')
+        indicador_corp_2_3 = fields.Selection(SELEC_LOGROS, 'Motricidad gruesa (3)', default='0')
+        indicador_corp_2_4 = fields.Selection(SELEC_LOGROS, 'Motricidad gruesa (4)', default='0')
+        indicador_corp_2_5 = fields.Selection(SELEC_LOGROS, 'Motricidad gruesa (5)', default='0')
+            
+
+        observaciones_corporal = fields.Text(string='Observación Maestros:')
+        prom_corporal = fields.Integer(string='Corporal', group_operator=False, store=True)
+
+        # DIMENSION CREATIVA
+        indicador_crea_1_1 = fields.Selection(SELEC_LOGROS, 'Iteración y ajuste creativo (1)', default='0')
+        indicador_crea_1_2 = fields.Selection(SELEC_LOGROS, 'Iteración y ajuste creativo (2)', default='0')
+        indicador_crea_1_3 = fields.Selection(SELEC_LOGROS, 'Iteración y ajuste creativo (3)', default='0')
+
+        indicador_crea_2_1 = fields.Selection(SELEC_LOGROS, 'Pensamiento divergente (1)', default='0')
+        indicador_crea_2_2 = fields.Selection(SELEC_LOGROS, 'Pensamiento divergente (2)', default='0')
+        indicador_crea_2_3 = fields.Selection(SELEC_LOGROS, 'Pensamiento divergente (3)', default='0')
+        
+        observaciones_creativa = fields.Text(string='Observación Maestros:')
+        prom_creativa = fields.Integer(string='Creativa', group_operator=False, store=True)
+
+        prom_general = fields.Integer(compute="_calcula_cognitiva", string='Promedio general', group_operator=False, store=True)
+
+        
+        @api.model
+
+        def create(self, vals):
+            # Eliminar la validación que revisa el valor de 'indicador_procX'
+            vals['name'] = (self.env['conectu_ninos.seg_ninos0304'].search_count(
+                [('nino_seg_id', '=', vals['nino_seg_id'])])) + 1
+            seg = super(seg_ninos0304, self).create(vals)
+            return seg
+        
+        def write(self, vals):
+        # Eliminar la validación que revisa el valor de 'indicador_procX'
+            seg = super(seg_ninos0304, self).write(vals)
+            return seg
+        # fin ninos0304
+
+    
+class seg_ninos0405(models.Model):
+        _name = "conectu_ninos.seg_ninos0405"
+        _description = "Registro Seguimiento periodico Nivel 4 años a 5 años"
+        _rec_name = 'name'
+
+        def _get_report_values(self, docids, data=None):
+            report_obj = self.env['ir.actions.report']
+            report = report_obj._get_report_from_name('conectu_ninos.report_seg_ninos0405')
+            return {
+                'doc_ids': docids,
+                'doc_model': self.env['conectu_ninos.seg_ninos0405'],
+                'docs': self.env['conectu_ninos.seg_ninos0405'].browse(docids)
+            }
+
+        @api.depends(
+        'indicador_cog_1_2','indicador_cog_1_1','indicador_cog_1_3',
+        'indicador_cog_2_1','indicador_cog_2_2','indicador_cog_2_3',
+        'indicador_cog_3_1','indicador_cog_3_2','indicador_cog_3_3','indicador_cog_3_4',
+        'indicador_cog_4_3','indicador_cog_4_1','indicador_cog_4_2','indicador_cog_4_4',
+        'indicador_cog_5_1','indicador_cog_5_2',
+        'indicador_cog_5_3','indicador_cog_5_4','indicador_cog_5_5','indicador_cog_5_6',
+        'indicador_cog_6_2','indicador_cog_6_3','indicador_cog_6_1',
+
+        'indicador_com_1_3','indicador_com_1_1','indicador_com_1_2','indicador_com_1_4',
+        'indicador_com_2_1','indicador_com_2_2',
+        'indicador_com_3_1','indicador_com_3_2','indicador_com_3_3',
+        'indicador_com_4_2','indicador_com_4_1','indicador_com_4_3',
+
+        'indicador_soc_1_1','indicador_soc_1_2','indicador_soc_1_3','indicador_soc_1_4',
+        'indicador_soc_2_1','indicador_soc_2_2','indicador_soc_2_3','indicador_soc_2_4',
+        'indicador_soc_3_1',
+        'indicador_soc_4_1','indicador_soc_3_4','indicador_soc_3_5','indicador_soc_3_3','indicador_soc_3_2',
+
+        'indicador_corp_2_2','indicador_corp_2_1','indicador_corp_1_3','indicador_corp_1_1','indicador_corp_2_4','indicador_corp_1_4','indicador_corp_1_5',
+        'indicador_corp_2_3','indicador_corp_1_2','indicador_corp_2_5',
+
+        'indicador_crea_1_1','indicador_crea_1_2','indicador_crea_1_3',
+        'indicador_crea_2_1','indicador_crea_2_2','indicador_crea_2_3'
+
+
+        
+        
+            )
+        def _calcula_cognitiva(self):
+            for rec in self:
+            # Cognitiva (23)
+            
+                rec.prom_cognitiva = ((
+                        int(rec.indicador_cog_1_2) + int(rec.indicador_cog_1_1) +
+                        int(rec.indicador_cog_1_3) + int(rec.indicador_cog_2_1) +
+                        int(rec.indicador_cog_2_2) +int(rec.indicador_cog_2_3) +
+                        int(rec.indicador_cog_3_1) +
+                        int(rec.indicador_cog_3_2) +int(rec.indicador_cog_3_3) +int(rec.indicador_cog_3_4) +
+                        int(rec.indicador_cog_4_3) +int(rec.indicador_cog_4_1) + int(rec.indicador_cog_4_4) +
+                        int(rec.indicador_cog_4_2) +int(rec.indicador_cog_5_2) +
+                        int(rec.indicador_cog_5_3) +int(rec.indicador_cog_5_1) + int(rec.indicador_cog_5_4) + int(rec.indicador_cog_5_5) +  int(rec.indicador_cog_5_6) +  
+                        int(rec.indicador_cog_6_2) +int(rec.indicador_cog_6_3) + int(rec.indicador_cog_6_1)
+                    ) / 23)
+
+                
+    
+            # Comunicativa (12)
+                rec.prom_comunicativa = ((
+                    
+                int(rec.indicador_com_1_1) +
+                int(rec.indicador_com_1_4) +int(rec.indicador_com_1_2) + int(rec.indicador_com_1_3) + 
+                int(rec.indicador_com_2_1) + int(rec.indicador_com_2_2)+
+                int(rec.indicador_com_3_1) + int(rec.indicador_com_3_2) + int(rec.indicador_com_3_3) +
+                int(rec.indicador_com_4_1) + int(rec.indicador_com_4_2) + int(rec.indicador_com_4_3)
+
+                ) / 12)
+        
+            # Corporal (10)
+                rec.prom_corporal = ((
+                int(rec.indicador_corp_1_1) + int(rec.indicador_corp_1_2) + int(rec.indicador_corp_1_3) +
+                int(rec.indicador_corp_1_4) + int(rec.indicador_corp_1_5) + int(rec.indicador_corp_2_1) + int(rec.indicador_corp_2_2) +
+                int(rec.indicador_corp_2_3) + int(rec.indicador_corp_2_4) + int(rec.indicador_corp_2_5)
+
+                ) / 10)
+    
+            # Creativa (1)
+                rec.prom_creativa = ((
+                int(rec.indicador_crea_1_1) +int(rec.indicador_crea_1_2) +int(rec.indicador_crea_1_3) +
+                int(rec.indicador_crea_2_1) +int(rec.indicador_crea_2_2) +int(rec.indicador_crea_2_3)
+                ) / 6)
+
+    
+            # Socioafectiva (14)
+                rec.prom_socioafectiva = ((
+                    
+                int(rec.indicador_soc_1_1) +
+                int(rec.indicador_soc_1_2 ) + int(rec.indicador_soc_1_3 ) +
+                int(rec.indicador_soc_1_4 ) + int(rec.indicador_soc_2_1 ) +
+                int(rec.indicador_soc_2_2 ) + int(rec.indicador_soc_2_3 ) +
+                int(rec.indicador_soc_2_4 ) + int(rec.indicador_soc_3_1 ) +
+                int(rec.indicador_soc_3_2 ) + int(rec.indicador_soc_3_3 ) +
+                int(rec.indicador_soc_3_4 ) + int(rec.indicador_soc_3_5 ) + 
+                int(rec.indicador_soc_4_1 )
+
+                ) / 14)
+    
+            
+            # Promedio general (5 dimensiones)
+                rec.prom_general = (
+                    (rec.prom_cognitiva +
+                    rec.prom_comunicativa +
+                    rec.prom_corporal +
+                    rec.prom_creativa +
+                    rec.prom_socioafectiva)
+                                / 5)
+            
+        name = fields.Char('N° del formulario')
+        nino_seg_id = fields.Many2one('conectu_ninos.children', 'Niño en seguimiento',
+                                    help='Informacion seguimiento del niño')
+        foto = fields.Binary('Foto', help='Adjunte Fotografia', related='nino_seg_id.foto', readonly=True)
+        nombre_nino = fields.Char(string='Nombre completo', readonly=True)
+        edad = fields.Char(string='Edad', readonly=True, store=True)
+        centro = fields.Many2one('conectu_centros.school', 'Centro', readonly=True, store=True)
+        grupo = fields.Many2one('conectu_centros.grupos', 'Grupo', readonly=True, store=True)
+        maestro1 = fields.Many2one('hr.employee', 'Maestro 1', readonly=True, store=True)
+        maestro2 = fields.Many2one('hr.employee', 'Maestro 2', readonly=True, store=True)
+        fecha_ingreso = fields.Date('Fecha de ingreso', store=True, readonly=True)
+        periodo = fields.Selection(
+            [('Diagnostico', 'Diagnóstico'), ('Primero', 'Primero'), ('Segundo', 'Segundo'), ('Tercero', 'Tercero')],
+            'Periodo', required=True)
+        fecha_seguimiento = fields.Date(string='Fecha Informe', help='Fecha de registro del seguimiento',
+                                        required=True)
+        mirada_integral = fields.Text(string='Mirada integral del desarrollo del niño:')
+
+        plotly_chart = fields.Text('Chart', compute="_compute_chart")
+
+        def _compute_chart(self):
+            for rec in self:
+                df = pd.DataFrame(dict(
+                    r=[rec.prom_cognitiva, rec.prom_comunicativa, rec.prom_socioafectiva, rec.prom_corporal,
+                    rec.prom_creativa],
+                    theta=['Cognitiva', 'Comunicativa', 'Socio-afectiva',
+                        'Corporal', 'Creativa']))
+                fig = px.line_polar(df, r='r', theta='theta', line_close=True)
+                fig.update_traces(fill='toself', line_color='#9FBF2C',)
+                rec.plotly_chart = plotly.offline.plot(fig, include_plotlyjs=False, output_type='div')
+
+    # Bloque 1 — Clasificación y relaciones
+        
+        SELEC_LOGROS = [
+        ('0', 'En etapa inicial de desarrollo'),
+        ('33', 'En proceso de consolidación'),
+        ('66', 'Mayormente consolidado'),
+        ('100', 'Consolidado'),
+        ]
+        indicador_cog_1_2 = fields.Selection(SELEC_LOGROS, 'Clasificación y relaciones (1)', default='0')
+        indicador_cog_1_1 = fields.Selection(SELEC_LOGROS, 'Clasificación y relaciones (2)', default='0')
+        indicador_cog_1_3 = fields.Selection(SELEC_LOGROS, 'Clasificación y relaciones (3)', default='0')
+
+        indicador_cog_2_1 = fields.Selection(SELEC_LOGROS, 'Exploración, atención y memoria (1)', default='0')
+        indicador_cog_2_2 = fields.Selection(SELEC_LOGROS, 'Exploración, atención y memoria (2)', default='0')
+        indicador_cog_2_3 = fields.Selection(SELEC_LOGROS, 'Exploración, atención y memoria (3)', default='0')
+
+        indicador_cog_3_1 = fields.Selection(SELEC_LOGROS, 'Orientación espacial temporal (1)', default='0')
+        indicador_cog_3_2 = fields.Selection(SELEC_LOGROS, 'Orientación espacial temporal (2)', default='0')
+        indicador_cog_3_3 = fields.Selection(SELEC_LOGROS, 'Orientación espacial temporal (3)', default='0')
+        indicador_cog_3_4 = fields.Selection(SELEC_LOGROS, 'Orientación espacial temporal (4)', default='0')
+
+        indicador_cog_4_3 = fields.Selection(SELEC_LOGROS, 'Pensamiento simbólico (1)', default='0')
+        indicador_cog_4_1 = fields.Selection(SELEC_LOGROS, 'Pensamiento simbólico (2)', default='0')
+        indicador_cog_4_2 = fields.Selection(SELEC_LOGROS, 'Pensamiento simbólico (3)', default='0')
+        indicador_cog_4_4 = fields.Selection(SELEC_LOGROS, 'Pensamiento simbólico (4)', default='0')
+        
+
+        indicador_cog_5_1 = fields.Selection(SELEC_LOGROS, 'Razonamiento Lógico - Matemático (1)', default='0')
+        indicador_cog_5_2 = fields.Selection(SELEC_LOGROS, 'Razonamiento Lógico - Matemático (2)', default='0')
+        indicador_cog_5_3 = fields.Selection(SELEC_LOGROS, 'Razonamiento Lógico - Matemático (3)', default='0')
+        indicador_cog_5_4 = fields.Selection(SELEC_LOGROS, 'Razonamiento Lógico - Matemático (4)', default='0')
+        indicador_cog_5_5 = fields.Selection(SELEC_LOGROS, 'Razonamiento Lógico - Matemático (5)', default='0')
+        indicador_cog_5_6 = fields.Selection(SELEC_LOGROS, 'Razonamiento Lógico - Matemático (6)', default='0')
+
+        indicador_cog_6_2 = fields.Selection(SELEC_LOGROS, 'Resolución de problemas (1)', default='0')
+        indicador_cog_6_3 = fields.Selection(SELEC_LOGROS, 'Resolución de problemas (2)', default='0')
+        indicador_cog_6_1 = fields.Selection(SELEC_LOGROS, 'Resolución de problemas (3)', default='0')
+
+        observaciones_cognitiva = fields.Text(string='Observación Maestros:')
+        prom_cognitiva = fields.Integer(string='Cognitiva', group_operator=False, store=True)
+
+    # DIMENSION comunicativa Orientación espacial temporal
+        indicador_com_1_3 = fields.Selection(SELEC_LOGROS, 'Alfabetización emergente (1)', default='0')
+        indicador_com_1_1 = fields.Selection(SELEC_LOGROS, 'Alfabetización emergente (2)', default='0')
+        indicador_com_1_2 = fields.Selection(SELEC_LOGROS, 'Alfabetización emergente (3)', default='0')
+        indicador_com_1_4 = fields.Selection(SELEC_LOGROS, 'Alfabetización emergente (4)', default='0')
+
+        indicador_com_2_1 = fields.Selection(SELEC_LOGROS, 'Comunicación no verbal y multimodal (1)', default='0')
+        indicador_com_2_2 = fields.Selection(SELEC_LOGROS, 'Comunicación no verbal y multimodal (2)', default='0')
+
+        indicador_com_3_3 = fields.Selection(SELEC_LOGROS, 'Lenguaje expresivo (2)', default='0')
+        indicador_com_3_1 = fields.Selection(SELEC_LOGROS, 'Lenguaje expresivo (1)', default='0')
+        indicador_com_3_2 = fields.Selection(SELEC_LOGROS, 'Lenguaje expresivo (3)', default='0')
+
+        indicador_com_4_2 = fields.Selection(SELEC_LOGROS, 'Lenguaje receptivo (2)', default='0')
+        indicador_com_4_1 = fields.Selection(SELEC_LOGROS, 'Lenguaje receptivo (1)', default='0')
+        indicador_com_4_3 = fields.Selection(SELEC_LOGROS, 'Lenguaje receptivo (3)', default='0')
+    
+        observaciones_comunicativa = fields.Text(string='Observación Maestros:')
+        prom_comunicativa = fields.Integer(string='Comunicativa', group_operator=False, store=True)
+
+        # DIMENSION socio afecttiva
+        indicador_soc_2_2 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (2)', default='0')
+        indicador_soc_2_3 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (3)', default='0')
+        indicador_soc_2_1 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (1)', default='0')
+        indicador_soc_2_4 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (4)', default='0')  
+
+        indicador_soc_1_1 = fields.Selection(SELEC_LOGROS, 'Emocional (1)', default='0')
+        indicador_soc_1_2 = fields.Selection(SELEC_LOGROS, 'Emocional (2)', default='0')
+        indicador_soc_1_3 = fields.Selection(SELEC_LOGROS, 'Emocional (3)', default='0')
+        indicador_soc_1_4 = fields.Selection(SELEC_LOGROS, 'Emocional (4)', default='0')
+
+        indicador_soc_3_1 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (1)', default='0') 
+        indicador_soc_3_4 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (4)', default='0')
+        indicador_soc_3_5 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (5)', default='0')
+        indicador_soc_3_3 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (3)', default='0')  
+        indicador_soc_3_2 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (2)', default='0')
+
+        indicador_soc_4_1 = fields.Selection(SELEC_LOGROS, 'Vínculos (1)', default='0')
+
+        
+        observaciones_socioafectiva = fields.Text(string='Observación Maestros:')
+        prom_socioafectiva = fields.Integer(string='Socio-Afectiva', group_operator=False, store=True)
+
+        # DIMENSION corporal
+        indicador_corp_1_1 = fields.Selection(SELEC_LOGROS, 'Motricidad fina (1)', default='0')
+        indicador_corp_1_2 = fields.Selection(SELEC_LOGROS, 'Motricidad fina (2)', default='0')
+        indicador_corp_1_3 = fields.Selection(SELEC_LOGROS, 'Motricidad fina (3)', default='0')
+        indicador_corp_1_4 = fields.Selection(SELEC_LOGROS, 'Motricidad fina (4)', default='0')
+        indicador_corp_1_5 = fields.Selection(SELEC_LOGROS, 'Motricidad fina (5)', default='0')
+
+        indicador_corp_2_1 = fields.Selection(SELEC_LOGROS, 'Motricidad gruesa (1)', default='0')
+        indicador_corp_2_2 = fields.Selection(SELEC_LOGROS, 'Motricidad gruesa (2)', default='0')
+        indicador_corp_2_3 = fields.Selection(SELEC_LOGROS, 'Motricidad gruesa (3)', default='0')
+        indicador_corp_2_4 = fields.Selection(SELEC_LOGROS, 'Motricidad gruesa (4)', default='0')
+        indicador_corp_2_5 = fields.Selection(SELEC_LOGROS, 'Motricidad gruesa (5)', default='0')
+            
+
+        observaciones_corporal = fields.Text(string='Observación Maestros:')
+        prom_corporal = fields.Integer(string='Corporal', group_operator=False, store=True)
+
+        # DIMENSION CREATIVA
+        indicador_crea_1_1 = fields.Selection(SELEC_LOGROS, 'Iteración y ajuste creativo (1)', default='0')
+        indicador_crea_1_2 = fields.Selection(SELEC_LOGROS, 'Iteración y ajuste creativo (2)', default='0')
+        indicador_crea_1_3 = fields.Selection(SELEC_LOGROS, 'Iteración y ajuste creativo (3)', default='0')
+
+        indicador_crea_2_1 = fields.Selection(SELEC_LOGROS, 'Pensamiento divergente (1)', default='0')
+        indicador_crea_2_2 = fields.Selection(SELEC_LOGROS, 'Pensamiento divergente (2)', default='0')
+        indicador_crea_2_3 = fields.Selection(SELEC_LOGROS, 'Pensamiento divergente (3)', default='0')
+        
+        observaciones_creativa = fields.Text(string='Observación Maestros:')
+        prom_creativa = fields.Integer(string='Creativa', group_operator=False, store=True)
+
+        prom_general = fields.Integer(compute="_calcula_cognitiva", string='Promedio general', group_operator=False, store=True)
+
+        
+        @api.model
+
+        def create(self, vals):
+            # Eliminar la validación que revisa el valor de 'indicador_procX'
+            vals['name'] = (self.env['conectu_ninos.seg_ninos0405'].search_count(
+                [('nino_seg_id', '=', vals['nino_seg_id'])])) + 1
+            seg = super(seg_ninos0405, self).create(vals)
+            return seg
+        
+        def write(self, vals):
+        # Eliminar la validación que revisa el valor de 'indicador_procX'
+            seg = super(seg_ninos0405, self).write(vals)
+            return seg
+        # fin ninos0405

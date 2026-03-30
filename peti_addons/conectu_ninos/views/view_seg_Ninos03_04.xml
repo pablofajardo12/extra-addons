@@ -1,0 +1,632 @@
+<odoo>
+    <data>
+        <!--Vista de todos los reportes de seguimiento para soñadore 4-6-->
+        <record id="conectu_ninos_seg_ninos0304_tree_all" model="ir.ui.view">
+            <field name="name">conectu_ninos.seg_ninos0304.tree.all</field>
+            <field name="model">conectu_ninos.seg_ninos0304</field>
+            <field name="arch" type="xml">
+                <tree string="Periodico" create="0" expand="1">
+                    <field name="nino_seg_id"/>
+                    <field name="fecha_seguimiento"/>
+                    <field name="periodo"/>
+                    <field name="centro"/>
+                    <field name="grupo"/>
+                    <field name="prom_cognitiva" widget="progressbar"/>
+                    <field name="prom_comunicativa" widget="progressbar"/>
+                    <field name="prom_socioafectiva" widget="progressbar"/>
+                    <field name="prom_corporal" widget="progressbar"/>
+                    <field name="prom_creativa" widget="progressbar"/>
+                    <field name="prom_general" widget="progressbar"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_seg_ninos0304_search" model="ir.ui.view">
+            <field name="name">search.seg.ninos0304</field>
+            <field name="model">conectu_ninos.seg_ninos0304</field>
+            <field name="arch" type="xml">
+                <search string="ninos0304">
+                    <field name="nino_seg_id" filter_domain="['|',('nino_seg_id.nombre','ilike',self),('nino_seg_id.apellido','ilike',self)]"/>
+                    <field name="nino_seg_id" string="Documento" filter_domain="[('nino_seg_id.num_documento','=',self)]"/>
+                    <field name="fecha_seguimiento" filter_domain="[('fecha_seguimiento','=',self)]"/>
+                    <field name="grupo" filter_domain="[('grupo','ilike',self)]"/>
+                    <field name="centro" filter_domain="[('centro','ilike',self)]"/>
+                </search>
+            </field>
+        </record>
+
+        <!--Acción de informes-->
+        <record id="action_conectu_ninos_informe_seg_ninos0304" model="ir.actions.act_window">
+            <field name="name">Informes del Desarrollo y Aprendizaje (2 años a 2 años y 11 meses)</field>
+            <field name="res_model">conectu_ninos.seg_ninos0304</field>
+            <field name="domain">
+                [('nino_seg_id.school_id.company_id','in',allowed_company_ids),('nino_seg_id.grupo_id.user_id','=',uid)]
+            </field>
+            <field name="search_view_id" ref="view_seg_ninos0304_search"/>
+            <field name="context">{"group_by": ['centro']}</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="conectu_ninos_seg_ninos0304_tree_all"/>
+        </record>
+
+        <!-- VISTA BOTON SEGUIMIENTO PERIODICO -->
+
+        <record id="conectu_ninos_seg_ninos0304_form" model="ir.ui.view">
+            <field name="name">conectu_ninos.seg_ninos0304.form</field>
+            <field name="model">conectu_ninos.seg_ninos0304</field>
+            <!--<field name="inherit_id" ref="conectu_ninos.view_conectu_ninos_children_form" />-->
+            <field name="arch" type="xml">
+                <form string="Periodico" create="0">
+                    <h2 align="center" attrs="{'invisible':[('periodo','=','Diagnostico')]}">Informe Periódico (3 años a 3 años y 11 meses)</h2>
+                    <h2 align="center" attrs="{'invisible':[('periodo','!=','Diagnostico')]}">Informe de Diagnóstico (3 años a 3 años y 11 meses)</h2>
+                    <sheet>
+                        <field name="nino_seg_id" invisible="1"/>
+                        <field name="prom_cognitiva" invisible="1"/>
+                        <field name="prom_comunicativa" invisible="1"/>
+                        <field name="prom_socioafectiva" invisible="1"/>
+                        <field name="prom_corporal" invisible="1"/>
+                        <field name="prom_creativa" invisible="1"/>
+                        <div class="o_horizontal_separator">Información del niño</div>
+                        <group col="12">
+                            <group col="3" colspan="2">
+                                <field name="foto" widget="image" style="max-width:150px;" nolabel="1" rowspan="2"/>
+                            </group>
+                            <group col="2" colspan="5">
+                                <field name="nombre_nino"/>
+                                <field name="centro"/>
+                                <field name="maestro1"/>
+                                <field name="fecha_seguimiento"/>
+                                <field name="fecha_ingreso"/>
+                            </group>
+                            <group col="2" colspan="5">
+                                <field name="edad"/>
+                                <field name="grupo"/>
+                                <field name="maestro2"/>
+                                <field name="periodo"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="mirada_integral" class="o_input" style="text-align: justify;width: 100%;" attrs="{'invisible':[('periodo','=','Diagnostico')]}"/>
+                        </group>
+                        <br/>
+                        <br/>
+                        <div class="o_horizontal_separator">Mirada por dimensión</div>
+                        <notebook>
+                                <page name="Cognitiva" string="Dimensión Cognitiva">
+                                    <form>
+
+                                        <div class="o_horizontal_separator">Clasificación y relaciones</div>
+                                        <hr></hr>
+                                        <br/>
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Compara dos objetos de su entorno señalando o mencionando caracteristicas como color, forma, tamaño, utilidad, etc..
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_1_1" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Agrupa objetos por un atributo físico o funcional (Ejemplo: color, forma, tamaño, uso común, etc.).
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_1_2" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Ordena objetos por un solo atributo a la vez (como color, forma o tamaño) ccon la mediación de un adulto.
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_1_3" widget="radio"/></group>
+
+                                        <br/>
+
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Clasifica objetos usando un criterio funcional o conceptual sencillo (cosas que sirven para comer, cosas que ruedan, animales, objetos de cocina).
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_1_4" widget="radio"/></group>
+
+                                        <br/>
+                                        <div class="o_horizontal_separator">Exploración, atención y memoria</div>
+                                        <hr></hr>
+                                        <br/>
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Explora distintos materiales para comparar cómo cambian los trazos o marcas que producen.
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_2_1" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Participa en una actividad compartida (por ejemplo leer un libro, armar un rompecabezas o jugar con materiales) manteniendo la atención conjunta con un adulto o un par.
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_2_2" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Reproduce una secuencia de dos o tres acciones después de que la hiciera un adulto.
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_2_3" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Recuerda dónde guardó un objeto y lo busca en ese lugar después de un tiempo.
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_2_4" widget="radio"/></group>
+
+                                        <br/>
+                                    <div class="o_horizontal_separator">Orientación espacial temporal</div>
+                                        <hr></hr>
+                                        <br/>
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Describe o señala la dirección del movimiento de objetos o personas (por ejemplo: ‘va para allá’, ‘viene’, ‘sube’, ‘baja’).
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_3_1" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Reconoce nociones básicas de tiempo (Ejemplo: día/noche, hoy/mañana) y las expresa mediante dibujos o conversaciones.
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_3_2" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Usa nociones espaciales básicas (como arriba/abajo, dentro/fuera, cerca/lejos) para describir la ubicación de objetos o personas.
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_3_3" widget="radio"/></group>
+                                    
+
+                                        <br/>
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Organiza o expresa secuencias simples de acciones o eventos en el orden en que ocurren, a través del juego, acciones, gestos o palabras.
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_3_4" widget="radio"/></group>
+
+                                    <div class="o_horizontal_separator">Pensamiento simbólico</div>
+                                        <hr></hr>
+                                        <br/>
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Usa materiales, trazos o acciones corporales para representar ideas sencillas (por ejemplo, ‘esto es una casa’, ‘soy un avión’, ‘este bloque es un carro’).
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_4_1" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Dibuja formas que son distinguibles entre sí (ej. una casa, un árbol, una persona).
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_4_2" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Representa escenas o historias breves, asumiendo roles y manteniendolos a lo largo del juego.
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_4_3" widget="radio"/></group>
+
+                                    <div class="o_horizontal_separator">Razonamiento Lógico - Matemático</div>
+                                        <hr></hr>
+                                        <br/>
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                           Organiza materiales para formar figuras geométricas simples, como círculos o espirales. 
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_5_1" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Identifica el orden de sus rutinas diarias (ejemplo, primero es la llegada, después es la asamblea).
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_5_2" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Recita la secuencia numérica, aunque aún no mantiene un orden estable en el conteo.
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_5_3" widget="radio"/></group>
+
+                                        <br/>
+
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Identifica y nombra formas geométricas básicas presentes en los objetos y materiales de juego (como círculo, cuadrado o triángulo).
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_5_4" widget="radio"/></group>
+
+                                        <br/>
+
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Reconoce y compara cantidades o tamaños en su entorno (por ejemplo, identificar qué conjunto tiene más o menos, o qué objeto es más grande o pequeño).
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_5_5" widget="radio"/></group>
+
+                                    <div class="o_horizontal_separator">Resolución de problemas</div>
+                                        <hr></hr>
+                                        <br/>
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Manipula objetos para descubrir cómo su uso o forma producen efectos distintos (por ejemplo, girar vs. empujar, soplar vs. dejar caer).
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_6_1" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Anticipa lo que ocurrirá en una situación (por ejemplo, el recorrido o resultado de una acción) y actúa según esa expectativa.
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_6_2" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
+                                            Deduce lo que pasó usando pistas visibles (por ejemplo, señala que algo se cayó al ver un objeto en el suelo).
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_cog_6_3" widget="radio"/></group>
+                                         <group>
+                                            <field name="observaciones_cognitiva" class="o_input" style="text-align: justify;width: 100%;"
+                                                attrs="{'invisible':[('periodo','=','Diagnostico')]}"/>
+                                        </group>
+                                    </form>
+                                </page>
+
+                                       
+                                <page name="Comunicativa" string="Dimensión Comunicativa">
+                                    <form>
+
+                                    <div class="o_horizontal_separator">Alfabetización emergente</div>
+                                        <hr></hr>
+                                        <br/>
+                                        <h5 style="...">Sigue el ritmo de las palabras usando movimientos corporales, como palmadas o golpes suaves por cada sílaba (golpes de voz) en palabras conocidas (ej. pa-to, ma-má).</h5>
+                                        <group col="6" colspan="6"><field name="indicador_com_1_1" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="...">Identifica palabras que suenan igual (al inicio o al final) en canciones o juegos de palabra, a través de repeticiones, gestos o anticipaciones (por ejemplo, luna, lunera cascabelera).</h5>
+                                        <group col="6" colspan="6"><field name="indicador_com_1_2" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="...">Diferencia el texto de las imágenes, señalando o siguiendo con el dedo dónde está leyendo.</h5>
+                                        <group col="6" colspan="6"><field name="indicador_com_1_3" widget="radio"/></group>
+
+                                        <h5 style="...">Explica y da sentido a sus dibujos y a sus primeros intentos de escritura.</h5>
+                                        <group col="6" colspan="6"><field name="indicador_com_1_4" widget="radio"/></group>
+
+                                        <h5 style="...">Imita la escritura usando líneas, signos o formas repetidas con intención de representar palabras.</h5>
+                                        <group col="6" colspan="6"><field name="indicador_com_1_5" widget="radio"/></group>
+
+                                    <div class="o_horizontal_separator">Comunicación no verbal y multimodal</div>
+                                        <hr></hr>
+                                        <br/>
+                                        <h5 style="...">Usa su cuerpo para representar acciones o personajes en juegos de imitación sin necesidad de objetos reales.</h5>
+                                        <group col="6" colspan="6"><field name="indicador_com_2_1" widget="radio"/></group>
+
+                                        <br/>
+                                        <h5 style="...">Utiliza las manos y el cuerpo para describir características de los objetos mientras habla (ej. muestra con las manos qué tan grande o alto era algo).</h5>
+                                        <group col="6" colspan="6"><field name="indicador_com_2_2" widget="radio"/></group>
+
+                                    <div class="o_horizontal_separator">Lenguaje expresivo</div>
+                                        <hr></hr>
+                                        <br/>
+                                        <h5 style="...">Comparte verbalmente descripciones y narraciones de sus experiencias cotidianas.</h5>
+                                        <group col="6" colspan="6"><field name="indicador_com_3_1" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="...">Habla con sus compañeros y maestros de cosas significativas para él, como la familia, los juguetes, lugares, mascotas, situaciones cotidianas, entre otros.</h5>
+                                        <group col="6" colspan="6"><field name="indicador_com_3_2" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="...">Conjuga en sus oraciones palabras de tiempo y espacio (Ejemplo: no vino mañana al parque).</h5>
+                                        <group col="6" colspan="6"><field name="indicador_com_3_3" widget="radio"/></group>
+
+                                    <div class="o_horizontal_separator">Lenguaje receptivo</div>
+                                        <hr></hr>
+                                        <br/>
+                                        <h5 style="...">Responde adecuadamente a preguntas “¿quién?”, “¿dónde?” y “qué?” sobre historias o situaciones cotidianas.</h5>
+                                        <group col="6" colspan="6"><field name="indicador_com_4_1" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="...">Hace preguntas, comentarios o repite palabras nuevas.</h5>
+                                        <group col="6" colspan="6"><field name="indicador_com_4_2" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="...">Ajusta su conducta ante solicitudes indirectas simples basadas en el contexto (por ejemplo, la maestra dice "¿me ayudas?" y señala un objeto, a lo que el niño acerca el objeto).</h5>
+                                        <group col="6" colspan="6"><field name="indicador_com_4_3" widget="radio"/></group>
+
+                                        <group>
+                                            <field name="observaciones_comunicativa" class="o_input" style="text-align: justify;width: 100%;"
+                                                attrs="{'invisible':[('periodo','=','Diagnostico')]}"/>
+                                        </group>
+                                    </form>
+                                </page>
+                                <page name="Corporal" string="Dimensión Corporal">
+                                    <form>
+
+                                        <!-- MOTRICIDAD GRUESA -->
+                                        <div class="o_horizontal_separator">Motricidad gruesa</div>
+                                        <hr></hr>
+                                        <br/>
+                                        <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                            Hace movimientos sin perder el equilibrio (Ejemplo: corriendo, saltando, etc.).
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_corp_2_1" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                            Se desplaza con seguridad al subir y bajar escaleras
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_corp_2_2" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                            Tiene precisión en sus lanzamientos de objetos (patear, lanzar o batear una pelota).
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_corp_2_3" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                            Nombra y reconoce las partes de su cuerpo.
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_corp_2_4" widget="radio"/></group>
+
+                                        <br/>
+
+                                        <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                            Demuestra destrezas complejas en la participación de los momentos cotidianos (como cepillarse los dientes, colocarse los zapatos, utilizar los cubiertos, vestirse y desvestirse, entre otros).
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_corp_2_5" widget="radio"/></group>
+
+                                        <!-- MOTRICIDAD FINA -->
+                                        <div class="o_horizontal_separator">Motricidad fina</div>
+                                        <hr></hr>
+                                        <br/>
+                                        <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                            Domina diferentes tipos de materiales para realizar trazos.
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_corp_1_1" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                            Ubica apropiadamente sus trazos aprovechando el espacio del papel (ejemplo: detiene el trazo al llegar al borde de la hoja).
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_corp_1_2" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                            Utiliza el agarre de pinza o trípode (dedos) para sostener el lápiz y copiar líneas simples (verticales/horizontales).
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_corp_1_3" widget="radio"/></group>
+                                        <br/>
+
+                                        <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                            Emplea el agarre de pinza para realizar actividades como escribir, pintar o modelar.
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_corp_1_4" widget="radio"/></group>
+
+                                        <br/>
+
+                                        <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                            Utiliza ambas manos con funciones diferenciadas (una estabiliza y la otra manipula) para realizar actividades simples (como abrir recipientes o sostener mientras usa).
+                                        </h5>
+                                        <group col="6" colspan="6"><field name="indicador_corp_1_5" widget="radio"/></group>
+
+                                         <group>
+                                        <field name="observaciones_corporal" class="o_input" style="text-align: justify;width: 100%;"
+                                               attrs="{'invisible':[('periodo','=','Diagnostico')]}"/>
+                                        </group>
+                                    </form>
+                                </page>
+                                     
+                                    <page name="Creativa" string="Dimensión Creativa">
+                                        <form>
+
+                                            <!-- ITERACIÓN Y AJUSTE CREATIVO -->
+                                        <div class="o_horizontal_separator">Iteración y ajuste creativo</div>
+                                            <hr></hr>
+                                            <br/>
+                                            <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                                Modifica las reglas o el guion del juego sobre la marcha para adaptarse a un problema que surgió (ej. "entonces digamos que el lobo era bueno").
+                                            </h5>
+                                            <group col="6" colspan="6"><field name="indicador_crea_1_1" widget="radio"/></group>
+                                            <br/>
+
+                                            <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                                Propone una forma diferente de hacer las actividades que propone la docente o un compañero (ej. Y si mejor jugamos a…).
+                                            </h5>
+                                            <group col="6" colspan="6"><field name="indicador_crea_1_2" widget="radio"/></group>
+                                            <br/>
+
+                                            <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                                Reconstruye una estructura (torre, puente) que se derrumbó, cambiando la posición de algunas piezas para intentar que sea más estable.
+                                            </h5>
+                                            <group col="6" colspan="6"><field name="indicador_crea_1_3" widget="radio"/></group>
+
+                                            <!-- PENSAMIENTO DIVERGENTE -->
+                                        <div class="o_horizontal_separator">Pensamiento divergente</div>
+                                            <hr></hr>
+                                            <br/>
+                                            <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                                Transforma objetos o materiales (una tela, un palo) en parte de su vestuario o utilería (ej. ponerse la tela y agarrar el palo para ser rey o reina).
+                                            </h5>
+                                            <group col="6" colspan="6"><field name="indicador_crea_2_1" widget="radio"/></group>
+                                            <br/>
+
+                                            <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                                Adopta posturas, voces y movimientos específicos para caracterizar un rol durante el juego (ej. caminar lento y encorvado como un abuelo).
+                                            </h5>
+                                            <group col="6" colspan="6"><field name="indicador_crea_2_2" widget="radio"/></group>
+                                            <br/>
+
+                                            <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                                Utiliza diferentes materiales para variar o transformar una producción dentro de una misma actividad o juego.
+                                            </h5>
+                                            <group col="6" colspan="6"><field name="indicador_crea_2_3" widget="radio"/></group>
+                                            <group>
+                                            <field name="observaciones_creativa" class="o_input" style="text-align: justify;width: 100%;"
+                                               attrs="{'invisible':[('periodo','=','Diagnostico')]}"/>
+                                             </group>
+                                        </form>
+                                    </page>
+                                       
+                                    
+                             
+                             
+                            <page name="Socioafectiva" string="Dimensión Socioafectiva">
+                                <form>
+
+                                    <!-- EMOCIONAL -->
+                                <div class="o_horizontal_separator">Emocional</div>
+                                    <hr></hr>
+                                    <br/>
+                                    <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                        Comienza a calmarse con ayuda del adulto o mediante estrategias muy simples como alejarse brevemente o abrazar un objeto.
+                                    </h5>
+                                    <group col="6" colspan="6"><field name="indicador_soc_1_1" widget="radio"/></group>
+                                    <br/>
+
+                                    <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                        Expresa emociones básicas de forma espontánea y clara (por ejemplo: alegría, enojo, tristeza) mediante gestos, palabras simples o acciones.
+                                    </h5>
+                                    <group col="6" colspan="6"><field name="indicador_soc_1_2" widget="radio"/></group>
+                                    <br/>
+
+                                    <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                        Reconoce cómo se siente ante situaciones cotidianas, expresándolo mediante palabras, gestos o comportamientos.
+                                    </h5>
+                                    
+                                    <group col="6" colspan="6"><field name="indicador_soc_1_3" widget="radio"/></group>
+
+                                    <br/>
+
+                                    <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                        Reconoce cómo se siente ante situaciones cotidianas, expresándolo mediante palabras, gestos o comportamientos.
+                                    </h5>
+                                    
+                                    <group col="6" colspan="6"><field name="indicador_soc_1_4" widget="radio"/></group>
+
+                                    <!-- IDENTIDAD Y AUTONOMÍA -->
+                                    <div class="o_horizontal_separator">Identidad y autonomía</div>
+                                    <hr></hr>
+                                    <br/>
+                                    <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                        Toma decisiones simples sobre lo que quiere hacer o usar durante el juego y las rutinas, expresándolas mediante palabras o gestos.
+                                    </h5>
+                                    <group col="6" colspan="6"><field name="indicador_soc_2_1" widget="radio"/></group>
+                                    <br/>
+
+                                    <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                        Manifiesta de manera consistente preferencia por ciertas personas y actividades (por ejemplo, eligiéndolas o buscándolas durante el juego o las rutinas).
+                                    </h5>
+                                    <group col="6" colspan="6"><field name="indicador_soc_2_2" widget="radio"/></group>
+                                    <br/>
+
+                                    <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                        Expresa situaciones de su vida cotidiana haciendo referencia a sí mismo mediante palabras, gestos o juegos.
+                                    </h5>
+                                    <group col="6" colspan="6"><field name="indicador_soc_2_3" widget="radio"/></group>
+                                    <br/>
+
+                                    <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                        Toma la iniciativa para participar en actividades o rutinas, eligiendo qué hacer o acercándose sin que se le solicite.
+                                    </h5>
+                                    <group col="6" colspan="6"><field name="indicador_soc_2_4" widget="radio"/></group>
+
+                                    
+                                    <!-- SOCIAL–INTERPERSONAL -->
+                                    <div class="o_horizontal_separator">Social-interpersonal</div>
+                                    <hr></hr>
+                                    <br/>
+                                    <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                        Coordina acciones simples como tomar turnos o acuerdos breves durante juegos o actividades grupales para mantener la actividad compartida.
+                                    </h5>
+                                    <group col="6" colspan="6"><field name="indicador_soc_3_1" widget="radio"/></group>
+                                    <br/>
+
+                                    <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                        Se une de manera voluntaria a juegos o actividades grupales, participando activamente junto a otros niños.
+                                    </h5>
+                                    <group col="6" colspan="6"><field name="indicador_soc_3_2" widget="radio"/></group>
+                                    <br/>
+
+                                    <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                        Reconoce cómo se sienten sus compañeros o adultos en situaciones cotidianas.
+                                    </h5>
+                                    <group col="6" colspan="6"><field name="indicador_soc_3_3" widget="radio"/></group>
+
+                                    <br/>
+
+                                    <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                        Muestra conductas prosociales hacia sus compañeros, como ayudar en actividades cotidianas, compartir materiales o acompañar a un niño que lo necesita.
+                                    </h5>
+                                    <group col="6" colspan="6"><field name="indicador_soc_3_4" widget="radio"/></group>
+                                    
+                                    <br/>
+
+                                    <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                        Participa activamente en interacciones y juegos con pares y adultos, manteniendo intercambios breves (turnarse, comentar o imitar).
+                                    </h5>
+                                    <group col="6" colspan="6"><field name="indicador_soc_3_5" widget="radio"/></group>
+
+                                    <br/>
+
+                                    <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                        Participa en la resolución de conflictos simples expresando su punto de vista y aceptando soluciones con el apoyo del adulto.
+                                    </h5>
+                                    <group col="6" colspan="6"><field name="indicador_soc_3_6" widget="radio"/></group>
+
+                                    <!-- VÍNCULOS -->
+                                    <div class="o_horizontal_separator">Vínculos</div>
+                                    <hr></hr>
+                                    <br/>
+                                    <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
+                                        Establece relaciones cercanas con adultos y algunos compañeros, mostrando confianza, cercanía y participación frecuente en actividades compartidas.
+                                    </h5>
+                                    <group col="6" colspan="6"><field name="indicador_soc_4_1" widget="radio"/></group>
+                                    <br/>
+
+                                    <group>
+                                        <field name="observaciones_socioafectiva" class="o_input" style="text-align: justify;width: 100%;"
+                                               attrs="{'invisible':[('periodo','=','Diagnostico')]}"/>
+                                    </group>
+                                </form>
+                            </page>
+                                    
+                             
+                            <!--
+                           
+                            <page name="grafico" string="Gráfico ">
+                                <div>
+                                    <field name="plotly_chart" widget="plotly_chart" nolabel="1"/>
+                                </div>
+                            </page>
+                                        -->
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="conectu_ninos_seg_ninos0304_tree" model="ir.ui.view">
+            <field name="name">conectu_ninos.seg_ninos0304.tree</field>
+            <field name="model">conectu_ninos.seg_ninos0304</field>
+            <!--   <field name="inherit_id" ref="conectu_ninos.view_conectu_ninos_children_form" />-->
+            <field name="arch" type="xml">
+                <tree string="Periodico">
+                    <field name="nino_seg_id"/>
+                    <field name="fecha_seguimiento"/>
+                    <field name="periodo"/>
+                    <field name="centro"/>
+                    <field name="grupo"/>
+                    <field name="prom_cognitiva" widget="progressbar"/>
+                    <field name="prom_comunicativa" widget="progressbar"/>
+                    <field name="prom_socioafectiva" widget="progressbar"/>
+                    <field name="prom_corporal" widget="progressbar"/>
+                    <field name="prom_creativa" widget="progressbar"/>
+                    <field name="prom_general" widget="progressbar"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_conectu_ninos_ninos0304_graph" model="ir.ui.view">
+            <field name="name">conectu_ninos.seg_ninos0304.graph</field>
+            <field name="model">conectu_ninos.seg_ninos0304</field>
+            <field name="arch" type="xml">
+                <graph string="Gráfica Seguimiento">
+                    <field name="periodo" type="col"/>
+                    <field name="fecha_seguimiento" type="col"/>
+                    <field name="prom_cognitiva" type="row"/>
+                    <field name="prom_comunicativa" type="row"/>
+                    <field name="prom_corporal" type="row"/>
+                    <field name="prom_socioafectiva" type="row"/>
+                    <field name="prom_creativa" type="row"/>
+                    <field name="prom_general" type="row"/>
+                </graph>
+            </field>
+        </record>
+    </data>
+</odoo>

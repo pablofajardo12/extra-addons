@@ -151,7 +151,10 @@ class children(models.Model):
     formato_nivel = fields.Selection(
         [('Madre Gestante', 'Madre Gestante'), ('Soñadores 0-3', 'Informe periódico (0-3 meses)'), ('Soñadores 4-6', 'Informe periódico (4-6 meses)'),
          ('Soñadores 7-12', 'Informe periódico (7-12 meses)'), ('Caminadores', 'Informe periódico 1 a 2 años'), ('Exploradores', 'Informe periódico 2 a 3 años'),
-         ('Aventureros', 'Informe periódico 3 a 4 años'), ('Investigadores', 'Informe periódico 4 a 5 años ')], string='Tipo de Informe', required=True)
+         ('Aventureros', 'Informe periódico 3 a 4 años'), ('Investigadores', 'Informe periódico 4 a 5 años '), 
+         ('12-24 Meses', 'Informe periódico 12 a 24 meses'),('02-03 Anios', 'Informe periódico 2 años a 2 años y 11 meses'),('03-04 Anios', 'Informe periódico 3 años a 3 años y 11 meses'),
+         ('04-05 Anios', 'Informe periódico 4 años a 5 años')], string='Tipo de Informe', required=True)
+    
     modalidad = fields.Selection(related='grupo_id.modalidad', string='Modalidad',
                                  readonly=True)
     periodo = fields.Many2one(related='grupo_id.periodo_id', string='Periodo')
@@ -641,6 +644,71 @@ class children(models.Model):
             'target': 'current',
             'search_view_id': [self.env.ref('conectu_ninos.view_seg_madres_search').id, 'search'],
         }
+
+    def get_seguimientos_ninos1224(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Informes del Desarrollo y Aprendizaje (Ninos 12-24 meses)',
+            'view_mode': 'tree,form,graph',
+            'res_model': 'conectu_ninos.seg_ninos1224',
+            'domain': [('nino_seg_id', '=', self.id)],
+            'context': {'default_nino_seg_id': self.id, 'default_nombre_nino': self.nombre_completo,
+                        'default_edad': self.edad_string, 'default_centro': self.school_id.id, 'default_grupo': self.grupo_id.id,
+                        'default_maestro1': self.maestro1.id, 'default_maestro2': self.maestro2.id,
+                        'default_fecha_ingreso': self.ingreso_fecha},
+            'target': 'current',
+            'search_view_id': [self.env.ref('conectu_ninos.view_seg_ninos1224_search').id, 'search'],
+        }
+    
+    def get_seguimientos_ninos0203(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Informes del Desarrollo y Aprendizaje (2 años a 2 años y 11 meses)',
+            'view_mode': 'tree,form,graph',
+            'res_model': 'conectu_ninos.seg_ninos0203',
+            'domain': [('nino_seg_id', '=', self.id)],
+            'context': {'default_nino_seg_id': self.id, 'default_nombre_nino': self.nombre_completo,
+                        'default_edad': self.edad_string, 'default_centro': self.school_id.id, 'default_grupo': self.grupo_id.id,
+                        'default_maestro1': self.maestro1.id, 'default_maestro2': self.maestro2.id,
+                        'default_fecha_ingreso': self.ingreso_fecha},
+            'target': 'current',
+            'search_view_id': [self.env.ref('conectu_ninos.view_seg_ninos0203_search').id, 'search'],
+        }
+    
+    def get_seguimientos_ninos0304(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Informes del Desarrollo y Aprendizaje (3 años a 3 años y 11 meses)',
+            'view_mode': 'tree,form,graph',
+            'res_model': 'conectu_ninos.seg_ninos0304',
+            'domain': [('nino_seg_id', '=', self.id)],
+            'context': {'default_nino_seg_id': self.id, 'default_nombre_nino': self.nombre_completo,
+                        'default_edad': self.edad_string, 'default_centro': self.school_id.id, 'default_grupo': self.grupo_id.id,
+                        'default_maestro1': self.maestro1.id, 'default_maestro2': self.maestro2.id,
+                        'default_fecha_ingreso': self.ingreso_fecha},
+            'target': 'current',
+            'search_view_id': [self.env.ref('conectu_ninos.view_seg_ninos0304_search').id, 'search'],
+        }
+    
+    def get_seguimientos_ninos0405(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Informes del Desarrollo y Aprendizaje (4 años a 5 años)',
+            'view_mode': 'tree,form,graph',
+            'res_model': 'conectu_ninos.seg_ninos0405',
+            'domain': [('nino_seg_id', '=', self.id)],
+            'context': {'default_nino_seg_id': self.id, 'default_nombre_nino': self.nombre_completo,
+                        'default_edad': self.edad_string, 'default_centro': self.school_id.id, 'default_grupo': self.grupo_id.id,
+                        'default_maestro1': self.maestro1.id, 'default_maestro2': self.maestro2.id,
+                        'default_fecha_ingreso': self.ingreso_fecha},
+            'target': 'current',
+            'search_view_id': [self.env.ref('conectu_ninos.view_seg_ninos0405_search').id, 'search'],
+        }
+    
 
     def retirar(self):
         self.ensure_one()
@@ -1191,9 +1259,10 @@ class Historial(models.Model):
                                 help='School of the following standard')
     grupo_id = fields.Many2one('conectu_centros.grupos', 'Grupo asignado', required=True,
                                help='School of the following standard', domain="[('centro_gru_id', '=', school_id)]")
-    formato_nivel = fields.Selection([('Madre Gestante', 'Madre Gestante'), ('Soñadores 0-3', 'Soñadores 0-3'), ('Soñadores 4-6', 'Soñadores 4-6'),
-         ('Soñadores 7-12', 'Soñadores 7-12'), ('Caminadores', 'Caminadores'), ('Exploradores', 'Exploradores'),
-         ('Aventureros', 'Aventureros'), ('Investigadores', 'Investigadores')], string='Tipo de informe', required=True, store=True)
+    formato_nivel = fields.Selection([('Madre Gestante', 'Madre Gestante'), ('Soñadores 0-3', 'Informe periódico (0-3 meses)'), ('Soñadores 4-6', 'Informe periódico (4-6 meses)'),
+         ('Soñadores 7-12', 'Informe periódico (7-12 meses)'), ('Caminadores', 'Informe periódico 1 a 2 años'), ('Exploradores', 'Informe periódico 2 a 3 años'),
+         ('Aventureros', 'Informe periódico 3 a 4 años'), ('Investigadores', 'Informe periódico 4 a 5 años '), 
+         ('12-24 Meses', 'Informe periódico 12 a 24 meses'),('02-03 Anios', 'Informe periódico 2 años a 2 años y 11 meses'),('03-04 Anios', 'Informe periódico 3 años a 3 años y 11 meses'),('04-05 Anios', 'Informe periódico 4 años a 5 años')], string='Tipo de informe', required=True, store=True)
     maestro1 = fields.Many2one('hr.employee', string='Maestro 1', required=True, help='maestro Principal', store=True)
     maestro2 = fields.Many2one('hr.employee', string='Maestro 2', help='Maestro secundario', store=True)
     periodo = fields.Many2one('conectu_centros.periodos', string='Periodo', store=True, readonly=True)
@@ -1207,9 +1276,10 @@ class Historial(models.Model):
     maestro1_new = fields.Many2one('hr.employee', string='Nuevo Maestro 1', help='Nuevo Maestro 1', readonly=True, store=True, compute='_compute_group')
     maestro2_new = fields.Many2one('hr.employee', string='Nuevo Maestro 2', help='Nuevo Maestro 2', readonly=True, store=True, compute='_compute_group')
     formato_nivel_new = fields.Selection(
-        [('Madre Gestante', 'Madre Gestante'), ('Soñadores 0-3', 'Soñadores 0-3'), ('Soñadores 4-6', 'Soñadores 4-6'),
-         ('Soñadores 7-12', 'Soñadores 7-12'), ('Caminadores', 'Caminadores'), ('Exploradores', 'Exploradores'),
-         ('Aventureros', 'Aventureros'), ('Investigadores', 'Investigadores')], string='Nuevo Tipo de informe', )
+        [('Madre Gestante', 'Madre Gestante'), ('Soñadores 0-3', 'Informe periódico (0-3 meses)'), ('Soñadores 4-6', 'Informe periódico (4-6 meses)'),
+         ('Soñadores 7-12', 'Informe periódico (7-12 meses)'), ('Caminadores', 'Informe periódico 1 a 2 años'), ('Exploradores', 'Informe periódico 2 a 3 años'),
+         ('Aventureros', 'Informe periódico 3 a 4 años'), ('Investigadores', 'Informe periódico 4 a 5 años '), 
+         ('12-24 Meses', 'Informe periódico 12 a 24 meses'),('02-03 Anios', 'Informe periódico 2 años a 2 años y 11 meses'),('03-04 Anios', 'Informe periódico 3 años a 3 años y 11 meses'),('04-05 Anios', 'Informe periódico 4 años a 5 años')], string='Nuevo Tipo de informe', )
     edad_retiro = fields.Char('Edad  la que se retira')
     modalidad_new = fields.Selection([('Institucional', 'Institucional'), ('Familiar', 'En casa')], string='Nueva Modalidad', readonly=True, store=True, compute='_compute_group')
     estado_new = fields.Selection(

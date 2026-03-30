@@ -21,6 +21,10 @@ access_conectu_ninos_seg_caminadores,conectu_ninos.seg_caminadores,model_conectu
 access_conectu_ninos_seg_exploradores,conectu_ninos.seg_exploradores,model_conectu_ninos_seg_exploradores,base.group_user,1,1,1,1
 access_conectu_ninos_seg_investigadores,conectu_ninos.seg_investigadores,model_conectu_ninos_seg_investigadores,base.group_user,1,1,1,1
 access_conectu_ninos_seg_madres,conectu_ninos.seg_madres,model_conectu_ninos_seg_madres,base.group_user,1,1,1,1
+access_conectu_ninos_seg_ninos1224,conectu_ninos.seg_ninos1224,model_conectu_ninos_seg_ninos1224,base.group_user,1,1,1,1
+access_conectu_ninos_seg_ninos0203,conectu_ninos.seg_ninos0203,model_conectu_ninos_seg_ninos0203,base.group_user,1,1,1,1
+access_conectu_ninos_seg_ninos0304,conectu_ninos.seg_ninos0304,model_conectu_ninos_seg_ninos0304,base.group_user,1,1,1,1
+access_conectu_ninos_seg_ninos0405,conectu_ninos.seg_ninos0405,model_conectu_ninos_seg_ninos0405,base.group_user,1,1,1,1
 access_cerrar_alerta,cerrar_alerta,model_cerrar_alerta,base.group_user,1,1,1,1
 access_clasificaciones,clasificaciones,model_clasificaciones,base.group_user,1,0,0,0
 "access_asistencia","asistencia","model_asistencia","base.group_user",1,1,1,1

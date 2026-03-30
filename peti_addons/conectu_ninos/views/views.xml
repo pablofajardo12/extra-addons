@@ -77,6 +77,39 @@
                                     <span class="o_stat_text">Aventureros</span>
                                 </div>
                             </button>
+                            <!-- Agregado-->
+                            <button name="get_seguimientos_ninos1224" type="object" class="oe_stat_button"
+                                    icon="conectu_ninos/static/src/img/seguimientos.png" attrs="{'invisible':[('formato_nivel','!=','12-24 Meses')]}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_value">Informe desarrollo</span>
+                                    <span class="o_stat_text">Ninos 12 a 24 meses</span>
+                                </div>
+                            </button>
+
+                            <button name="get_seguimientos_ninos0203" type="object" class="oe_stat_button"
+                                    icon="conectu_ninos/static/src/img/seguimientos.png" attrs="{'invisible':[('formato_nivel','!=','02-03 Anios')]}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_value">Informe desarrollo</span>
+                                    <span class="o_stat_text">2 años a 2 años y 11 meses</span>
+                                </div>
+                            </button>
+
+                            <button name="get_seguimientos_ninos0304" type="object" class="oe_stat_button"
+                                    icon="conectu_ninos/static/src/img/seguimientos.png" attrs="{'invisible':[('formato_nivel','!=','03-04 Anios')]}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_value">Informe desarrollo</span>
+                                    <span class="o_stat_text">3 años a 3 años y 11 meses</span>
+                                </div>
+                            </button>
+
+                            <button name="get_seguimientos_ninos0405" type="object" class="oe_stat_button"
+                                    icon="conectu_ninos/static/src/img/seguimientos.png" attrs="{'invisible':[('formato_nivel','!=','04-05 Anios')]}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_value">Informe desarrollo</span>
+                                    <span class="o_stat_text">4 años a 5 años</span>
+                                </div>
+                            </button>
+
                             <button name="get_seguimientos_investigadores" type="object" class="oe_stat_button"
                                     icon="conectu_ninos/static/src/img/seguimientos.png" attrs="{'invisible':[('formato_nivel','!=','Investigadores')]}">
                                 <div class="o_stat_info">
@@ -956,6 +989,19 @@
         <menuitem id="menu_conectu_ninos_investigadores" name="Informe periódico 4 a 5 años"
                   parent="menu_conectu_ninos_informes" sequence="70"
                   action="action_conectu_ninos_informe_seg_investigadores"/>
+        <menuitem id="menu_conectu_ninos_12_24" name="Informe periódico 12 a 24 Meses"
+                  parent="menu_conectu_ninos_informes" sequence="80"
+                  action="action_conectu_ninos_informe_seg_ninos1224"/>
+        <menuitem id="menu_conectu_ninos_02_03" name="Informe periódico 02 años a 02 años y 11 meses"
+                  parent="menu_conectu_ninos_informes" sequence="90"
+                  action="action_conectu_ninos_informe_seg_ninos0203"/>
+        <menuitem id="menu_conectu_ninos_03_04" name="Informe periódico 03 años a 03 años y 11 meses"
+                  parent="menu_conectu_ninos_informes" sequence="100"
+                  action="action_conectu_ninos_informe_seg_ninos0304"/>
+        <menuitem id="menu_conectu_ninos_04_05" name="Informe periódico 04 años a 05 años"
+                  parent="menu_conectu_ninos_informes" sequence="110"
+                  action="action_conectu_ninos_informe_seg_ninos0405"/>
+
 
         <!-- VISTA BOTON DOCUMENTACION -->
 
