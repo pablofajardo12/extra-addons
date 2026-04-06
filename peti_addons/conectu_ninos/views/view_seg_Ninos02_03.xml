@@ -100,7 +100,7 @@
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Relaciona, de manera verbal o mediante el uso funcional, objetos que van juntos o cumplen una función conjunta durante el juego (por ejemplo, plato–cuchara, persona–sombrero).
+            Relaciona (de manera verbal o a través del uso) objetos que van juntos o cumplen una función conjunta durante el juego (por ejemplo: plato–cuchara, persona–sombrero).
         </h5>
         <group col="6" colspan="6"><field name="indicador_cog_1_1" widget="radio"/></group>
         <br/>
@@ -123,7 +123,7 @@
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Usa gestos o palabras para dirigir la atención del adulto hacia algo que le interesa (por ejemplo, señalar, decir “mira”, acercar un objeto y esperar respuesta).
+            Usa gestos o palabras para dirigir la atención del adulto hacia algo que le interesa (por ejemplo: señalar, decir ‘mira’, acercar un objeto y esperar respuesta).
 
         </h5>
         <group col="6" colspan="6"><field name="indicador_cog_2_1" widget="radio"/></group>
@@ -136,13 +136,13 @@
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Imita una secuencia simple de dos acciones propuestas por un adulto (por ejemplo, poner un objeto dentro de una caja y luego taparla; alimentar una muñeca y después limpiarle la cara).
+            Imita una secuencia simple de dos acciones que propone un adulto (por ejemplo: poner un objeto dentro de una caja y luego taparla; alimentar una muñeca y luego limpiarle la cara).
         </h5>
         <group col="6" colspan="6"><field name="indicador_cog_2_3" widget="radio"/></group>
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Reconoce lugares o espacios familiares (por ejemplo, su silla, el baño o el área de juego).
+            Reconoce lugares o espacios familiares (por ejemplo: su silla, el baño, el área de juego).
         </h5>
         <group col="6" colspan="6"><field name="indicador_cog_2_4" widget="radio"/></group>
         <br/>
@@ -153,20 +153,20 @@
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Sigue una indicación simple de dirección para desplazarse (por ejemplo, ir “hacia allá”, “adentro”, “arriba” o “abajo” cuando el adulto lo solicita).
+            Sigue una indicación simple de dirección para desplazarse (por ejemplo: va ‘hacia allá’, ‘adentro’, ‘arriba’ o ‘abajo’) cuando el adulto lo pide
 
         </h5>
         <group col="6" colspan="6"><field name="indicador_cog_3_1" widget="radio"/></group>
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Menciona palabras o realiza gestos relacionados con nociones espaciales durante el juego o las rutinas (por ejemplo, arriba, abajo, dentro, fuera, aquí, allá).
+            Menciona palabras o hace gestos relacionados con nociones de espacio durante el juego o las rutinas (por ejemplo: arriba, abajo, dentro, fuera, aquí , allá)
         </h5>
         <group col="6" colspan="6"><field name="indicador_cog_3_2" widget="radio"/></group>
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Comprende palabras relacionadas con nociones básicas de tiempo (por ejemplo, antes, ahora, ya, después).
+            Comprende palabras relacionadas con nociones básicas de tiempo (por ejemplo: antes, ahora, ya, después).
         </h5>
         <group col="6" colspan="6"><field name="indicador_cog_3_3" widget="radio"/></group>
         <br/>
@@ -183,7 +183,7 @@
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Representa ideas o necesidades recreando situaciones conocidas durante el juego (por ejemplo, comer, dormir o cuidar a alguien).
+            Representa ideas o necesidades recreando situaciones conocidas durante el juego (por ejemplo: comer, dormir o cuidar a alguien).
         </h5>
         <group col="6" colspan="6"><field name="indicador_cog_4_2" widget="radio"/></group>
         <br/>
@@ -206,13 +206,13 @@
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Utiliza expresiones o acciones para indicar cantidad o tamaño de manera global durante el juego o las rutinas (por ejemplo, pide “más”, “otro”, “mucho” o muestra con el cuerpo que algo es grande o pequeño).
+            Usa expresiones o acciones para indicar cantidad o tamaño de manera global durante el juego o las rutinas (por ejemplo: pide “más”, “otro”, “mucho” o muestra con el cuerpo que algo es grande o pequeño)
         </h5>
         <group col="6" colspan="6"><field name="indicador_cog_5_2" widget="radio"/></group>
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Reconoce pequeñas cantidades (de 1 a 3 objetos) sin necesidad de contarlos.
+            Reconoce pequeñas cantidades (1 a 3 objetos) sin necesidad de contarlos.
         </h5>
         <group col="6" colspan="6"><field name="indicador_cog_5_3" widget="radio"/></group>
         <br/>
@@ -223,19 +223,19 @@
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Durante el juego, repite acciones de combinar, separar o transformar materiales para provocar diferentes efectos inmediatos y observables (por ejemplo, mezclar para cambiar la consistencia o apretar para que salga algo).
+            Durante el juego, repite acciones de combinar, separar o transformar materiales para provocar diferentes efectos inmediatos y observables (por ejemplo: mezclar para cambiar la consistencia, apretar para que salga algo)
         </h5>
         <group col="6" colspan="6"><field name="indicador_cog_6_1" widget="radio"/></group>
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Repite o modifica intencionalmente sus acciones para generar un mismo resultado (por ejemplo, empuja un objeto para hacerlo rodar o aprieta un botón para activar un sonido).
+            Repite o modifica intencionalmente sus acciones para generar un mismo resultado (por ejemplo: empuja un objeto para hacerlo rodar o aprieta un botón para activar un sonido).
         </h5>
         <group col="6" colspan="6"><field name="indicador_cog_6_2" widget="radio"/></group>
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Resuelve problemas sencillos explorando diferentes posibilidades de solución (por ejemplo, busca otra forma de abrir un objeto).
+            Resuelve problemas sencillos buscando diferentes posibilidades de solucionarlos (por ejemplo: busca otra forma de abrir un objeto)
         </h5>
         <group col="6" colspan="6"><field name="indicador_cog_6_3" widget="radio"/></group>
         <br/>
@@ -264,7 +264,7 @@
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Usa trazos o marcas con la intención de comunicar algo a otra persona (por ejemplo, hace garabatos en una hoja y se la entrega diciendo que es para alguien).
+            Usa trazos o marcas con la intención de comunicar algo a otra persona (por ejemplo: hace garabatos en una hoja y se la entrega diciendo que es para alguien).
         </h5>
         <group col="6" colspan="6"><field name="indicador_com_1_2" widget="radio"/></group>
         <br/>
@@ -281,7 +281,7 @@
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Acompaña su lenguaje verbal con gestos enfáticos o faciales para dar fuerza a su mensaje (por ejemplo, abre mucho los ojos al contar algo sorprendente).iales para dar fuerza a su mensaje (ej. abre mucho los ojos al contar algo sorprendente).
+            Acompaña su lenguaje verbal con gestos enfáticos o faciales para dar fuerza a su mensaje (por ejemplo: abre mucho los ojos al contar algo sorprendente).iales para dar fuerza a su mensaje (ej. abre mucho los ojos al contar algo sorprendente).
         </h5>
         <group col="6" colspan="6"><field name="indicador_com_2_1" widget="radio"/></group>
         <br/>
@@ -292,13 +292,13 @@
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Se refiere a eventos recientes de manera espontánea (por ejemplo, menciona algo que ocurrió el día anterior o hace un rato).
+            Se refiere a eventos recientes de manera espontánea (por ejemplo: menciona algo que ocurrió el día anterior o hace un rato).
         </h5>
         <group col="6" colspan="6"><field name="indicador_com_3_1" widget="radio"/></group>
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Expresa verbalmente lo que experimenta su cuerpo ante diferentes sensaciones (por ejemplo, tengo hambre, sed, frío o calor).
+            Expresa verbalmente lo que experimenta su cuerpo ante diferentes sensaciones (por ejemplo: tengo hambre, sed, frío, calor).
         </h5>
         <group col="6" colspan="6"><field name="indicador_com_3_2" widget="radio"/></group>
         <br/>
@@ -315,7 +315,7 @@
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Comprende y sigue instrucciones de dos acciones sin apoyo visual (por ejemplo, recoger juguetes y guardarlos en la caja).
+            Comprende y sigue instrucciones de dos acciones sin apoyo visual (por ejemplo: recoger juguetes y guardarlos en la caja).
         </h5>
         <group col="6" colspan="6"><field name="indicador_com_4_1" widget="radio"/></group>
         <br/>
@@ -327,7 +327,7 @@
         <br/>
 
         <h5 style="font-size:14px; color:#2C3E50; font-weight:semibold; text-align:justify; margin-bottom:10px; padding-left:20px;">
-            Responde de manera diferenciada a variaciones en la entonación de la voz (por ejemplo, muestra atención ante un tono sorprendido o sonríe ante un tono alegre).
+            Responde de manera diferenciada a variaciones en la entonación de la voz (por ejemplo: muestra atención ante un tono sorprendido o sonríe ante un tono alegre).
         </h5>
         <group col="6" colspan="6"><field name="indicador_com_4_3" widget="radio"/></group>
         <br/>
@@ -348,19 +348,19 @@
         <br/>
 
         <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-            Mantiene una postura corporal estable (ejemplo: permanece sentado con el tronco erguido mientras realiza actividades).
+            Mantiene una postura corporal estable (por ejemplo: permanece sentado con el tronco erguido mientras realiza actividades).
         </h5>
         <group col="6" colspan="6"><field name="indicador_corp_2_1" widget="radio"/></group>
         <br/>
 
         <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-            Utiliza las diferentes partes de su cuerpo para explorar objetos (ejemplo: patear o cabecear la pelota, mover el hula-hula con la cintura o los brazos).
+            Utiliza las diferentes partes de su cuerpo para explorar objetos (por ejemplo: patear o cabecear la pelota, mover el hula-hula con la cintura o los brazos.).
         </h5>
         <group col="6" colspan="6"><field name="indicador_corp_2_2" widget="radio"/></group>
         <br/>
 
         <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-            Responde a indicaciones para mover diferentes partes de su cuerpo (ejemplo: "toca la nariz", "levanta los brazos").
+            Responde a indicaciones para mover diferentes partes de su cuerpo (por ejemplo: "toca la nariz", "levanta los brazos")
         </h5>
         <group col="6" colspan="6"><field name="indicador_corp_2_3" widget="radio"/></group>
         <br/>
@@ -376,7 +376,7 @@
         <br/>
 
         <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-            Manipula objetos de su entorno de diferentes formas (ejemplo: golpea, gira, encaja, apila, arrastra, etc).
+            Manipula objetos de su entorno de diferentes formas (por ejemplo: golpea, gira, encaja, apila, arrastra, etc).
         </h5>
         <group col="6" colspan="6"><field name="indicador_corp_1_1" widget="radio"/></group>
         <br/>
@@ -499,7 +499,7 @@
         <br/>
 
         <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-            Manifiesta de manera consistente preferencia por ciertas personas y actividades (ejemplo, eligiéndolas o buscándolas durante el juego o las rutinas)
+            Manifiesta de manera consistente preferencia por ciertas personas y actividades (por ejemplo: eligiéndolas o buscándolas durante el juego o las rutinas).
         </h5>
         <group col="6" colspan="6"><field name="indicador_socio_2_2" widget="radio"/></group>
         <br/>

@@ -283,7 +283,7 @@
                                         </tr>
                                         <tr>
                                             <td>
-                                                <p>Agrupa dos o más objetos a partir de una característica física común (Ejemplo: color, forma, tamaño) con el apoyo de un adulto.
+                                                <p>Agrupa dos o más objetos a partir de una característica física común (por ejemplo: color, forma o tamaño) con el apoyo de un adulto.
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -357,7 +357,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Reconoce características simples de los objetos (color, forma, tamaño) al observarlos o manipularlos.
+                                                <p>Reconoce características simples de los objetos (color, forma o tamaño) al observarlos o manipularlos.
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -649,7 +649,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Asocia objetos que comparten una forma similar durante el juego o la exploración (por ejemplo, agrupa objetos redondeados o planos).</p>
+                                                <p>Asocia objetos que comparten una forma similar durante el juego o la exploración (por ejemplo: agrupa objetos redondeados o planos).</p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
                                                 <td align="center">
@@ -685,7 +685,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Explora y diferencia objetos por la forma de sus contornos (por ejemplo, reconoce qué pieza encaja en qué abertura o distingue entre piezas redondeadas y angulosas).
+                                                <p>Explora y diferencia objetos por la forma de sus contornos (por ejemplo: reconoce qué pieza encaja en qué abertura o distingue entre piezas redondeadas y angulosas)
 
                                                 </p>
                                             </td>
@@ -940,7 +940,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Coloca objetos en relación con otros o con su propio cuerpo durante el juego (por ejemplo, mete un objeto dentro de otro, lo pone encima o debajo de una superficie).</p>
+                                                <p>Coloca objetos en relación con otros o con su propio cuerpo durante el juego (por ejemplo: mete un objeto dentro de otro, lo pone encima o debajo de una superficie)</p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
                                                 <td align="center">
@@ -1758,7 +1758,7 @@
                                         </tr>
                                         <tr>
                                             <td>
-                                                <p>Utiliza el cuerpo, sonidos o materiales para variar una acción o juego, explorando distintas formas de expresión (ejemplo: golpea un envase haciendo ruido, luego cambia el ritmo -rápido/lento- y acompaña con vocalizaciones distintas).
+                                                <p>Utiliza el cuerpo, sonidos o materiales para variar una acción o juego, explorando distintas formas de expresión (por ejemplo: golpea un envase haciendo ruido, luego cambia el ritmo -rápido/lento- y acompaña con vocalizaciones distintas)
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -2166,7 +2166,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Responde a las invitaciones de adultos o pares mediante gestos, vocalizaciones, palabras simples o respondiendo ante las interacciones.
+                                                <p>Responde a las invitaciones de adultos o pares mediante gestos, vocalizaciones, palabras simples o acciones dirigidas a la interacción.
 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -2275,7 +2275,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Acepta el apoyo de un adulto para calmarse buscando contacto, consuelo o guía cuando se siente mal</p>
+                                                <p>Acepta el apoyo de un adulto para calmarse buscando contacto, consuelo o guía cuando se siente mal.</p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
                                                 <td align="center">

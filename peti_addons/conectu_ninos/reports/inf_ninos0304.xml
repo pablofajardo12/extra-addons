@@ -283,7 +283,7 @@
                                         </tr>
                                         <tr>
                                             <td>
-                                                <p>Compara dos objetos de su entorno señalando o mencionando caracteristicas como color, forma, tamaño, utilidad, etc..
+                                                <p>Compara dos objetos de su entorno señalando o mencionando caracteristicas como color, forma, tamaño, utilidad, etc.
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -320,7 +320,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Agrupa objetos por un atributo físico o funcional (Ejemplo: color, forma, tamaño, uso común, etc.).
+                                                <p>Agrupa objetos por un atributo físico o funcional (por ejemplo: color, forma, tamaño, uso común, etc.).
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -468,7 +468,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Participa en una actividad compartida (por ejemplo leer un libro, armar un rompecabezas o jugar con materiales) manteniendo la atención conjunta con un adulto o un par.
+                                                <p>Participa en una actividad compartida (por ejemplo: leer un libro, armar un rompecabezas o jugar con materiales) manteniendo la atención conjunta con un adulto o un par.
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -615,7 +615,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Reconoce nociones básicas de tiempo (Ejemplo: día/noche, hoy/mañana) y las expresa mediante dibujos o conversaciones.</p>
+                                                <p>Reconoce nociones básicas de tiempo (por ejemplo: día/noche, hoy/mañana) y las expresa mediante dibujos o conversaciones.</p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
                                                 <td align="center">
@@ -723,7 +723,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Usa materiales, trazos o acciones corporales para representar ideas sencillas (por ejemplo, ‘esto es una casa’, ‘soy un avión’, ‘este bloque es un carro’).</p>
+                                                <p>Usa materiales, trazos o acciones corporales para representar ideas sencillas (por ejemplo: ‘esto es una casa’, ‘soy un avión’, ‘este bloque es un carro’).</p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
                                                 <td align="center">
@@ -867,7 +867,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Identifica el orden de sus rutinas diarias (ejemplo, primero es la llegada, después es la asamblea).</p>
+                                                <p>Identifica el orden de sus rutinas diarias (por ejemplo: primero es la llegada, después es la asamblea).</p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
                                                 <td align="center">
@@ -975,7 +975,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Reconoce y compara cantidades o tamaños en su entorno (por ejemplo, identificar qué conjunto tiene más o menos, o qué objeto es más grande o pequeño).</p>
+                                                <p>Reconoce y compara cantidades o tamaños en su entorno (por ejemplo: identificar qué conjunto tiene más o menos, o qué objeto es más grande o pequeño).</p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
                                                 <td align="center">
@@ -1011,7 +1011,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Manipula objetos para descubrir cómo su uso o forma producen efectos distintos (por ejemplo, girar vs. empujar, soplar vs. dejar caer).</p>
+                                                <p>Manipula objetos para descubrir cómo su uso o forma producen efectos distintos (por ejemplo: girar vs. empujar, soplar vs. dejar caer).</p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
                                                 <td align="center">
@@ -1047,7 +1047,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Anticipa lo que ocurrirá en una situación (por ejemplo, el recorrido o resultado de una acción) y actúa según esa expectativa.</p>
+                                                <p>Anticipa lo que ocurrirá en una situación (por ejemplo: el recorrido o resultado de una acción) y actúa según esa expectativa.</p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
                                                 <td align="center">
@@ -1083,7 +1083,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Deduce lo que pasó usando pistas visibles (por ejemplo, señala que algo se cayó al ver un objeto en el suelo).</p>
+                                                <p>Deduce lo que pasó usando pistas visibles (por ejemplo: señala que algo se cayó al ver un objeto en el suelo).</p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
                                                 <td align="center">
@@ -1189,7 +1189,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Identifica palabras que suenan igual (al inicio o al final) en canciones o juegos de palabra, a través de repeticiones, gestos o anticipaciones (por ejemplo, luna, lunera cascabelera).
+                                                <p>Identifica palabras que suenan igual (al inicio o al final) en canciones o juegos de palabra, a través de repeticiones, gestos o anticipaciones (por ejemplo: luna, lunera cascabelera).
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -1491,7 +1491,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Conjuga en sus oraciones palabras de tiempo y espacio (Ejemplo: no vino mañana al parque).</p>
+                                                <p>Conjuga en sus oraciones palabras de tiempo y espacio (por ejemplo: no vino mañana al parque).</p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
                                                 <td align="center">
@@ -1599,7 +1599,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Ajusta su conducta ante solicitudes indirectas simples basadas en el contexto (por ejemplo, la maestra dice "¿me ayudas?" y señala un objeto, a lo que el niño acerca el objeto).</p>
+                                                <p>Ajusta su conducta ante solicitudes indirectas simples basadas en el contexto (por ejemplo: la maestra dice "¿me ayudas?" y señala un objeto, a lo que el niño acerca el objeto).</p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
                                                 <td align="center">
@@ -1867,7 +1867,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Hace movimientos sin perder el equilibrio (Ejemplo: corriendo, saltando, etc.).
+                                                <p>Hace movimientos sin perder el equilibrio (por ejemplo: corriendo, saltando, etc.).
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -1904,7 +1904,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Se desplaza con seguridad al subir y bajar escaleras
+                                                <p>Se desplaza con seguridad al subir y bajar escaleras.
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -2269,7 +2269,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Ubica apropiadamente sus trazos aprovechando el espacio del papel (ejemplo: detiene el trazo al llegar al borde de la hoja).
+                                                <p>Ubica apropiadamente sus trazos aprovechando el espacio del papel (por ejemplo: detiene el trazo al llegar al borde de la hoja).
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -2345,7 +2345,7 @@
                                         </tr>
                                         <tr>
                                             <td>
-                                                <p>Comienza a calmarse con ayuda del adulto o mediante estrategias muy simples como alejarse brevemente o abrazar un objeto.
+                                                <p>Comienza a tener más control frente a sus emociones y estados de ánimo, expresándolos mediante el diálogo, el gesto, la escritura o el dibujo.
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -2382,7 +2382,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Reconoce cómo se siente ante situaciones cotidianas, expresándolo mediante palabras, gestos o comportamientos.
+                                                <p>Acepta ayuda de un adulto para calmarse ante una emoción retadora usando estrategias como respirar, buscar apoyo o reinterpretar lo que pasó
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -2419,7 +2419,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Expresa emociones básicas de forma espontánea y clara (por ejemplo: alegría, enojo, tristeza) mediante gestos, palabras simples o acciones.
+                                                <p>Expresa sus emociones mediante palabras, gestos o representaciones en el juego (por ejemplo: ‘estoy triste’, fruncir el ceño, ‘me dio miedo’, representar tristeza en un muñeco).
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -2456,7 +2456,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Reconoce cómo se siente ante situaciones cotidianas, expresándolo mediante palabras, gestos o comportamientos.
+                                                <p>Acepta ayuda de un adulto para calmarse ante una emoción retadora usando estrategias como respirar, buscar apoyo o reinterpretar lo que pasó
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -2493,7 +2493,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Toma la iniciativa para participar en actividades o rutinas, eligiendo qué hacer o acercándose sin que se le solicite.
+                                                <p>Muestra iniciativa para asumir pequeñas responsabilidades o proponer acciones en las rutinas del aula (por ejemplo, repartir materiales o ayudar a recoger)
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -2530,7 +2530,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Manifiesta de manera consistente preferencia por ciertas personas y actividades (por ejemplo, eligiéndolas o buscándolas durante el juego o las rutinas).
+                                                <p>Explica sus preferencias por personas, objetos o actividades de manera simple (por ejemplo: ‘me gusta porque es grande’ o ‘quiero jugar con ella’)
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -2567,7 +2567,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Expresa situaciones de su vida cotidiana haciendo referencia a sí mismo mediante palabras, gestos o juegos.</p>
+                                                <p>Se describe a sí mismo mencionando aspectos personales (qué le gusta, qué sabe hacer) y/o cómo se siente</p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
                                                 <td align="center">
@@ -2603,7 +2603,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Toma decisiones simples sobre lo que quiere hacer o usar durante el juego y las rutinas, expresándolas mediante palabras o gestos.
+                                                <p>Toma decisiones autónomas sobre su participación en las actividades, eligiendo dónde y cómo quiere jugar.
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">

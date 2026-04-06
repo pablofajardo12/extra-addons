@@ -104,13 +104,13 @@
                                         <br/>
 
                                         <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                            Construye series de varios objetos organizándolos en progresión según un atributo (por ejemplo, del más pequeño al más grande).
+                                            Construye series de varios objetos organizándolos en progresión según un atributo (por ejemplo: del más pequeño al más grande).
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_cog_1_2" widget="radio"/></group>
                                         <br/>
 
                                         <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                            Compara dos objetos identificando al menos una semejanza o diferencia relevante más allá del color (por ejemplo, forma, tamaño o función).
+                                            Compara dos objetos identificando al menos una semejanza o diferencia relevante más allá del color (por ejemplo: forma, tamaño o función).
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_cog_1_3" widget="radio"/></group>
 
@@ -129,7 +129,7 @@
                                         <br/>
 
                                         <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                            Realiza una secuencia de tres acciones relacionadas sin apoyo del adulto. (Ejemplo: Toma una muñeca, sientala, dale de comer; o toma esta hoja, busca un lugar, haz la actividad).
+                                            Realiza una secuencia de tres acciones relacionadas sin apoyo del adulto. (por ejemplo: Toma una muñeca, sientala, dale de comer; o toma esta hoja, busca un lugar, haz la actividad).
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_cog_2_2" widget="radio"/></group>
                                         <br/>
@@ -145,7 +145,7 @@
                                         <hr></hr>
                                         <br/>
                                         <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                            Describe o señala la dirección del movimiento de objetos o personas (por ejemplo: ‘va para allá’, ‘viene’, ‘sube’, ‘baja’)
+                                            Compara objetos según su distancia (cerca, lejos).
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_cog_3_1" widget="radio"/></group>
                                         <br/>
@@ -184,14 +184,14 @@
                                         <br/>
 
                                         <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                            En sus dibujos representa características particulares del entorno que lo rodea( ejemplo, la forma de un árbol, características de las personas, tamaño de los objetos).
+                                            En sus dibujos representa características particulares del entorno que lo rodea (por ejemplo: la forma de un árbol, características de las personas, tamaño de los objetos).
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_cog_4_3" widget="radio"/></group>
 
                                         <br/>
 
                                         <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                            Incluye formas o detalles tridimensionales en sus dibujos o representaciones gráficas. (ejemplo, hace dibujos de perfil, hace dibujos con una montaña que tiene un camino que se amplia o se reduce cuando está lejos).
+                                            Incluye formas o detalles tridimensionales en sus dibujos o representaciones gráficas. (por ejemplo: hace dibujos de perfil, hace dibujos con una montaña que tiene un camino que se amplia o se reduce cuando está lejos).
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_cog_4_4" widget="radio"/></group>
 
@@ -238,7 +238,7 @@
                                         <hr></hr>
                                         <br/>
                                         <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                            Anticipa lo que ocurrirá en una situación cotidiana y ajusta su acción antes de que suceda (por ejemplo, se hace a un lado antes de que llegue algo rodando o extiende las manos antes de recibir un objeto).
+                                            Anticipa lo que ocurrirá en una situación cotidiana y ajusta su acción antes de que suceda (por ejemplo: se hace a un lado antes de que llegue algo rodando o extiende las manos antes de recibir un objeto).
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_cog_6_1" widget="radio"/></group>
                                         <br/>
@@ -271,7 +271,7 @@
                                         <group col="6" colspan="6"><field name="indicador_com_1_1" widget="radio"/></group>
                                         <br/>
 
-                                        <h5 style="...">Reconoce el sonido inicial de las palabras (ej. "M" de Mamá, "S" de Sol) y puede dar ejemplos.</h5>
+                                        <h5 style="...">Reconoce el sonido inicial de las palabras (por ejemplo: "M" de Mamá, "S" de Sol) y puede dar ejemplos.</h5>
                                         <group col="6" colspan="6"><field name="indicador_com_1_2" widget="radio"/></group>
                                         <br/>
 
@@ -285,7 +285,7 @@
                                     <div class="o_horizontal_separator">Comunicación no verbal y multimodal</div>
                                         <hr></hr>
                                         <br/>
-                                        <h5 style="...">Expresa emociones, ideas o historias breves utilizando únicamente movimientos corporales y gestos (ejemplo: frunce el ceño, cruza los brazos o pisa fuerte para mostrar enojo).</h5>
+                                        <h5 style="...">Expresa emociones, ideas o historias breves utilizando únicamente movimientos corporales y gestos (por ejemplo: frunce el ceño, cruza los brazos o pisa fuerte para mostrar enojo).</h5>
                                         <group col="6" colspan="6"><field name="indicador_com_2_1" widget="radio"/></group>
 
                                         <br/>
@@ -309,7 +309,7 @@
                                     <div class="o_horizontal_separator">Lenguaje receptivo</div>
                                         <hr></hr>
                                         <br/>
-                                        <h5 style="...">Comprende oraciones que indican condiciones, causas o consecuencias (por ejemplo, si no te amarras los zapatos, te puedes caer).</h5>
+                                        <h5 style="...">Comprende oraciones que indican condiciones, causas o consecuencias (por ejemplo: si no te amarras los zapatos, te puedes caer).</h5>
                                         <group col="6" colspan="6"><field name="indicador_com_4_1" widget="radio"/></group>
                                         <br/>
 
@@ -340,7 +340,7 @@
                                         <br/>
 
                                         <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-                                            Demuestra habilidad para lanzar y atrapar balones hacia una dirección y distancia específica (Ejemplo: atrapar después del rebote, lanzar hacia arriba y atraparla, encestar hacia arriba, en un cajón, entre otros).
+                                            Demuestra habilidad para lanzar y atrapar balones hacia una dirección y distancia específica (por ejemplo: atrapar después del rebote, lanzar hacia arriba y atraparla, encestar hacia arriba, en un cajón, entre otros).
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_corp_2_2" widget="radio"/></group>
                                         <br/>
@@ -380,7 +380,7 @@
                                         <br/>
 
                                         <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-                                            Modula la presión del lápiz y la fluidez del movimiento al colorear detalles pequeños o trazar figuras curvas (ejemplo, ajusta la fuerza con la que presiona el lápiz).
+                                            Modula la presión del lápiz y la fluidez del movimiento al colorear detalles pequeños o trazar figuras curvas (por ejemplo: ajusta la fuerza con la que presiona el lápiz).
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_corp_1_3" widget="radio"/></group>
                                         <br/>
@@ -393,7 +393,7 @@
                                         <br/>
 
                                         <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-                                            Coordina el índice y el pulgar con presición para ejecutar acciones y manipular objetos (ejemplo: ensartar, abotonar, tomar piezas pequeñas o recortar). 
+                                            Coordina el índice y el pulgar con presición para ejecutar acciones y manipular objetos (por ejemplo: ensartar, abotonar, tomar piezas pequeñas o recortar). 
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_corp_1_5" widget="radio"/></group>
 
@@ -496,7 +496,7 @@
                                     <hr></hr>
                                     <br/>
                                     <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-                                        Inciia acciones de manera autónoma en actividades y rutinas, asumiendo responsabilidades o proponiendo ideas para su desarrollo
+                                        Inicia acciones de manera autónoma en actividades y rutinas, asumiendo responsabilidades o proponiendo ideas para su desarrollo 
                                     </h5>
                                     <group col="6" colspan="6"><field name="indicador_soc_2_1" widget="radio"/></group>
                                     <br/>

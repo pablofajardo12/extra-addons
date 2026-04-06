@@ -96,7 +96,7 @@
                                 <div class="o_horizontal_separator">Clasificación y relaciones</div>
                                 <hr></hr>
                                     <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                        Agrupa dos o más objetos a partir de una característica física común (Ejemplo: color, forma, tamaño) con el apoyo de un adulto.
+                                        Agrupa dos o más objetos a partir de una característica física común (por ejemplo: color, forma o tamaño) con el apoyo de un adulto.
                                     </h5>
 
                                         <group col="6" colspan="6">
@@ -112,7 +112,7 @@
                                         </group>
                                         <br/>
 									<h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                        Reconoce características simples de los objetos (color, forma, tamaño) al observarlos o manipularlos.
+                                        Reconoce características simples de los objetos (color, forma o tamaño) al observarlos o manipularlos.
                                     </h5>
 										<group col="6" colspan="6">
                                             <field name="indicador_cog_1_3" widget="radio"/>
@@ -184,7 +184,7 @@
                                 <hr></hr>
                                         <br/>
                                     <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                        Asocia objetos que comparten una forma similar durante el juego o la exploración (por ejemplo, agrupa objetos redondeados o planos).
+                                        Asocia objetos que comparten una forma similar durante el juego o la exploración (por ejemplo: agrupa objetos redondeados o planos).
                                     </h5>
 
                                         <group col="6" colspan="6">
@@ -193,7 +193,7 @@
                                         <br/>
 
                                     <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                        Explora y diferencia objetos por la forma de sus contornos (por ejemplo, reconoce qué pieza encaja en qué abertura o distingue entre piezas redondeadas y angulosas).
+                                        Explora y diferencia objetos por la forma de sus contornos (por ejemplo: reconoce qué pieza encaja en qué abertura o distingue entre piezas redondeadas y angulosas)
                                     </h5>                                        
                                         <group col="6" colspan="6">
                                             <field name="indicador_cog_3_2" widget="radio"/>
@@ -261,7 +261,7 @@
                                         <br/>
 
                                     <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                        Coloca objetos en relación con otros o con su propio cuerpo durante el juego (por ejemplo, mete un objeto dentro de otro, lo pone encima o debajo de una superficie).
+                                        Coloca objetos en relación con otros o con su propio cuerpo durante el juego (por ejemplo: mete un objeto dentro de otro, lo pone encima o debajo de una superficie)
 
                                     </h5>                                        
                                         <group col="6" colspan="6">
@@ -460,7 +460,7 @@
                                 <hr></hr>
                                     <br/>
 									<h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                        Utiliza el cuerpo, sonidos o materiales para variar una acción o juego, explorando distintas formas de expresión (ejemplo: golpea un envase haciendo ruido, luego cambia el ritmo -rápido/lento- y acompaña con vocalizaciones distintas).
+                                        Utiliza el cuerpo, sonidos o materiales para variar una acción o juego, explorando distintas formas de expresión (por ejemplo: golpea un envase haciendo ruido, luego cambia el ritmo -rápido/lento- y acompaña con vocalizaciones distintas)
                                     </h5>
 										<group col="6" colspan="6">
                                             <field name="indicador_crea_1_1" widget="radio"/>
@@ -547,7 +547,7 @@
                                 <hr></hr>
                                     <br/>
 									<h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                        Responde a las invitaciones de adultos o pares mediante gestos, vocalizaciones, palabras simples o respondiendo ante las interacciones.
+                                        Responde a las invitaciones de adultos o pares mediante gestos, vocalizaciones, palabras simples o acciones dirigidas a la interacción.
                                     </h5>
 										<group col="6" colspan="6">
                                             <field name="indicador_socio_3_1" widget="radio"/>
@@ -577,7 +577,7 @@
                                         </group>
                                     <br/>
 									<h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                        Acepta el apoyo de un adulto para calmarse buscando contacto, consuelo o guía cuando se siente mal
+                                        Acepta el apoyo de un adulto para calmarse buscando contacto, consuelo o guía cuando se siente mal.
                                     </h5>
 										<group col="6" colspan="6">
                                             <field name="indicador_socio_4_2" widget="radio"/>

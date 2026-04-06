@@ -320,7 +320,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Construye series de varios objetos organizándolos en progresión según un atributo (por ejemplo, del más pequeño al más grande).
+                                                <p>Construye series de varios objetos organizándolos en progresión según un atributo (por ejemplo: del más pequeño al más grande).
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -357,7 +357,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Compara dos objetos identificando al menos una semejanza o diferencia relevante más allá del color (por ejemplo, forma, tamaño o función).
+                                                <p>Compara dos objetos identificando al menos una semejanza o diferencia relevante más allá del color (por ejemplo: forma, tamaño o función).
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -433,7 +433,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Realiza una secuencia de tres acciones relacionadas sin apoyo del adulto. (Ejemplo: Toma una muñeca, sientala, dale de comer; o toma esta hoja, busca un lugar, haz la actividad).
+                                                <p>Realiza una secuencia de tres acciones relacionadas sin apoyo del adulto. (por ejemplo: Toma una muñeca, sientala, dale de comer; o toma esta hoja, busca un lugar, haz la actividad).
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -510,7 +510,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Describe o señala la dirección del movimiento de objetos o personas (por ejemplo: ‘va para allá’, ‘viene’, ‘sube’, ‘baja’)
+                                                <p>Compara objetos según su distancia (cerca, lejos).
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -736,7 +736,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>En sus dibujos representa características particulares del entorno que lo rodea( ejemplo, la forma de un árbol, características de las personas, tamaño de los objetos).
+                                                <p>En sus dibujos representa características particulares del entorno que lo rodea (por ejemplo: la forma de un árbol, características de las personas, tamaño de los objetos).
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -773,7 +773,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Incluye formas o detalles tridimensionales en sus dibujos o representaciones gráficas. (ejemplo, hace dibujos de perfil, hace dibujos con una montaña que tiene un camino que se amplia o se reduce cuando está lejos).
+                                                <p>Incluye formas o detalles tridimensionales en sus dibujos o representaciones gráficas. (por ejemplo: hace dibujos de perfil, hace dibujos con una montaña que tiene un camino que se amplia o se reduce cuando está lejos).
                                                 
                                                 </p>
                                             </td>
@@ -1032,7 +1032,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Anticipa lo que ocurrirá en una situación cotidiana y ajusta su acción antes de que suceda (por ejemplo, se hace a un lado antes de que llegue algo rodando o extiende las manos antes de recibir un objeto).
+                                                <p>Anticipa lo que ocurrirá en una situación cotidiana y ajusta su acción antes de que suceda (por ejemplo: se hace a un lado antes de que llegue algo rodando o extiende las manos antes de recibir un objeto).
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -1215,7 +1215,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Reconoce el sonido inicial de las palabras (ej. "M" de Mamá, "S" de Sol) y puede dar ejemplos.
+                                                <p>Reconoce el sonido inicial de las palabras (por ejemplo: "M" de Mamá, "S" de Sol) y puede dar ejemplos.
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -1328,7 +1328,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Expresa emociones, ideas o historias breves utilizando únicamente movimientos corporales y gestos (ejemplo: frunce el ceño, cruza los brazos o pisa fuerte para mostrar enojo).
+                                                <p>Expresa emociones, ideas o historias breves utilizando únicamente movimientos corporales y gestos (por ejemplo: frunce el ceño, cruza los brazos o pisa fuerte para mostrar enojo).
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -1518,7 +1518,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Comprende oraciones que indican condiciones, causas o consecuencias (por ejemplo, si no te amarras los zapatos, te puedes caer).</p>
+                                                <p>Comprende oraciones que indican condiciones, causas o consecuencias (por ejemplo: si no te amarras los zapatos, te puedes caer).</p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
                                                 <td align="center">
@@ -1746,7 +1746,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Modula la presión del lápiz y la fluidez del movimiento al colorear detalles pequeños o trazar figuras curvas (ejemplo, ajusta la fuerza con la que presiona el lápiz).
+                                                <p>Modula la presión del lápiz y la fluidez del movimiento al colorear detalles pequeños o trazar figuras curvas (por ejemplo: ajusta la fuerza con la que presiona el lápiz).
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -1820,7 +1820,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Coordina el índice y el pulgar con presición para ejecutar acciones y manipular objetos (ejemplo: ensartar, abotonar, tomar piezas pequeñas o recortar). 
+                                                <p>Coordina el índice y el pulgar con presición para ejecutar acciones y manipular objetos (por ejemplo: ensartar, abotonar, tomar piezas pequeñas o recortar). 
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -1894,7 +1894,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Demuestra habilidad para lanzar y atrapar balones hacia una dirección y distancia específica (Ejemplo: atrapar después del rebote, lanzar hacia arriba y atraparla, encestar hacia arriba, en un cajón, entre otros).
+                                                <p>Demuestra habilidad para lanzar y atrapar balones hacia una dirección y distancia específica (por ejemplo: atrapar después del rebote, lanzar hacia arriba y atraparla, encestar hacia arriba, en un cajón, entre otros).
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">
@@ -2485,7 +2485,7 @@
                                         <!-- -->
                                         <tr>
                                             <td>
-                                                <p>Inciia acciones de manera autónoma en actividades y rutinas, asumiendo responsabilidades o proponiendo ideas para su desarrollo
+                                                <p>Inicia acciones de manera autónoma en actividades y rutinas, asumiendo responsabilidades o proponiendo ideas para su desarrollo 
                                                 </p>
                                             </td>
                                             <t t-if="d.periodo == 'Diagnostico'">

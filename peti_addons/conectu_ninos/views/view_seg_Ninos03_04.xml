@@ -98,13 +98,13 @@
                                         <hr></hr>
                                         <br/>
                                         <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                            Compara dos objetos de su entorno señalando o mencionando caracteristicas como color, forma, tamaño, utilidad, etc..
+                                            Compara dos objetos de su entorno señalando o mencionando caracteristicas como color, forma, tamaño, utilidad, etc.
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_cog_1_1" widget="radio"/></group>
                                         <br/>
 
                                         <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                            Agrupa objetos por un atributo físico o funcional (Ejemplo: color, forma, tamaño, uso común, etc.).
+                                            Agrupa objetos por un atributo físico o funcional (por ejemplo: color, forma, tamaño, uso común, etc.).
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_cog_1_2" widget="radio"/></group>
                                         <br/>
@@ -132,7 +132,7 @@
                                         <br/>
 
                                         <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                            Participa en una actividad compartida (por ejemplo leer un libro, armar un rompecabezas o jugar con materiales) manteniendo la atención conjunta con un adulto o un par.
+                                            Participa en una actividad compartida (por ejemplo: leer un libro, armar un rompecabezas o jugar con materiales) manteniendo la atención conjunta con un adulto o un par.
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_cog_2_2" widget="radio"/></group>
                                         <br/>
@@ -159,7 +159,7 @@
                                         <br/>
 
                                         <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                            Reconoce nociones básicas de tiempo (Ejemplo: día/noche, hoy/mañana) y las expresa mediante dibujos o conversaciones.
+                                            Reconoce nociones básicas de tiempo (por ejemplo: día/noche, hoy/mañana) y las expresa mediante dibujos o conversaciones.
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_cog_3_2" widget="radio"/></group>
                                         <br/>
@@ -180,7 +180,7 @@
                                         <hr></hr>
                                         <br/>
                                         <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                            Usa materiales, trazos o acciones corporales para representar ideas sencillas (por ejemplo, ‘esto es una casa’, ‘soy un avión’, ‘este bloque es un carro’).
+                                            Usa materiales, trazos o acciones corporales para representar ideas sencillas (por ejemplo: ‘esto es una casa’, ‘soy un avión’, ‘este bloque es un carro’).
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_cog_4_1" widget="radio"/></group>
                                         <br/>
@@ -206,7 +206,7 @@
                                         <br/>
 
                                         <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                            Identifica el orden de sus rutinas diarias (ejemplo, primero es la llegada, después es la asamblea).
+                                            Identifica el orden de sus rutinas diarias (por ejemplo: primero es la llegada, después es la asamblea).
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_cog_5_2" widget="radio"/></group>
                                         <br/>
@@ -226,7 +226,7 @@
                                         <br/>
 
                                         <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                            Reconoce y compara cantidades o tamaños en su entorno (por ejemplo, identificar qué conjunto tiene más o menos, o qué objeto es más grande o pequeño).
+                                            Reconoce y compara cantidades o tamaños en su entorno (por ejemplo: identificar qué conjunto tiene más o menos, o qué objeto es más grande o pequeño).
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_cog_5_5" widget="radio"/></group>
 
@@ -234,19 +234,19 @@
                                         <hr></hr>
                                         <br/>
                                         <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                            Manipula objetos para descubrir cómo su uso o forma producen efectos distintos (por ejemplo, girar vs. empujar, soplar vs. dejar caer).
+                                            Manipula objetos para descubrir cómo su uso o forma producen efectos distintos (por ejemplo: girar vs. empujar, soplar vs. dejar caer).
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_cog_6_1" widget="radio"/></group>
                                         <br/>
 
                                         <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                            Anticipa lo que ocurrirá en una situación (por ejemplo, el recorrido o resultado de una acción) y actúa según esa expectativa.
+                                            Anticipa lo que ocurrirá en una situación (por ejemplo: el recorrido o resultado de una acción) y actúa según esa expectativa.
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_cog_6_2" widget="radio"/></group>
                                         <br/>
 
                                         <h5 style="font-size: 14px; color: #2C3E50; font-weight: semibold; text-align: justify; margin-bottom: 10px; padding-left: 20px;">
-                                            Deduce lo que pasó usando pistas visibles (por ejemplo, señala que algo se cayó al ver un objeto en el suelo).
+                                            Deduce lo que pasó usando pistas visibles (por ejemplo: señala que algo se cayó al ver un objeto en el suelo).
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_cog_6_3" widget="radio"/></group>
                                          <group>
@@ -267,7 +267,7 @@
                                         <group col="6" colspan="6"><field name="indicador_com_1_1" widget="radio"/></group>
                                         <br/>
 
-                                        <h5 style="...">Identifica palabras que suenan igual (al inicio o al final) en canciones o juegos de palabra, a través de repeticiones, gestos o anticipaciones (por ejemplo, luna, lunera cascabelera).</h5>
+                                        <h5 style="...">Identifica palabras que suenan igual (al inicio o al final) en canciones o juegos de palabra, a través de repeticiones, gestos o anticipaciones (por ejemplo: luna, lunera cascabelera).</h5>
                                         <group col="6" colspan="6"><field name="indicador_com_1_2" widget="radio"/></group>
                                         <br/>
 
@@ -301,7 +301,7 @@
                                         <group col="6" colspan="6"><field name="indicador_com_3_2" widget="radio"/></group>
                                         <br/>
 
-                                        <h5 style="...">Conjuga en sus oraciones palabras de tiempo y espacio (Ejemplo: no vino mañana al parque).</h5>
+                                        <h5 style="...">Conjuga en sus oraciones palabras de tiempo y espacio (por ejemplo: no vino mañana al parque).</h5>
                                         <group col="6" colspan="6"><field name="indicador_com_3_3" widget="radio"/></group>
 
                                     <div class="o_horizontal_separator">Lenguaje receptivo</div>
@@ -315,7 +315,7 @@
                                         <group col="6" colspan="6"><field name="indicador_com_4_2" widget="radio"/></group>
                                         <br/>
 
-                                        <h5 style="...">Ajusta su conducta ante solicitudes indirectas simples basadas en el contexto (por ejemplo, la maestra dice "¿me ayudas?" y señala un objeto, a lo que el niño acerca el objeto).</h5>
+                                        <h5 style="...">Ajusta su conducta ante solicitudes indirectas simples basadas en el contexto (por ejemplo: la maestra dice "¿me ayudas?" y señala un objeto, a lo que el niño acerca el objeto).</h5>
                                         <group col="6" colspan="6"><field name="indicador_com_4_3" widget="radio"/></group>
 
                                         <group>
@@ -332,13 +332,13 @@
                                         <hr></hr>
                                         <br/>
                                         <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-                                            Hace movimientos sin perder el equilibrio (Ejemplo: corriendo, saltando, etc.).
+                                            Hace movimientos sin perder el equilibrio (por ejemplo: corriendo, saltando, etc.).
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_corp_2_1" widget="radio"/></group>
                                         <br/>
 
                                         <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-                                            Se desplaza con seguridad al subir y bajar escaleras
+                                            Se desplaza con seguridad al subir y bajar escaleras.
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_corp_2_2" widget="radio"/></group>
                                         <br/>
@@ -372,7 +372,7 @@
                                         <br/>
 
                                         <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-                                            Ubica apropiadamente sus trazos aprovechando el espacio del papel (ejemplo: detiene el trazo al llegar al borde de la hoja).
+                                            Ubica apropiadamente sus trazos aprovechando el espacio del papel (por ejemplo: detiene el trazo al llegar al borde de la hoja).
                                         </h5>
                                         <group col="6" colspan="6"><field name="indicador_corp_1_2" widget="radio"/></group>
                                         <br/>
@@ -464,19 +464,19 @@
                                     <hr></hr>
                                     <br/>
                                     <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-                                        Comienza a calmarse con ayuda del adulto o mediante estrategias muy simples como alejarse brevemente o abrazar un objeto.
+                                        Comienza a tener más control frente a sus emociones y estados de ánimo, expresándolos mediante el diálogo, el gesto, la escritura o el dibujo.
                                     </h5>
                                     <group col="6" colspan="6"><field name="indicador_soc_1_1" widget="radio"/></group>
                                     <br/>
 
                                     <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-                                        Expresa emociones básicas de forma espontánea y clara (por ejemplo: alegría, enojo, tristeza) mediante gestos, palabras simples o acciones.
+                                        Expresa sus emociones mediante palabras, gestos o representaciones en el juego (por ejemplo: ‘estoy triste’, fruncir el ceño, ‘me dio miedo’, representar tristeza en un muñeco).
                                     </h5>
                                     <group col="6" colspan="6"><field name="indicador_soc_1_2" widget="radio"/></group>
                                     <br/>
 
                                     <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-                                        Reconoce cómo se siente ante situaciones cotidianas, expresándolo mediante palabras, gestos o comportamientos.
+                                        Acepta ayuda de un adulto para calmarse ante una emoción retadora usando estrategias como respirar, buscar apoyo o reinterpretar lo que pasó
                                     </h5>
                                     
                                     <group col="6" colspan="6"><field name="indicador_soc_1_3" widget="radio"/></group>
@@ -484,7 +484,7 @@
                                     <br/>
 
                                     <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-                                        Reconoce cómo se siente ante situaciones cotidianas, expresándolo mediante palabras, gestos o comportamientos.
+                                        Acepta ayuda de un adulto para calmarse ante una emoción retadora usando estrategias como respirar, buscar apoyo o reinterpretar lo que pasó
                                     </h5>
                                     
                                     <group col="6" colspan="6"><field name="indicador_soc_1_4" widget="radio"/></group>
@@ -494,25 +494,25 @@
                                     <hr></hr>
                                     <br/>
                                     <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-                                        Toma decisiones simples sobre lo que quiere hacer o usar durante el juego y las rutinas, expresándolas mediante palabras o gestos.
+                                        Toma decisiones autónomas sobre su participación en las actividades, eligiendo dónde y cómo quiere jugar.
                                     </h5>
                                     <group col="6" colspan="6"><field name="indicador_soc_2_1" widget="radio"/></group>
                                     <br/>
 
                                     <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-                                        Manifiesta de manera consistente preferencia por ciertas personas y actividades (por ejemplo, eligiéndolas o buscándolas durante el juego o las rutinas).
+                                        Explica sus preferencias por personas, objetos o actividades de manera simple (por ejemplo: ‘me gusta porque es grande’ o ‘quiero jugar con ella’)
                                     </h5>
                                     <group col="6" colspan="6"><field name="indicador_soc_2_2" widget="radio"/></group>
                                     <br/>
 
                                     <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-                                        Expresa situaciones de su vida cotidiana haciendo referencia a sí mismo mediante palabras, gestos o juegos.
+                                        Se describe a sí mismo mencionando aspectos personales (qué le gusta, qué sabe hacer) y/o cómo se siente
                                     </h5>
                                     <group col="6" colspan="6"><field name="indicador_soc_2_3" widget="radio"/></group>
                                     <br/>
 
                                     <h5 style="font-size:14px;color:#2C3E50;font-weight:semibold;text-align:justify;margin-bottom:10px;padding-left:20px;">
-                                        Toma la iniciativa para participar en actividades o rutinas, eligiendo qué hacer o acercándose sin que se le solicite.
+                                        Muestra iniciativa para asumir pequeñas responsabilidades o proponer acciones en las rutinas del aula (por ejemplo, repartir materiales o ayudar a recoger)
                                     </h5>
                                     <group col="6" colspan="6"><field name="indicador_soc_2_4" widget="radio"/></group>
 
