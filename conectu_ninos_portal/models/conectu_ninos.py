@@ -365,7 +365,11 @@ class ConectuNinos(models.Model):
                 'conectu_ninos.seg_caminadores',
                 'conectu_ninos.seg_aventureros',
                 'conectu_ninos.seg_investigadores',
-            ]
+                'conectu_ninos.seg_ninos1224',
+                'conectu_ninos.seg_ninos0203',
+                'conectu_ninos.seg_ninos0304',
+                'conectu_ninos.seg_ninos0405',
+            ]   
 
             grupos = {
                 'Soñadores 0-3': 'conectu_ninos.seg_sonadores0',
@@ -375,15 +379,27 @@ class ConectuNinos(models.Model):
                 'Caminadores': 'conectu_ninos.seg_caminadores',
                 'Aventureros': 'conectu_ninos.seg_aventureros',
                 'Investigadores': 'conectu_ninos.seg_investigadores',
+                '12 a 24 meses': 'conectu_ninos.seg_ninos1224',
+                '02 a 03 años': 'conectu_ninos.seg_ninos0203',
+                '03 a 04 años': 'conectu_ninos.seg_ninos0304',
+                '04 a 05 años': 'conectu_ninos.seg_ninos0405',
             }
 
             # Solo traer los informes del grupo actual del niño
+            # Obtenemos el valor técnico del campo selection
             grupo = child.formato_nivel
-            informe_modelo = grupos.get(grupo, False)
-            informes = self.env[informe_modelo].search(
-                [('nino_seg_id', '=', child.id)])
-            for informe in informes:
-                informes_obj.append(informe)
+            informe_modelo = grupos.get(grupo)
+
+            # Verificamos que el modelo exista en el mapa antes de buscar en la BD
+            # Esto evita el KeyError: False si el campo está vacío o no coincide
+            if informe_modelo:
+                informes = self.env[informe_modelo].search(
+                    [('nino_seg_id', '=', child.id)])
+                for informe in informes:
+                    informes_obj.append(informe)
+            else:
+                # Opcional: podrías registrar un log si el nivel no está mapeado
+                continue
 
         return informes_obj
 

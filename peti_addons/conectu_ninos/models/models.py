@@ -1167,10 +1167,10 @@ class Avances(models.Model):
         help='Mes cuando se identificó la alerta ')
     centro_id = fields.Many2one('conectu_centros.school', 'Centro aeioTU', help='Centro asignado al niño', readonly=True)
     grupo_id = fields.Many2one("conectu_centros.grupos", string="Grupo asignado", readonly=True)
-    nivel = fields.Selection([('Madre Gestante', 'Madre Gestante'), ('Soñadores 0-3', 'Soñadores 0-3'),
-                              ('Soñadores 4-6', 'Soñadores 4-6'), ('Soñadores 7-12', 'Soñadores 7-12'),
-                              ('Caminadores', 'Caminadores'), ('Exploradores', 'Exploradores'),
-                              ('Aventureros', 'Aventureros'), ('Investigadores', 'Investigadores')],
+    nivel = fields.Selection([('Madre Gestante', 'Madre Gestante'), ('Soñadores 0-3', 'Informe periódico (0-3 meses)'), ('Soñadores 4-6', 'Informe periódico (4-6 meses)'),
+         ('Soñadores 7-12', 'Informe periódico (7-12 meses)'), ('Caminadores', 'Informe periódico 1 a 2 años'), ('Exploradores', 'Informe periódico 2 a 3 años'),
+         ('Aventureros', 'Informe periódico 3 a 4 años'), ('Investigadores', 'Informe periódico 4 a 5 años '), 
+         ('12-24 Meses', 'Informe periódico 12 a 24 meses'),('02-03 Anios', 'Informe periódico 2 años a 2 años y 11 meses'),('03-04 Anios', 'Informe periódico 3 años a 3 años y 11 meses'),('04-05 Anios', 'Informe periódico 4 años a 5 años')],
                              string='Tipo de informe', readonly=True)
     maestro1 = fields.Many2one('hr.employee', 'Maestro 1', help='Maestro 1', store=True, readonly=True)
     maestro2 = fields.Many2one('hr.employee', 'Maestro 2', help='Maestro 2', store=True, readonly=True)

@@ -19,7 +19,8 @@ class CambioGrupo(models.TransientModel):
     formato_nivel = fields.Selection(
         [('Madre Gestante', 'Madre Gestante'), ('Soñadores 0-3', 'Informe periódico (0-3 meses)'), ('Soñadores 4-6', 'Informe periódico (4-6 meses)'),
          ('Soñadores 7-12', 'Informe periódico (7-12 meses)'), ('Caminadores', 'Informe periódico 1 a 2 años'), ('Exploradores', 'Informe periódico 2 a 3 años'),
-         ('Aventureros', 'Informe periódico 3 a 4 años'), ('Investigadores', 'Informe periódico 4 a 5 años ')], string='Tipo de Informe', required=True)
+         ('Aventureros', 'Informe periódico 3 a 4 años'), ('Investigadores', 'Informe periódico 4 a 5 años '), 
+         ('12-24 Meses', 'Informe periódico 12 a 24 meses'),('02-03 Anios', 'Informe periódico 2 años a 2 años y 11 meses'),('03-04 Anios', 'Informe periódico 3 años a 3 años y 11 meses'),('04-05 Anios', 'Informe periódico 4 años a 5 años')], string='Tipo de Informe', required=True)
     modalidad = fields.Selection([('Institucional', 'Institucional'), ('Familiar', 'En casa')],
                                  string='Nueva modalidad', readonly=True, store=True, related="grupo_id.modalidad")
 

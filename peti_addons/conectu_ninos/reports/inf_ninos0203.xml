@@ -276,9 +276,9 @@
                                     <table>
                                         <tr style="background-color: #f49444">
                                             <th style="text-align:center">Proceso</th>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                             <th>En etapa inicial de desarrollo</th>
-                                            </t>
+                                            
                                             <th>En proceso de consolidación</th>
                                             <th>Mayormente consolidado</th>
                                             <th>Consolidado</th>
@@ -288,7 +288,7 @@
                                                 <p>Relaciona (de manera verbal o a través del uso) objetos que van juntos o cumplen una función conjunta durante el juego (por ejemplo: plato–cuchara, persona–sombrero).
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_1_1 == '0'">
                                                         <img
@@ -296,7 +296,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_1_1 == '33'">
                                                     <img
@@ -325,7 +325,7 @@
                                                 <p>Clasifica objetos en dos grupos según un atributo físico (color, forma o tamaño) cuando un adulto se lo solicita.
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_1_2 == '0'">
                                                         <img
@@ -333,7 +333,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_1_2 == '33'">
                                                     <img
@@ -362,7 +362,7 @@
                                                 <p>Compara dos objetos señalando lo más grande o más pequeño bajo cuando se lo pide un adulto.
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_1_3 == '0'">
                                                         <img
@@ -370,7 +370,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_1_3 == '33'">
                                                     <img
@@ -399,7 +399,7 @@
                                                 <p>Usa gestos o palabras para dirigir la atención del adulto hacia algo que le interesa (por ejemplo: señalar, decir ‘mira’, acercar un objeto y esperar respuesta).
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_2_1 == '0'">
                                                         <img
@@ -407,7 +407,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_2_1 == '33'">
                                                     <img
@@ -436,7 +436,7 @@
                                                 <p>Demuestra interés cómo cambian las sensaciones o el comportamiento de los materiales durante actividades de exploración.
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_2_2 == '0'">
                                                         <img
@@ -444,7 +444,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_2_2 == '33'">
                                                     <img
@@ -474,7 +474,7 @@
 
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_2_3 == '0'">
                                                         <img
@@ -482,7 +482,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_2_3 == '33'">
                                                     <img
@@ -510,7 +510,7 @@
                                             <td>
                                                 <p>Reconoce lugares o espacios familiares (por ejemplo: su silla, el baño, el área de juego).</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_2_4 == '0'">
                                                         <img
@@ -518,7 +518,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_2_4 == '33'">
                                                     <img
@@ -551,7 +551,7 @@
                                                 <p>Sigue una indicación simple de dirección para desplazarse (por ejemplo: va ‘hacia allá’, ‘adentro’, ‘arriba’ o ‘abajo’) cuando el adulto lo pide
 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                           
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_3_1 == '0'">
                                                         <img
@@ -559,7 +559,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_3_1 == '33'">
                                                     <img
@@ -588,7 +588,7 @@
                                                 <p>Menciona palabras o hace gestos relacionados con nociones de espacio durante el juego o las rutinas (por ejemplo: arriba, abajo, dentro, fuera, aquí , allá)
 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_3_2 == '0'">
                                                         <img
@@ -596,7 +596,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_3_2 == '33'">
                                                     <img
@@ -625,7 +625,7 @@
                                                 <p>Comprende palabras relacionadas con nociones básicas de tiempo (por ejemplo: antes, ahora, ya, después).
 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_3_3 == '0'">
                                                         <img
@@ -633,7 +633,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_3_3 == '33'">
                                                     <img
@@ -661,7 +661,7 @@
                                             <td>
                                                 <p>Elige objetos para representar acciones o situaciones durante el juego simbólico.</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_4_1 == '0'">
                                                         <img
@@ -669,7 +669,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_4_1 == '33'">
                                                     <img
@@ -697,7 +697,7 @@
                                             <td>
                                                 <p>Representa ideas o necesidades recreando situaciones conocidas durante el juego (por ejemplo: comer, dormir o cuidar a alguien).</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_4_2 == '0'">
                                                         <img
@@ -705,7 +705,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_4_2 == '33'">
                                                     <img
@@ -733,7 +733,7 @@
                                             <td>
                                                 <p>Utiliza marcadores, colores, crayolas y pinceles de diferentes grosores para expresar ideas y pensamientos.</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_4_3 == '0'">
                                                         <img
@@ -741,7 +741,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_4_3 == '33'">
                                                     <img
@@ -769,7 +769,7 @@
                                             <td>
                                                 <p>Usa objetos de distintas formas (redondas, cuadradas o triangulares) para construir o completar estructuras simples durante el juego.</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_5_1 == '0'">
                                                         <img
@@ -777,7 +777,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_5_1 == '33'">
                                                     <img
@@ -805,7 +805,7 @@
                                             <td>
                                                 <p>Usa expresiones o acciones para indicar cantidad o tamaño de manera global durante el juego o las rutinas (por ejemplo: pide “más”, “otro”, “mucho” o muestra con el cuerpo que algo es grande o pequeño)</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_5_2 == '0'">
                                                         <img
@@ -813,7 +813,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_5_2 == '33'">
                                                     <img
@@ -841,7 +841,7 @@
                                             <td>
                                                 <p>Reconoce pequeñas cantidades (1 a 3 objetos) sin necesidad de contarlos.</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_5_3 == '0'">
                                                         <img
@@ -849,7 +849,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_5_3 == '33'">
                                                     <img
@@ -878,7 +878,7 @@
                                                 <p>Durante el juego, repite acciones de combinar, separar o transformar materiales para provocar diferentes efectos inmediatos y observables (por ejemplo: mezclar para cambiar la consistencia, apretar para que salga algo)
 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_6_1 == '0'">
                                                         <img
@@ -886,7 +886,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_6_1 == '33'">
                                                     <img
@@ -915,7 +915,7 @@
                                                 <p>Repite o modifica intencionalmente sus acciones para generar un mismo resultado (por ejemplo: empuja un objeto para hacerlo rodar o aprieta un botón para activar un sonido).
 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_6_2 == '0'">
                                                         <img
@@ -923,7 +923,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_6_2 == '33'">
                                                     <img
@@ -953,7 +953,7 @@
 
 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_cog_6_3 == '0'">
                                                         <img
@@ -961,7 +961,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_cog_6_3 == '33'">
                                                     <img
@@ -1011,9 +1011,9 @@
                                     <table>
                                         <tr style="background-color: #f49444">
                                             <th style="text-align:center">Proceso</th>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                             <th>En etapa inicial de desarrollo</th>
-                                            </t>
+                                            
                                             <th>En proceso de consolidación</th>
                                             <th>Mayormente consolidado</th>
                                             <th>Consolidado</th>
@@ -1023,7 +1023,7 @@
                                                 <p>Reconoce que los libros se exploran pasando las páginas una a una.
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_com_1_1 == '0'">
                                                         <img
@@ -1031,7 +1031,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_com_1_1 == '33'">
                                                     <img
@@ -1060,7 +1060,7 @@
                                                 <p>Usa trazos o marcas con la intención de comunicar algo a otra persona (por ejemplo: hace garabatos en una hoja y se la entrega diciendo que es para alguien).
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_com_1_2 == '0'">
                                                         <img
@@ -1068,7 +1068,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_com_1_2 == '33'">
                                                     <img
@@ -1097,7 +1097,7 @@
                                                 <p>Realiza secuencias de trazos o marcas repetidas organizadas en línea, intentando imitar la apariencia visual del texto que ve en los libros.
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_com_1_3 == '0'">
                                                         <img
@@ -1105,7 +1105,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_com_1_3 == '33'">
                                                     <img
@@ -1136,7 +1136,7 @@
 
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_com_2_1 == '0'">
                                                         <img
@@ -1144,7 +1144,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_com_2_1 == '33'">
                                                     <img
@@ -1182,7 +1182,7 @@
                                                 <p>Se refiere a eventos recientes de manera espontánea (por ejemplo: menciona algo que ocurrió el día anterior o hace un rato).
                                                     </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_com_3_1 == '0'">
                                                         <img
@@ -1190,7 +1190,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_com_3_1 == '33'">
                                                     <img
@@ -1220,7 +1220,7 @@
 
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_com_3_2 == '0'">
                                                         <img
@@ -1228,7 +1228,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_com_3_2 == '33'">
                                                     <img
@@ -1256,7 +1256,7 @@
                                             <td>
                                                 <p>Expresa oraciones cortas, sin importar su estructura.</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_com_3_3 == '0'">
                                                         <img
@@ -1264,7 +1264,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_com_3_3 == '33'">
                                                     <img
@@ -1292,7 +1292,7 @@
                                             <td>
                                                 <p>Comprende y sigue instrucciones de dos acciones sin apoyo visual (por ejemplo: recoger juguetes y guardarlos en la caja).</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_com_4_1 == '0'">
                                                         <img
@@ -1300,7 +1300,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_com_4_1 == '33'">
                                                     <img
@@ -1328,7 +1328,7 @@
                                             <td>
                                                 <p>Comprende conceptos descriptivos básicos como tamaños (grande/pequeño) o posesión (mío/tuyo) al seguir instrucciones o jugar.</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_com_4_2 == '0'">
                                                         <img
@@ -1336,7 +1336,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_com_4_2 == '33'">
                                                     <img
@@ -1365,7 +1365,7 @@
                                                 <p>Responde de manera diferenciada a variaciones en la entonación de la voz (por ejemplo: muestra atención ante un tono sorprendido o sonríe ante un tono alegre).
 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_com_4_3 == '0'">
                                                         <img
@@ -1373,7 +1373,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_com_4_3 == '33'">
                                                     <img
@@ -1434,9 +1434,9 @@
                                     <table>
                                         <tr style="background-color: #f49444">
                                             <th style="text-align:center">Proceso</th>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                             <th>En etapa inicial de desarrollo</th>
-                                            </t>
+                                            
                                             <th>En proceso de consolidación</th>
                                             <th>Mayormente consolidado</th>
                                             <th>Consolidado</th>
@@ -1446,7 +1446,7 @@
                                                 <p>Manipula objetos de su entorno de diferentes formas (por ejemplo: golpea, gira, encaja, apila, arrastra, etc).
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_corp_1_1 == '0'">
                                                         <img
@@ -1454,7 +1454,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_corp_1_1 == '33'">
                                                     <img
@@ -1483,7 +1483,7 @@
                                                 <p>Pasa objetos pequeños de una mano a otra.
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_corp_1_2 == '0'">
                                                         <img
@@ -1491,7 +1491,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_corp_1_2 == '33'">
                                                     <img
@@ -1520,7 +1520,7 @@
                                                 <p>Produce y repite trazos intencionales con la misma dirección (vertical, horizontal, circular o diagonal) en una misma actividad.
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_corp_1_3 == '0'">
                                                         <img
@@ -1528,7 +1528,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_corp_1_3 == '33'">
                                                     <img
@@ -1557,7 +1557,7 @@
                                                 <p>Agarra objetos pequeños utilizando el índice y el pulgar.
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_corp_1_4 == '0'">
                                                         <img
@@ -1565,7 +1565,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                                
                                             <td align="center">
                                                 <span t-if="d.indicador_corp_1_4 == '33'">
                                                     <img
@@ -1594,7 +1594,7 @@
                                                 <p>Mantiene una postura corporal estable (por ejemplo: permanece sentado con el tronco erguido mientras realiza actividades).
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_corp_2_1 == '0'">
                                                         <img
@@ -1602,7 +1602,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_corp_2_1 == '33'">
                                                     <img
@@ -1631,7 +1631,7 @@
                                                 <p>Utiliza las diferentes partes de su cuerpo para explorar objetos (por ejemplo: patear o cabecear la pelota, mover el hula-hula con la cintura o los brazos.).
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_corp_2_2 == '0'">
                                                         <img
@@ -1639,7 +1639,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_corp_2_2 == '33'">
                                                     <img
@@ -1667,7 +1667,7 @@
                                             <td>
                                                 <p>Responde a indicaciones para mover diferentes partes de su cuerpo (por ejemplo: "toca la nariz", "levanta los brazos")</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_corp_2_3 == '0'">
                                                         <img
@@ -1675,7 +1675,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_corp_2_3 == '33'">
                                                     <img
@@ -1703,7 +1703,7 @@
                                             <td>
                                                 <p>El niño se desplaza con fluidez sin necesidad de apoyarse constantemente en objetos</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_corp_2_4 == '0'">
                                                         <img
@@ -1711,7 +1711,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_corp_2_4 == '33'">
                                                     <img
@@ -1764,9 +1764,9 @@
                                     <table>
                                         <tr style="background-color: #f49444">
                                             <th style="text-align:center">Proceso</th>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                             <th>En etapa inicial de desarrollo</th>
-                                            </t>
+                                            
                                             <th>En proceso de consolidación</th>
                                             <th>Mayormente consolidado</th>
                                             <th>Consolidado</th>
@@ -1776,7 +1776,7 @@
                                                 <p>Intenta una nueva estrategia de movimiento cuando la primera no funciona al manipular objetos (ej. si la pieza no encaja, la gira o prueba otra)
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_crea_1_1 == '0'">
                                                         <img
@@ -1784,7 +1784,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_crea_1_1 == '33'">
                                                     <img
@@ -1814,7 +1814,7 @@
                                                 <p>Modifica su acción sobre un material (pintura, arcilla) con distitntas herramientas al observar el efecto que producen.
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_crea_1_2 == '0'">
                                                         <img
@@ -1822,7 +1822,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_crea_1_2 == '33'">
                                                     <img
@@ -1852,7 +1852,7 @@
 
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_crea_1_3 == '0'">
                                                         <img
@@ -1860,7 +1860,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_crea_1_3 == '33'">
                                                     <img
@@ -1889,7 +1889,7 @@
                                                 <p>Explora sonidos y ritmos con su cuerpo, variando movimientos o acciones dentro de una misma situación de juego.
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_crea_2_1 == '0'">
                                                         <img
@@ -1897,7 +1897,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_crea_2_1 == '33'">
                                                     <img
@@ -1926,7 +1926,7 @@
                                                 <p>Responde a estímulos musicales o sonoros con movimientos espontáneos propios, sin limitarse a imitar los movimientos de la docente.
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_crea_2_2 == '0'">
                                                         <img
@@ -1934,7 +1934,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_crea_2_2 == '33'">
                                                     <img
@@ -1964,7 +1964,7 @@
                                                 
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_crea_2_3 == '0'">
                                                         <img
@@ -1972,7 +1972,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_crea_2_3 == '33'">
                                                     <img
@@ -2028,9 +2028,9 @@
                                     <table>
                                         <tr style="background-color: #f49444">
                                             <th style="text-align:center">Proceso</th>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                             <th>En etapa inicial de desarrollo</th>
-                                            </t>
+                                            
                                             <th>En proceso de consolidación</th>
                                             <th>Mayormente consolidado</th>
                                             <th>Consolidado</th>
@@ -2040,7 +2040,7 @@
                                                 <p>Comienza a calmarse con ayuda del adulto o mediante estrategias muy simples como alejarse brevemente o abrazar un objeto
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_socio_1_1 == '0'">
                                                         <img
@@ -2048,7 +2048,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_socio_1_1 == '33'">
                                                     <img
@@ -2077,7 +2077,7 @@
                                                 <p>Expresa emociones básicas de forma espontánea y clara (por ejemplo: alegría, enojo, tristeza) mediante gestos, palabras simples o acciones.
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                           
                                                 <td align="center">
                                                     <span t-if="d.indicador_socio_1_2 == '0'">
                                                         <img
@@ -2085,7 +2085,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_socio_1_2 == '33'">
                                                     <img
@@ -2114,7 +2114,7 @@
                                                 <p>Reconoce cómo se siente ante situaciones cotidianas, expresándolo mediante palabras, gestos o comportamientos.
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_socio_1_3 == '0'">
                                                         <img
@@ -2122,7 +2122,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_socio_1_3 == '33'">
                                                     <img
@@ -2152,7 +2152,7 @@
 
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_socio_2_1 == '0'">
                                                         <img
@@ -2160,7 +2160,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_socio_2_1 == '33'">
                                                     <img
@@ -2189,7 +2189,7 @@
                                                 <p>Manifiesta de manera consistente preferencia por ciertas personas y actividades (por ejemplo: eligiéndolas o buscándolas durante el juego o las rutinas).
                                                 </p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_socio_2_2 == '0'">
                                                         <img
@@ -2197,7 +2197,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_socio_2_2 == '33'">
                                                     <img
@@ -2225,7 +2225,7 @@
                                             <td>
                                                 <p>Expresa situaciones de su vida cotidiana haciendo referencias a sí mismo a través de palabras, gestos o juegos.</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_socio_2_3 == '0'">
                                                         <img
@@ -2233,7 +2233,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_socio_2_3 == '33'">
                                                     <img
@@ -2261,7 +2261,7 @@
                                             <td>
                                                 <p>Toma decisiones simples sobre lo que quiere hacer o usar durante el juego y las rutinas, expresándolas mediante palabras o gestos.</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_socio_2_4 == '0'">
                                                         <img
@@ -2269,7 +2269,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_socio_2_4 == '33'">
                                                     <img
@@ -2300,7 +2300,7 @@
                                             <td>
                                                 <p>Participa brevemente en actividades o juegos con pares o adultos, coordinando acciones simples como imitar, turnarse o colaborar con el apoyo del adulto.</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_socio_3_1 == '0'">
                                                         <img
@@ -2308,7 +2308,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                           
                                             <td align="center">
                                                 <span t-if="d.indicador_socio_3_1 == '33'">
                                                     <img
@@ -2336,7 +2336,7 @@
                                             <td>
                                                 <p>Muestra preocupación cuando otra persona está molesta o llorando (acercándose, observando o buscando a un adulto) cuando un adulto señala la emoción del otro.</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_socio_3_2 == '0'">
                                                         <img
@@ -2344,7 +2344,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_socio_3_2 == '33'">
                                                     <img
@@ -2372,7 +2372,7 @@
                                             <td>
                                                 <p>Inicia interacciones con adultos y pares mediante gestos, palabras o acciones simples (acercarse, mostrar objetos, imitar, participar en juegos breves).</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_socio_3_3 == '0'">
                                                         <img
@@ -2380,7 +2380,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                           
                                             <td align="center">
                                                 <span t-if="d.indicador_socio_3_3 == '33'">
                                                     <img
@@ -2408,7 +2408,7 @@
                                             <td>
                                                 <p>Con apoyo del adulto, comienza a regular sus emociones y conductas en situaciones de frustración o espera, aceptando indicaciones simples para calmarse, continuar o cambiar de actividad.</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_socio_4_1 == '0'">
                                                         <img
@@ -2416,7 +2416,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_socio_4_1 == '33'">
                                                     <img
@@ -2444,7 +2444,7 @@
                                             <td>
                                                 <p>Busca adultos de confianza para solicitar apoyo o compartir experiencias,  acercándose, llamándolos o mostrándoles objetos.</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_socio_4_2 == '0'">
                                                         <img
@@ -2452,7 +2452,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_socio_4_2 == '33'">
                                                     <img
@@ -2480,7 +2480,7 @@
                                             <td>
                                                 <p>Explora o participa en actividades nuevas manteniendo referencia visual o proximidad con un adulto de confianza.</p>
                                             </td>
-                                            <t t-if="d.periodo == 'Diagnostico'">
+                                            
                                                 <td align="center">
                                                     <span t-if="d.indicador_socio_4_3 == '0'">
                                                         <img
@@ -2488,7 +2488,7 @@
                                                             width="20px" height="20px" />
                                                     </span>
                                                 </td>
-                                            </t>
+                                            
                                             <td align="center">
                                                 <span t-if="d.indicador_socio_4_3 == '33'">
                                                     <img
