@@ -145,6 +145,7 @@
     <template id="portal_my_children_details" name="Detalles del Niño">
         <link rel="stylesheet"
             href="/conectu_ninos_portal/static/src/css/accordion_item.css" />
+        <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
         <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
         <script src='fullcalendar/core/locales/es.global.js'></script>
         <script src="https://cdn.tailwindcss.com"></script>

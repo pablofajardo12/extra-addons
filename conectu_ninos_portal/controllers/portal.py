@@ -37,13 +37,32 @@ class CustomerPortal(CustomerPortal):
         return values
 
     def _children_get_page_view_values(self, children, access_token, **kwargs):
-
         documents = children.checklist_documentos_ids.mapped('documento_id')
+        
+        # Lista de todos los modelos donde pueden existir informes de seguimiento
+        modelos_seguimiento = [
+            'conectu_ninos.seg_ninos0203',
+            'conectu_ninos.seg_ninos0304',
+            'conectu_ninos.seg_ninos0405',
+            'conectu_ninos.seg_ninos1224',
+            'conectu_ninos.seg_investigadores',
+            'conectu_ninos.seg_exploradores',
+            'conectu_ninos.seg_aventureros',
+            'conectu_ninos.seg_caminadores'
+        ]
+
+        informes = []
+        for modelo in modelos_seguimiento:
+            # Buscamos registros asociados al niño actual (usando el ID del campo relacional)
+            registros = request.env[modelo].sudo().search([('nino_seg_id', '=', children.id)])
+            if registros:
+                informes.extend(registros)
 
         values = {
             'page_name': 'child',
             'child': children,
-            'available_documents': documents
+            'available_documents': documents,
+            'informes': informes,  # Aquí pasamos la lista combinada a la vista XML
         }
 
         return self._get_page_view_values(children, access_token, values, 'my_children_history', False, **kwargs)

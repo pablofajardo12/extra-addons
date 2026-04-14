@@ -2,6 +2,7 @@ $(document).ready(function () {
 
     $('#childDetailsTabs .nav-link').on('shown.bs.tab', function (e) {
         $('h3.title_action').text($(this).text());
+        window.dispatchEvent(new Event('resize'));
     });
 
     $("a[data-tab]").click(function (e) {

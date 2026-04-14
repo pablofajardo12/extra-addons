@@ -397,10 +397,10 @@ class ConectuNinos(models.Model):
                 'Caminadores': 'conectu_ninos.seg_caminadores',
                 'Aventureros': 'conectu_ninos.seg_aventureros',
                 'Investigadores': 'conectu_ninos.seg_investigadores',
-                '12 a 24 meses': 'conectu_ninos.seg_ninos1224',
-                '02 a 03 años': 'conectu_ninos.seg_ninos0203',
-                '03 a 04 años': 'conectu_ninos.seg_ninos0304',
-                '04 a 05 años': 'conectu_ninos.seg_ninos0405',
+                '12-24 Meses': 'conectu_ninos.seg_ninos1224',
+                '02-03 Anios': 'conectu_ninos.seg_ninos0203',
+                '03-04 Anios': 'conectu_ninos.seg_ninos0304',
+                '04-05 Anios': 'conectu_ninos.seg_ninos0405',
             }
 
             # Solo traer los informes del grupo actual del niño
