@@ -591,14 +591,14 @@
                             </page>
                             
                             
-                            <!--
+                            
                            
                             <page name="grafico" string="Gráfico ">
                                 <div>
                                     <field name="plotly_chart" widget="plotly_chart" nolabel="1"/>
                                 </div>
                             </page>
-                                        -->
+                                        
                         </notebook>
                     </sheet>
                 </form>

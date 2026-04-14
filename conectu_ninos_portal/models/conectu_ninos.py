@@ -302,7 +302,7 @@ class ConectuNinos(models.Model):
         }
 
     def get_diagnostico_nino(self, res_model=None, res_id=None):
-
+        # 1. Definición de rangos (Incluye los modelos antiguos y los nuevos)
         model_data = {
             'conectu_ninos.seg_sonadores0': {'cognitiva': (1, 4), 'comunicativa': (5, 8), 'afectiva': (9, 14), 'corporal': (15, 25), 'creativa': (26, 27)},
             'conectu_ninos.seg_sonadores4': {'cognitiva': (1, 7), 'comunicativa': (8, 9), 'afectiva': (10, 11), 'corporal': (12, 25), 'creativa': (26, 28)},
@@ -311,6 +311,20 @@ class ConectuNinos(models.Model):
             'conectu_ninos.seg_caminadores': {'cognitiva': (1, 4), 'comunicativa': (5, 9), 'afectiva': (10, 13), 'corporal': (14, 19), 'creativa': (20, 23)},
             'conectu_ninos.seg_aventureros': {'cognitiva': (1, 9), 'comunicativa': (10, 14), 'afectiva': (15, 20), 'corporal': (21, 37), 'creativa': (38, 41)},
             'conectu_ninos.seg_investigadores': {'cognitiva': (1, 6), 'comunicativa': (7, 11), 'afectiva': (12, 15), 'corporal': (16, 27), 'creativa': (28, 30)},
+            # Rangos para modelos nuevos (basados en tus archivos .py)
+            'conectu_ninos.seg_ninos1224': {'cognitiva': (1, 5), 'comunicativa': (1, 5), 'afectiva': (1, 5), 'corporal': (1, 5), 'creativa': (1, 5)},
+            'conectu_ninos.seg_ninos0203': {'cognitiva': (1, 5), 'comunicativa': (1, 5), 'afectiva': (1, 5), 'corporal': (1, 5), 'creativa': (1, 5)},
+            'conectu_ninos.seg_ninos0304': {'cognitiva': (1, 5), 'comunicativa': (1, 5), 'afectiva': (1, 5), 'corporal': (1, 5), 'creativa': (1, 5)},
+            'conectu_ninos.seg_ninos0405': {'cognitiva': (1, 6), 'comunicativa': (1, 6), 'afectiva': (1, 6), 'corporal': (1, 6), 'creativa': (1, 6)},
+        }
+
+        # 2. Mapeo de prefijos para los modelos nuevos
+        prefijos = {
+            'cognitiva': 'indicador_proc',
+            'comunicativa': 'indicador_com',
+            'afectiva': 'indicador_soc',
+            'corporal': 'indicador_corp',
+            'creativa': 'indicador_crea',
         }
 
         dimensiones = {
@@ -321,36 +335,40 @@ class ConectuNinos(models.Model):
             'creativa': {'string': 'Dimensión Creativa', 'indicadores': []},
         }
 
-        if not res_model or not res_id:
+        if not res_model or not res_id or res_model not in model_data:
             return dimensiones
 
-        diagnostico = self.env[res_model].browse(res_id)
-        ranges = model_data.get(res_model)
+        record = self.env[res_model].browse(res_id)
+        ranges = model_data[res_model]
 
-        for field in diagnostico._fields:
-            if 'indicador_proc' in field:
-                try:  # Manejar posibles errores de conversión
-                    num = int(field.split('indicador_proc')[-1])
-                except ValueError:
-                    continue  # si no es el formato correcto se salta el campo
-
-                string = diagnostico.fields_get(allfields=[field])[
-                    field]['string']
-
-                if diagnostico._fields[field].type == 'selection':
-                    valor = dict(diagnostico._fields[field].selection).get(
-                        diagnostico[field])
+        for dim, (start, end) in ranges.items():
+            for i in range(start, end + 1):
+                # Determinamos el nombre técnico del campo
+                if 'seg_ninos' in res_model:
+                    if res_model == 'conectu_ninos.seg_ninos0405':
+                        # Lógica especial para 4-5 años (formato proc_1_1)
+                        sub = 1 if i <= 3 else 2
+                        idx = i if i <= 3 else i - 3
+                        field_name = f"{prefijos[dim]}_{sub}_{idx}"
+                    else:
+                        # Formato estándar para modelos nuevos (com1, com2...)
+                        field_name = f"{prefijos[dim]}{i}"
                 else:
-                    valor = diagnostico[field]
-                if valor:
-                    for dimension, rango in ranges.items():
-                        if rango and rango[0] <= num <= rango[1]:
-                            dimensiones[dimension]['indicadores'].append({
-                                'indicador': string,
-                                'valor': valor,
-                                'num': num,
-                                'modelo': res_model
-                            })
+                    # Formato para modelos antiguos (siempre proc)
+                    field_name = f"indicador_proc{i}"
+
+                # Extraemos la información si el campo existe
+                if field_name in record._fields:
+                    val = getattr(record, field_name)
+                    # Obtenemos el texto de la selección (ej: 'LOGRA')
+                    label = dict(record._fields[field_name].selection).get(val, val)
+                    
+                    dimensiones[dim]['indicadores'].append({
+                        'indicador': record._fields[field_name].string,
+                        'valor': label,
+                        'num': i,
+                        'modelo': res_model
+                    })
 
         return dimensiones
 
@@ -749,6 +767,175 @@ class segInvestigadores(models.Model):
 
     def _get_report_action(self):
         return self.env.ref('conectu_ninos.action_form_investigadores').report_action(self)
+
+    def get_report_url(self):
+        return self._get_report_action().get('url')
+
+
+
+##
+
+class seg_ninos1224(models.Model):
+    _inherit = 'conectu_ninos.seg_ninos1224'
+
+    plotly_chart_html = fields.Html(
+        compute='_compute_plotly_chart_html', string='Plotly Chart HTML',
+        sanitize=False,
+        sanitize_tags=False,
+        sanitize_attributes=False
+    )
+
+    def _compute_plotly_chart_html(self):
+        for record in self:
+            df = pd.DataFrame(dict(
+                r=[
+                    record.prom_cognitiva, record.prom_comunicativa, record.prom_socioafectiva, record.prom_corporal,
+                    record.prom_creativa
+                ],
+                theta=['Cognitiva', 'Comunicativa', 'Socio-afectiva',
+                       'Corporal', 'Creativa']))
+            # Generar el HTML del gráfico
+            plot_html = plotly.offline.plot({
+                'data': [go.Scatterpolar(
+                    r=df['r'],
+                    theta=df['theta'],
+                    fill='toself'
+                )],
+                'layout': layout
+            }, output_type='div', include_plotlyjs='cdn')
+
+            record.plotly_chart_html = plot_html
+
+    def _get_report_name(self):
+        return self.env.ref('conectu_ninos.action_form_ninos1224')
+
+    def _get_report_action(self):
+        return self.env.ref('conectu_ninos.action_form_ninos1224').report_action(self)
+
+    def get_report_url(self):
+        return self._get_report_action().get('url')
+
+
+
+class seg_ninos0203(models.Model):
+    _inherit = 'conectu_ninos.seg_ninos0203'
+
+    plotly_chart_html = fields.Html(
+        compute='_compute_plotly_chart_html', string='Plotly Chart HTML',
+        sanitize=False,
+        sanitize_tags=False,
+        sanitize_attributes=False
+    )
+
+    def _compute_plotly_chart_html(self):
+        for record in self:
+            df = pd.DataFrame(dict(
+                r=[
+                    record.prom_cognitiva, record.prom_comunicativa, record.prom_socioafectiva, record.prom_corporal,
+                    record.prom_creativa
+                ],
+                theta=['Cognitiva', 'Comunicativa', 'Socio-afectiva',
+                       'Corporal', 'Creativa']))
+            # Generar el HTML del gráfico
+            plot_html = plotly.offline.plot({
+                'data': [go.Scatterpolar(
+                    r=df['r'],
+                    theta=df['theta'],
+                    fill='toself'
+                )],
+                'layout': layout
+            }, output_type='div', include_plotlyjs='cdn')
+
+            record.plotly_chart_html = plot_html
+
+    def _get_report_name(self):
+        return self.env.ref('conectu_ninos.action_form_ninos0203')
+
+    def _get_report_action(self):
+        return self.env.ref('conectu_ninos.action_form_ninos0203').report_action(self)
+
+    def get_report_url(self):
+        return self._get_report_action().get('url')
+
+
+class seg_ninos0304(models.Model):
+    _inherit = 'conectu_ninos.seg_ninos0304'
+
+    plotly_chart_html = fields.Html(
+        compute='_compute_plotly_chart_html', string='Plotly Chart HTML',
+        sanitize=False,
+        sanitize_tags=False,
+        sanitize_attributes=False
+    )
+
+    def _compute_plotly_chart_html(self):
+        for record in self:
+            df = pd.DataFrame(dict(
+                r=[
+                    record.prom_cognitiva, record.prom_comunicativa, record.prom_socioafectiva, record.prom_corporal,
+                    record.prom_creativa
+                ],
+                theta=['Cognitiva', 'Comunicativa', 'Socio-afectiva',
+                       'Corporal', 'Creativa']))
+            # Generar el HTML del gráfico
+            plot_html = plotly.offline.plot({
+                'data': [go.Scatterpolar(
+                    r=df['r'],
+                    theta=df['theta'],
+                    fill='toself'
+                )],
+                'layout': layout
+            }, output_type='div', include_plotlyjs='cdn')
+
+            record.plotly_chart_html = plot_html
+
+    def _get_report_name(self):
+        return self.env.ref('conectu_ninos.action_form_ninos0304')
+
+    def _get_report_action(self):
+        return self.env.ref('conectu_ninos.action_form_ninos0304').report_action(self)
+
+    def get_report_url(self):
+        return self._get_report_action().get('url')
+
+
+
+class seg_ninos0405(models.Model):
+    _inherit = 'conectu_ninos.seg_ninos0405'
+
+    plotly_chart_html = fields.Html(
+        compute='_compute_plotly_chart_html', string='Plotly Chart HTML',
+        sanitize=False,
+        sanitize_tags=False,
+        sanitize_attributes=False
+    )
+
+    def _compute_plotly_chart_html(self):
+        for record in self:
+            df = pd.DataFrame(dict(
+                r=[
+                    record.prom_cognitiva, record.prom_comunicativa, record.prom_socioafectiva, record.prom_corporal,
+                    record.prom_creativa
+                ],
+                theta=['Cognitiva', 'Comunicativa', 'Socio-afectiva',
+                       'Corporal', 'Creativa']))
+            # Generar el HTML del gráfico
+            plot_html = plotly.offline.plot({
+                'data': [go.Scatterpolar(
+                    r=df['r'],
+                    theta=df['theta'],
+                    fill='toself'
+                )],
+                'layout': layout
+            }, output_type='div', include_plotlyjs='cdn')
+
+            record.plotly_chart_html = plot_html
+
+    def _get_report_name(self):
+        return self.env.ref('conectu_ninos.action_form_ninos0405')
+
+    def _get_report_action(self):
+        return self.env.ref('conectu_ninos.action_form_ninos0405').report_action(self)
 
     def get_report_url(self):
         return self._get_report_action().get('url')
