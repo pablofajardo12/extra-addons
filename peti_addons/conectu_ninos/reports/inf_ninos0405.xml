@@ -139,20 +139,22 @@
                                 </p>
                                 <p>
                                     <p1>
-                                        <strong>Incia el proceso:</strong> se observan elementos
-                                        claves que le ayudan al niño a iniciar la construccion del
-                                        desarrollo.</p1>
+                                        <strong>En etapa inicial de desarrollo:</strong> El niño o la niña NO inicia la conducta</p1>
                                 </p>
                                 <p>
                                     <p1>
-                                        <strong>Avanza el proceso:</strong> es evidente el indicador
-                                        pero aún necesita fortalecer el proceso.</p1>
+                                        <strong>En proceso de consolidación:</strong> El niño o la niña inicia la conducta ocasionalmente</p1>
                                 </p>
                                 <p>
                                     <p1>
-                                        <strong>Logra el proceso:</strong> se observa el
-                                        cumplimiento del proceso.</p1>
+                                        <strong>Mayormente consolidado:</strong> El niño o la niña inicia la conducta frecuentemente.</p1>
                                 </p>
+
+                                <p>
+                                    <p1>
+                                        <strong>Consolidado:</strong> La conducta está integrada a su manera habitual de participar y se generaliza a diferentes situaciones</p1>
+                                </p>
+
                                 <p>
                                     <p1>Agradecemos a las familias y a los maestros diligenciar el
                                         documento que se
@@ -1146,7 +1148,7 @@
                                         
                                         <t t-if="d.periodo != 'Diagnostico'">
                                             <tr valign="top">
-                                                <td colspan="4" height="80px">
+                                                <td colspan="5" height="80px">
                                                     <p>
                                                         <strong>Observación Maestros:</strong>
                                                         <span t-field="d.observaciones_cognitiva" />
@@ -1639,7 +1641,7 @@
                                         
                                         <t t-if="d.periodo != 'Diagnostico'">
                                             <tr valign="top">
-                                                <td colspan="4" height="80px">
+                                                <td colspan="5" height="80px">
                                                     <p>
                                                         <strong>Observación Maestros:</strong>
                                                         <span t-field="d.observaciones_comunicativa" />
@@ -2042,7 +2044,7 @@
                                         
                                         <t t-if="d.periodo != 'Diagnostico'">
                                             <tr valign="top">
-                                                <td colspan="4" height="80px">
+                                                <td colspan="5" height="80px">
                                                     <p>
                                                         <strong>Observación Maestros:</strong>
                                                         <span t-field="d.observaciones_corporal" />
@@ -2306,7 +2308,7 @@
                                         
                                         <t t-if="d.periodo != 'Diagnostico'">
                                             <tr valign="top">
-                                                <td colspan="4" height="80px">
+                                                <td colspan="5" height="80px">
                                                     <p>
                                                         <strong>Observación Maestros:</strong>
                                                         <span t-field="d.observaciones_creativa" />
@@ -2881,7 +2883,7 @@
                                         
                                         <t t-if="d.periodo != 'Diagnostico'">
                                             <tr valign="top">
-                                                <td colspan="4" height="80px">
+                                                <td colspan="5" height="80px">
                                                     <p>
                                                         <strong>Observación Maestros:</strong>
                                                         <span t-field="d.observaciones_socioafectiva" />
@@ -3190,7 +3192,7 @@
                                         </tr>
                                         <t t-if="d.periodo != 'Diagnostico'">
                                             <tr valign="top">
-                                                <td colspan="4" height="80px">
+                                                <td colspan="5" height="80px">
                                                     <p>
                                                         <strong>Observación Maestros:</strong>
                                                         <span t-field="d.observaciones_comunicativa" />
@@ -3440,7 +3442,7 @@
                                         </tr>
                                         <t t-if="d.periodo != 'Diagnostico'">
                                             <tr valign="top">
-                                                <td colspan="4" height="80px">
+                                                <td colspan="5" height="80px">
                                                     <p>
                                                         <strong>Observación Maestros:</strong>
                                                         <span
@@ -4158,7 +4160,7 @@
                                         </tr>
                                         <t t-if="d.periodo != 'Diagnostico'">
                                             <tr valign="top">
-                                                <td colspan="4" height="80px">
+                                                <td colspan="5" height="80px">
                                                     <p>
                                                         <strong>Observación Maestros:</strong>
                                                         <span t-field="d.observaciones_corporal" />
@@ -4338,7 +4340,7 @@
                                         </tr>
                                         <t t-if="d.periodo != 'Diagnostico'">
                                             <tr valign="top">
-                                                <td colspan="4" height="80px">
+                                                <td colspan="5" height="80px">
                                                     <p>
                                                         <strong>Observación Maestros:</strong>
                                                         <span t-field="d.observaciones_creativa" />

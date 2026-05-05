@@ -13,7 +13,7 @@
                     <img src='/conectu_ninos/static/src/img/header.png' width="100%" />
                 </t>
                 <t t-elif="doc and doc.centro and doc.centro.Tipo_Proyecto == 'Cafam'">
-                    <img src='/conectu_ninos/static/src/img/header_cierre_alerta.png' width="100%" />
+                    <img src='/conectu_ninos/static/src/img/header.png' width="100%" />
                 </t>  
                 <t t-else="">
                 <img src='/conectu_ninos/static/src/img/header.png' width="100%" />

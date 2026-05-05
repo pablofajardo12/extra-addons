@@ -48,7 +48,7 @@ class CustomerPortal(CustomerPortal):
             'conectu_ninos.seg_investigadores',
             'conectu_ninos.seg_exploradores',
             'conectu_ninos.seg_aventureros',
-            'conectu_ninos.seg_caminadores'
+            'conectu_ninos.seg_caminadores',
         ]
 
         informes = []
@@ -245,9 +245,12 @@ class ChildReportController(http.Controller):
     @http.route(['/my/children/<int:child_id>/download_report/<string:model_name>/<int:informe_id>'], type='http', auth="user", website=True)
     def download_report(self, child_id, model_name, informe_id, **kw):
         try:
-            informe_model = request.env[model_name]
-            informe = informe_model.sudo().browse(informe_id)
-            report_name = informe.sudo()._get_report_name()
+            from odoo import SUPERUSER_ID
+            # Usar SUPERUSER_ID para todo el entorno
+            env = request.env(user=SUPERUSER_ID, su=True)
+            informe_model = env[model_name]
+            informe = informe_model.browse(informe_id)
+            report_name = informe._get_report_name()
 
             if model_name in [
                 'conectu_ninos.seg_sonadores0',
@@ -256,7 +259,12 @@ class ChildReportController(http.Controller):
                 'conectu_ninos.seg_exploradores',
                 'conectu_ninos.seg_caminadores',
                 'conectu_ninos.seg_aventureros',
-                'conectu_ninos.seg_investigadores'
+                'conectu_ninos.seg_investigadores',
+                'conectu_ninos.seg_ninos1224',
+                'conectu_ninos.seg_ninos0203',
+                'conectu_ninos.seg_ninos0304',
+                'conectu_ninos.seg_ninos0405',
+
             ]:
 
                 # Datos del informe
@@ -301,24 +309,40 @@ class ChildReportController(http.Controller):
                 img_base64 = base64.b64encode(buffer.read()).decode('utf-8')
                 buffer.close()
 
-                # Renderizar el PDF
-                pdf, _ = report_name._render_qweb_pdf([informe_id], data={
-                    'graph': img_base64
-                })
+                # Desactivar is_frontend temporalmente para evitar que el renderizador web pierda el sudo()
+                original_is_frontend = getattr(request, 'is_frontend', False)
+                try:
+                    request.is_frontend = False
+                    # Renderizar el PDF
+                    pdf, _ = report_name._render_qweb_pdf([informe_id], data={
+                        'graph': img_base64
+                    })
+                finally:
+                    request.is_frontend = original_is_frontend
+
                 pdfhttpheaders = [('Content-Type', 'application/pdf'),
                               ('Content-Length', len(pdf))]
                 return request.make_response(pdf, headers=pdfhttpheaders)
 
-            # Renderizar el PDF
-            pdf, _ = report_name._render_qweb_pdf([informe_id])
+            # Desactivar is_frontend temporalmente
+            original_is_frontend = getattr(request, 'is_frontend', False)
+            try:
+                request.is_frontend = False
+                # Renderizar el PDF
+                pdf, _ = report_name._render_qweb_pdf([informe_id])
+            finally:
+                request.is_frontend = original_is_frontend
 
             pdfhttpheaders = [('Content-Type', 'application/pdf'),
                               ('Content-Length', len(pdf))]
             return request.make_response(pdf, headers=pdfhttpheaders)
-        except (KeyError, AttributeError, ValueError) as e:
+        except Exception as e:
             import traceback
-            traceback.print_exc()
-            return request.not_found()
+            error_trace = traceback.format_exc()
+            return request.make_response(
+                "Error details:\n" + str(e) + "\n\nTraceback:\n" + error_trace,
+                headers=[('Content-Type', 'text/plain')]
+            )
 
 from odoo import http
 from odoo.http import request

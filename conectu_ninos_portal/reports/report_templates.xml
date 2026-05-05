@@ -63,4 +63,13 @@
         </xpath>
     </template>
 
+    <template id="report_ninos1224" inherit_id="conectu_ninos.report_ninos1224">
+        <xpath expr="//div[@id='Creativa']" position="after">
+            <div style="text-align: center; padding: 0px;">
+                <img style="width: 80%; height: auto; object-fit: cover;"
+                    t-attf-src="data:image/png;base64,{{graph}}" />
+            </div>
+        </xpath>
+    </template>
+
 </odoo>
