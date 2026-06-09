@@ -2440,12 +2440,13 @@ class seg_ninos0304(models.Model):
         indicador_soc_1_3 = fields.Selection(SELEC_LOGROS, 'Emocional (3)', default='0')
         indicador_soc_1_4 = fields.Selection(SELEC_LOGROS, 'Emocional (4)', default='0')
 
-        indicador_soc_3_1 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (3)', default='0')
-        indicador_soc_3_6 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (3)', default='0')  
-        indicador_soc_3_4 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (4)', default='0')
+        indicador_soc_3_1 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (1)', default='0')
+        indicador_soc_3_2 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (2)', default='0')
+        indicador_soc_3_3 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (3)', default='0')
+        indicador_soc_3_4 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (4)', default='0')   
         indicador_soc_3_5 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (5)', default='0')
-        indicador_soc_3_3 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (4)', default='0')  
-        indicador_soc_3_2 = fields.Selection(SELEC_LOGROS, 'Social-interpersonal (5)', default='0')
+        indicador_soc_3_6 = fields.Selection(SELEC_LOGROS, 'Identidad y autonomía (1)', default='0')
+        
 
         indicador_soc_4_1 = fields.Selection(SELEC_LOGROS, 'Vínculos (1)', default='0')
 

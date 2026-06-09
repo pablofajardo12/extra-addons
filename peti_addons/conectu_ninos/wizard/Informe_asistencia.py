@@ -93,7 +93,7 @@ class InformeAsistencia(models.TransientModel):
                             asistencia = grupo_data['asistencias'][fecha]
                             linea = asistencia.lineas_ids.filtered(lambda l: l.nino_id.id == nino_id)
                             if linea:
-                               
+                                linea = linea[0]
                                 worksheet.write(row, col, 1 if linea.presente else 0)
                                 worksheet.write(row, col  + 1, 1 if linea.desayuno else 0)
                                 worksheet.write(row, col + 2, 1 if linea.almuerzo else 0)

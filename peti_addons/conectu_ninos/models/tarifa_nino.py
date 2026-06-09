@@ -96,7 +96,7 @@ class Ninotarifa(models.Model):
         for asistencia in Asisencias:
             horas_Adic = asistencia.asistencia_id.horas_ids.filtered(lambda x: x.nino_id == self.children_id)          
             if horas_Adic and linea_horas_adic:  
-                    total_adic += horas_Adic.cantidad * linea_horas_adic[0].valor
+                    total_adic += sum(h.cantidad for h in horas_Adic) * linea_horas_adic[0].valor
             #Valida si el niño tuvo almuerzos registrados que no provinieran de almuerzo mensual
             almuerzo = asistencia.almuerzo and not asistencia.almuerzo_mensual
             if almuerzo and tarifa_almuerzo_dia:
